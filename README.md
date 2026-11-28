@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-29 | [양자내성암호(PQC) — 인증서는 그대로, TLS 키 교환만 `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README.md) — `openssl s_client` 한 줄 확인법, 네이버·카카오 적용 실측, NGINX·클라우드 적용과 ClientHello 분할 함정 | `PQC` |
 | 11-29 | [Docker Engine, `docker cp` 하는 동안 `:ro` 마운트가 열린다](docker-engine-cve-2026-135124/README.md) — TOCTOU 경쟁 컨디션, 29.10.1 미만, 앱 이미지 교체로는 해결되지 않음 | `DOCKER` |
 | 11-28 | [클로드가 푼 리만 가설, 암호는 뚫렸나](claude-riemann-hypothesis-security/README.md) — RSA-2048·ECC·PQC 무영향, 1024-bit RSA 수명과 4단계 점검 | `RIEMANN` |
 | 11-28 | [한전 '저장은 암호문, 유출은 평문'](kepco-plaintext-exfiltration/README.md) — 암호키 유출 없이 복호화된 평문 65만 명분 | `PLAIN` |
@@ -23,7 +24,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 11편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 12편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 10편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -50,6 +51,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 양자내성암호(PQC) · TLS 키 교환 | 인증서 교체가 아니다 — TLS 1.3 키 교환만 `X25519 + ML-KEM-768` 하이브리드(RFC 10024, `0x11EC`)로, `openssl s_client -brief`로 협상 그룹 확인 | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS 헤더 우회 (CVE-2026-137480) | 클라이언트 인증은 host 단위인데 `Ssl-Client-*` 헤더는 Ingress 단위로 계산 — `optional_no_ca` 이웃을 거쳐 `Ssl-Client-Verify: SUCCESS` 위조, 3.7.18·3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
 | Traefik 세미콜론 경로 인증 우회 (CVE-2026-137481) | `sanitizePath`가 남긴 `/..;x/`로 공개·보호 라우터가 같은 Java 백엔드를 공유하면 인증 미들웨어 우회, 2.11.62·3.7.18 | `TRAEFIK` | [KR](traefik-cve-2026-137481-gh-cli/README.md) · [EN](traefik-cve-2026-137481-gh-cli/README_en.md) |
 | Kyverno apiCall URL 파서 불일치 (GHSA-pcx2-xcq4-65vf) | `?x=/namespaces/{ns}/` decoy가 검증을 통과하고 실행기는 `?` 뒤를 버려 클러스터 전역 자원과 타 네임스페이스 Secret 열람, 1.19.2 | `KYVERNO` | [KR](kyverno-url-parser-ghsa-pcx2-xcq4-65vf/README.md) · [EN](kyverno-url-parser-ghsa-pcx2-xcq4-65vf/README_en.md) |
@@ -136,6 +138,12 @@ bash audit_ssm_windows_ami.sh
 # Docker Engine 버전 · :ro 바인드 마운트를 가진 실행 중 컨테이너 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/docker-engine-cve-2026-135124/check_docker_ro_cp.sh
 bash check_docker_ro_cp.sh --csv
+```
+
+```bash
+# TLS 하이브리드 키 교환(X25519MLKEM768) 협상 여부 점검 (읽기 전용, OpenSSL 3.5+)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/pqc-hybrid-tls-x25519mlkem768/check_pqc_tls.sh
+bash check_pqc_tls.sh naver.com kakao.com github.com
 ```
 
 ```bash

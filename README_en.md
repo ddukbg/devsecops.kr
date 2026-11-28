@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-29 | [Post-quantum key exchange (PQC): keep the certificate, switch `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README_en.md) — a one-line `openssl s_client` check, Naver/Kakao measured, NGINX and cloud rollout, fragmented ClientHello pitfall | `PQC` |
 | 11-29 | [Docker Engine: a `docker cp` opens `:ro` mounts](docker-engine-cve-2026-135124/README_en.md) — TOCTOU race below 29.10.1; not fixed by swapping images | `DOCKER` |
 | 11-28 | [Claude's Riemann proof, does it break encryption?](claude-riemann-hypothesis-security/README_en.md) — RSA-2048, ECC and PQC unaffected; 1024-bit RSA lifetime and a four-step check | `RIEMANN` |
 | 11-28 | [KEPCO: encrypted at rest, leaked in plaintext](kepco-plaintext-exfiltration/README_en.md) — 650,487 customers' records left decrypted with no key leakage | `PLAIN` |
@@ -23,7 +24,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 7
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 11
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 12
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 10
 - [Quick checks](#quick) — runnable read-only scripts
@@ -50,6 +51,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Post-quantum key exchange (PQC) · TLS | Not a certificate swap — make the TLS 1.3 key exchange `X25519 + ML-KEM-768` hybrid (RFC 10024, `0x11EC`) and read the negotiated group with `openssl s_client -brief` | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS header bypass (CVE-2026-137480) | Client auth applies per host since v3.7.15 while `Ssl-Client-*` headers are built per Ingress, so an `optional_no_ca` neighbour lets a forged `Ssl-Client-Verify: SUCCESS` through; fixed in 3.7.18 / 3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
 | Traefik semicolon path authorization bypass (CVE-2026-137481) | `sanitizePath` leaves `/..;x/` unresolved, so public and protected routers sharing a Java backend skip auth middleware; 2.11.62 / 3.7.18 | `TRAEFIK` | [KR](traefik-cve-2026-137481-gh-cli/README.md) · [EN](traefik-cve-2026-137481-gh-cli/README_en.md) |
 | Kyverno apiCall URL parser differential (GHSA-pcx2-xcq4-65vf) | A `?x=/namespaces/{ns}/` decoy passes validation while the executor drops everything after `?`, reading cluster-scoped resources and Secrets in other namespaces; fixed in 1.19.2 | `KYVERNO` | [KR](kyverno-url-parser-ghsa-pcx2-xcq4-65vf/README.md) · [EN](kyverno-url-parser-ghsa-pcx2-xcq4-65vf/README_en.md) |
@@ -112,6 +114,12 @@ Every script is read-only and does not change the system.
 # Docker Engine version and running containers with :ro bind mounts (read-only)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/docker-engine-cve-2026-135124/check_docker_ro_cp.sh
 bash check_docker_ro_cp.sh --csv
+```
+
+```bash
+# TLS hybrid key exchange (X25519MLKEM768) negotiation check (read-only, OpenSSL 3.5+)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/pqc-hybrid-tls-x25519mlkem768/check_pqc_tls.sh
+bash check_pqc_tls.sh naver.com kakao.com github.com
 ```
 
 ```bash
