@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-29 | [Docker Engine, `docker cp` 하는 동안 `:ro` 마운트가 열린다](docker-engine-cve-2026-135124/README.md) — TOCTOU 경쟁 컨디션, 29.10.1 미만, 앱 이미지 교체로는 해결되지 않음 | `DOCKER` |
 | 11-28 | [클로드가 푼 리만 가설, 암호는 뚫렸나](claude-riemann-hypothesis-security/README.md) — RSA-2048·ECC·PQC 무영향, 1024-bit RSA 수명과 4단계 점검 | `RIEMANN` |
 | 11-28 | [한전 '저장은 암호문, 유출은 평문'](kepco-plaintext-exfiltration/README.md) — 암호키 유출 없이 복호화된 평문 65만 명분 | `PLAIN` |
 | 11-28 | [국내 연쇄 해킹 4건](kr-breach-domino-2026-11-28/README.md) — 인터넷우체국·다나와·이나인페이·과기공제회 | `DOMINO` |
@@ -23,7 +24,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 11편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 5편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 10편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -69,6 +70,7 @@
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | 1Password GitHub 계정 침해 | 직원 기업 GitHub 계정 하나에서 비공개 소스 복사·CI/CD 접근·백엔드 악성코드까지, 4대 통제(Classic PAT 금지·CODEOWNERS·OIDC·복구 코드 관리) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
+| Docker Engine `docker cp` `:ro` 마운트 우회 (CVE-2026-135124) | 데몬이 읽기 전용 플래그를 컨테이너 내부 경로로 나중에 걸어, 복사 중 경로 스왑으로 호스트 디렉터리가 쓰기 가능해진다 — 29.10.1 미만, 배포판 `docker.io` 백포트 지연 | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |
 | Jenkins Script Security `@Builder` 샌드박스 탈출 (CVE-2026-136835) | 샌드박스가 씌워지기 전 컴파일 단계에서 임의 클래스 생성자 실행 — script-security `1436.1438.v3dc5ef7d16f2`·코어 2.479.3+ | `JENKINS` | [KR](jenkins-script-security-cve-2026-136835/README.md) · [EN](jenkins-script-security-cve-2026-136835/README_en.md) |
 | GitHub Actions OIDC vs 정적 키 | 무기한 `AKIA` 키 대신 `sub`·`aud`를 확인하는 15분~1시간 STS 자격증명, 전환·폐기 순서와 흔한 함정 | `OIDC` | [KR](github-oidc-vs-static-key/README.md) · [EN](github-oidc-vs-static-key/README_en.md) |
 | Java4Shell · NGINX2Shell | OpenJDK AVX-512 VBMI RCE와 NGINX HTTP/2 RCE — CPU 명령어 집합과 프록시 설정이라는 발동 조건부터 확인 | `JAVA` | [KR](java4shell-nginx2shell/README.md) · [EN](java4shell-nginx2shell/README_en.md) |
@@ -128,6 +130,12 @@ bash check_pdf_redaction.sh document.pdf
 # AWS Windows AMI · SSM Agent · DHMC 노출 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-ssm-agent-cve-2026-134069/audit_ssm_windows_ami.sh
 bash audit_ssm_windows_ami.sh
+```
+
+```bash
+# Docker Engine 버전 · :ro 바인드 마운트를 가진 실행 중 컨테이너 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/docker-engine-cve-2026-135124/check_docker_ro_cp.sh
+bash check_docker_ro_cp.sh --csv
 ```
 
 ```bash

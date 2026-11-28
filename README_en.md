@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-29 | [Docker Engine: a `docker cp` opens `:ro` mounts](docker-engine-cve-2026-135124/README_en.md) — TOCTOU race below 29.10.1; not fixed by swapping images | `DOCKER` |
 | 11-28 | [Claude's Riemann proof, does it break encryption?](claude-riemann-hypothesis-security/README_en.md) — RSA-2048, ECC and PQC unaffected; 1024-bit RSA lifetime and a four-step check | `RIEMANN` |
 | 11-28 | [KEPCO: encrypted at rest, leaked in plaintext](kepco-plaintext-exfiltration/README_en.md) — 650,487 customers' records left decrypted with no key leakage | `PLAIN` |
 | 11-28 | [Four Korean breaches in four days](kr-breach-domino-2026-11-28/README_en.md) — Korea Post, Danawa, E9pay, KOFST | `DOMINO` |
@@ -23,7 +24,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 7
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 11
-- [🔧 CI/CD · supply chain · runtime](#cicd) — 5
+- [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 10
 - [Quick checks](#quick) — runnable read-only scripts
 
@@ -69,6 +70,7 @@ Breaches that start from build pipelines, developer accounts and deployment cred
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | 1Password GitHub account breach | One employee's corporate GitHub account led to private source copies, CI/CD access and malicious backend code; four controls (no classic PATs, CODEOWNERS, OIDC, recovery-code handling) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
+| Docker Engine `docker cp` read-only mount bypass (CVE-2026-135124) | The daemon applies read-only flags late, through a path inside the container, so a path swap during the copy leaves the host directory writable — below 29.10.1, distribution `docker.io` backports lag | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |
 | Jenkins Script Security `@Builder` sandbox escape (CVE-2026-136835) | Arbitrary class constructors run at compile time, before the sandbox is applied; script-security `1436.1438.v3dc5ef7d16f2`, core 2.479.3+ | `JENKINS` | [KR](jenkins-script-security-cve-2026-136835/README.md) · [EN](jenkins-script-security-cve-2026-136835/README_en.md) |
 | GitHub Actions OIDC vs static keys | Instead of an indefinite `AKIA` key, 15 min–1 hour STS credentials checked against `sub`/`aud`; migration, retirement and common traps | `OIDC` | [KR](github-oidc-vs-static-key/README.md) · [EN](github-oidc-vs-static-key/README_en.md) |
 | Java4Shell · NGINX2Shell | OpenJDK AVX-512 VBMI RCE and NGINX HTTP/2 RCE — check the CPU instruction set and proxy settings first | `JAVA` | [KR](java4shell-nginx2shell/README.md) · [EN](java4shell-nginx2shell/README_en.md) |
@@ -105,6 +107,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# Docker Engine version and running containers with :ro bind mounts (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/docker-engine-cve-2026-135124/check_docker_ro_cp.sh
+bash check_docker_ro_cp.sh --csv
+```
 
 ```bash
 # Legacy RSA, SHA-1 certificate and DKIM key check (read-only)
