@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-29 | [AWS re:Invent 2026 — five keynotes and the security track, for practitioners](aws-reinvent-2026-guide/README_en.md) — KST keynote times and speakers, 12 of ~120 security sessions to book first, five checks to run in your own org | `REINVENT` |
 | 11-29 | [Post-quantum key exchange (PQC): keep the certificate, switch `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README_en.md) — a one-line `openssl s_client` check, Naver/Kakao measured, NGINX and cloud rollout, fragmented ClientHello pitfall | `PQC` |
 | 11-29 | [Docker Engine: a `docker cp` opens `:ro` mounts](docker-engine-cve-2026-135124/README_en.md) — TOCTOU race below 29.10.1; not fixed by swapping images | `DOCKER` |
 | 11-28 | [Claude's Riemann proof, does it break encryption?](claude-riemann-hypothesis-security/README_en.md) — RSA-2048, ECC and PQC unaffected; 1024-bit RSA lifetime and a four-step check | `RIEMANN` |
@@ -26,7 +27,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 7
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 12
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
-- [🤖 AI security · practical guides](#ai-guide) — 10
+- [🤖 AI security · practical guides](#ai-guide) — 11
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -104,6 +105,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | PDF redaction | A black box is not a deletion — why 230 people's data was recoverable from ten court rulings, plus metadata stripping and a CI extraction gate | `PDF` | [KR](pdf-redaction-ci/README.md) · [EN](pdf-redaction-ci/README_en.md) |
+
+### Event guides
+
+| Topic | Summary | DM keyword | Docs |
+| --- | --- | --- | --- |
+| AWS re:Invent 2026 | The week agents go to production — five keynotes in KST, which of ~120 security sessions to book first, and the MCP/agent checks to run in your own org | `REINVENT` | [KR](aws-reinvent-2026-guide/README.md) · [EN](aws-reinvent-2026-guide/README_en.md) |
 
 <a id="quick" name="quick"></a>
 ## Quick checks

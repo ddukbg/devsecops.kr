@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-29 | [AWS re:Invent 2026 — 키노트 5개와 보안 트랙 실무 가이드](aws-reinvent-2026-guide/README.md) — 한국시간 키노트 일정·연사, 보안 세션 120개 중 먼저 볼 12개, 사내 에이전트 점검 5항목 | `REINVENT` |
 | 11-29 | [양자내성암호(PQC) — 인증서는 그대로, TLS 키 교환만 `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README.md) — `openssl s_client` 한 줄 확인법, 네이버·카카오 적용 실측, NGINX·클라우드 적용과 ClientHello 분할 함정 | `PQC` |
 | 11-29 | [Docker Engine, `docker cp` 하는 동안 `:ro` 마운트가 열린다](docker-engine-cve-2026-135124/README.md) — TOCTOU 경쟁 컨디션, 29.10.1 미만, 앱 이미지 교체로는 해결되지 않음 | `DOCKER` |
 | 11-28 | [클로드가 푼 리만 가설, 암호는 뚫렸나](claude-riemann-hypothesis-security/README.md) — RSA-2048·ECC·PQC 무영향, 1024-bit RSA 수명과 4단계 점검 | `RIEMANN` |
@@ -26,7 +27,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 12편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 10편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 11편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -104,6 +105,12 @@
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | PDF 비식별화 | 검은 네모는 삭제가 아니다 — 판결문 10건 230명분 개인정보가 복원된 이유, 메타데이터 제거와 CI 추출 게이트 | `PDF` | [KR](pdf-redaction-ci/README.md) · [EN](pdf-redaction-ci/README_en.md) |
+
+### 행사 가이드
+
+| 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
+| --- | --- | --- | --- |
+| AWS re:Invent 2026 | 에이전트를 프로덕션에 올리는 한 주 — 키노트 5개 KST 일정, 보안 세션 120개 중 먼저 볼 것, 사내 MCP·에이전트 점검 | `REINVENT` | [KR](aws-reinvent-2026-guide/README.md) · [EN](aws-reinvent-2026-guide/README_en.md) |
 
 <a id="quick" name="quick"></a>
 ## 바로 쓰는 점검
