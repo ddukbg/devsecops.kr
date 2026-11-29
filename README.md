@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | 11-30 | [GitHub AI 보안·에이전트 트렌드 4선](github-ai-security-agents-2026-11/README.md) — Claude-BugHunter(28.3k★)·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody, 공격 검증·실행 격리·증거 마스킹 3계층 비교와 도입 전 점검 4 | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` 권한 우회 · `--server` 토큰 탈취 (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README.md) — `tools/list`만 막고 `tools/call`은 통과, `--server` 인자 주입으로 Bearer 토큰 유출, 3.9.0+ | `K8SMCP` |
+| 11-30 | [Cacti `4HTTP2ROOT` — 게스트 계정에서 4번의 요청으로 RCE](cacti-4http2root-zeroday/README.md) — 1.2.31 이하·Guest 활성 시 비인증 실행, 11/27 실제 악용 포착, 1.2.32 전까지 게스트 차단·수동 패치(8910e2a) | `CACTI` |
 | 11-29 | [AWS re:Invent 2026 — 키노트 5개와 보안 트랙 실무 가이드](aws-reinvent-2026-guide/README.md) — 한국시간 키노트 일정·연사, 보안 세션 120개 중 먼저 볼 12개, 사내 에이전트 점검 5항목 | `REINVENT` |
 | 11-29 | [양자내성암호(PQC) — 인증서는 그대로, TLS 키 교환만 `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README.md) — `openssl s_client` 한 줄 확인법, 네이버·카카오 적용 실측, NGINX·클라우드 적용과 ClientHello 분할 함정 | `PQC` |
 | 11-29 | [Docker Engine, `docker cp` 하는 동안 `:ro` 마운트가 열린다](docker-engine-cve-2026-135124/README.md) — TOCTOU 경쟁 컨디션, 29.10.1 미만, 앱 이미지 교체로는 해결되지 않음 | `DOCKER` |
@@ -27,7 +28,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 12편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 13편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -54,6 +55,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | 게스트가 저장한 SQL 문자열이 그래프 프리뷰 `LIMIT` 절에 붙어 `poller_item.arg1`을 바꾸고 폴러가 `popen()`으로 실행 — 1.2.31 이하, 11/27 실제 악용 관측, CVE 미부여·1.2.32 미출시 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | 양자내성암호(PQC) · TLS 키 교환 | 인증서 교체가 아니다 — TLS 1.3 키 교환만 `X25519 + ML-KEM-768` 하이브리드(RFC 10024, `0x11EC`)로, `openssl s_client -brief`로 협상 그룹 확인 | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS 헤더 우회 (CVE-2026-137480) | 클라이언트 인증은 host 단위인데 `Ssl-Client-*` 헤더는 Ingress 단위로 계산 — `optional_no_ca` 이웃을 거쳐 `Ssl-Client-Verify: SUCCESS` 위조, 3.7.18·3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
 | Traefik 세미콜론 경로 인증 우회 (CVE-2026-137481) | `sanitizePath`가 남긴 `/..;x/`로 공개·보호 라우터가 같은 Java 백엔드를 공유하면 인증 미들웨어 우회, 2.11.62·3.7.18 | `TRAEFIK` | [KR](traefik-cve-2026-137481-gh-cli/README.md) · [EN](traefik-cve-2026-137481-gh-cli/README_en.md) |
@@ -149,6 +151,12 @@ bash audit_ssm_windows_ami.sh
 # AI 보안 툴 4선 — 환경 점검과 설치 명령 확인 (읽기 전용, 설치하지 않음)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-ai-security-agents-2026-11/README_tools.sh
 bash README_tools.sh --print-install
+```
+
+```bash
+# Cacti 4HTTP2ROOT — guest 계정·수치 설정·폴러 명령·로그 흔적 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/cacti-4http2root-zeroday/check_cacti_4http2root.sh
+bash check_cacti_4http2root.sh --csv
 ```
 
 ```bash

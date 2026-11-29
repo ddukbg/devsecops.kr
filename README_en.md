@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-30 | [Cacti `4HTTP2ROOT` — RCE from a guest account in four requests](cacti-4http2root-zeroday/README_en.md) — unauthenticated on 1.2.31 and earlier with guest enabled, exploitation observed on 11-27, guest off plus the manual patch (8910e2a) until 1.2.32 | `CACTI` |
 | 11-30 | [GitHub AI security and agent trends, four picks](github-ai-security-agents-2026-11/README_en.md) — Claude-BugHunter (28.3k★), PyRIT v1.2, OpenSandbox/CubeSandbox and Hody across attack validation, execution isolation and evidence masking, plus four checks before adopting | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` auth bypass & `--server` token theft (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README_en.md) — `tools/list`-only filtering bypassed via `tools/call`, `--server` flag exfiltrates ServiceAccount Bearer tokens, fixed in 3.9.0 | `K8SMCP` |
 | 11-29 | [AWS re:Invent 2026 — five keynotes and the security track, for practitioners](aws-reinvent-2026-guide/README_en.md) — KST keynote times and speakers, 12 of ~120 security sessions to book first, five checks to run in your own org | `REINVENT` |
@@ -27,7 +28,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 7
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 12
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 13
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
 - [Quick checks](#quick) — runnable read-only scripts
@@ -54,6 +55,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | A guest-stored SQL string reaches the graph preview `LIMIT` clause, rewrites `poller_item.arg1`, and the poller runs it through `popen()`; 1.2.31 and earlier, exploitation seen 11-27, no CVE and no 1.2.32 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | Post-quantum key exchange (PQC) · TLS | Not a certificate swap — make the TLS 1.3 key exchange `X25519 + ML-KEM-768` hybrid (RFC 10024, `0x11EC`) and read the negotiated group with `openssl s_client -brief` | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS header bypass (CVE-2026-137480) | Client auth applies per host since v3.7.15 while `Ssl-Client-*` headers are built per Ingress, so an `optional_no_ca` neighbour lets a forged `Ssl-Client-Verify: SUCCESS` through; fixed in 3.7.18 / 3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
 | Traefik semicolon path authorization bypass (CVE-2026-137481) | `sanitizePath` leaves `/..;x/` unresolved, so public and protected routers sharing a Java backend skip auth middleware; 2.11.62 / 3.7.18 | `TRAEFIK` | [KR](traefik-cve-2026-137481-gh-cli/README.md) · [EN](traefik-cve-2026-137481-gh-cli/README_en.md) |
@@ -125,6 +127,12 @@ Every script is read-only and does not change the system.
 # AI security tools, four picks — environment check and install commands (read-only, installs nothing)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-ai-security-agents-2026-11/README_tools.sh
 bash README_tools.sh --print-install
+```
+
+```bash
+# Cacti 4HTTP2ROOT — guest account, numeric settings, poller commands and log artifacts (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/cacti-4http2root-zeroday/check_cacti_4http2root.sh
+bash check_cacti_4http2root.sh --csv
 ```
 
 ```bash
