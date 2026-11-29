@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-30 | [GitHub AI 보안·에이전트 트렌드 4선](github-ai-security-agents-2026-11/README.md) — Claude-BugHunter(28.3k★)·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody, 공격 검증·실행 격리·증거 마스킹 3계층 비교와 도입 전 점검 4 | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` 권한 우회 · `--server` 토큰 탈취 (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README.md) — `tools/list`만 막고 `tools/call`은 통과, `--server` 인자 주입으로 Bearer 토큰 유출, 3.9.0+ | `K8SMCP` |
 | 11-29 | [AWS re:Invent 2026 — 키노트 5개와 보안 트랙 실무 가이드](aws-reinvent-2026-guide/README.md) — 한국시간 키노트 일정·연사, 보안 세션 120개 중 먼저 볼 12개, 사내 에이전트 점검 5항목 | `REINVENT` |
 | 11-29 | [양자내성암호(PQC) — 인증서는 그대로, TLS 키 교환만 `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README.md) — `openssl s_client` 한 줄 확인법, 네이버·카카오 적용 실측, NGINX·클라우드 적용과 ClientHello 분할 함정 | `PQC` |
@@ -101,6 +102,7 @@
 | OpenShell (CNCF) | 에이전트를 OS 커널 수준에서 격리하는 오픈소스 런타임, 0.1.x 한계 | `OPEN` | [KR](openshell-cncf/README.md) · [EN](openshell-cncf/README_en.md) |
 | 가짜 Ollama BYOVD + MCP | 가짜 한국어 Ollama 사이트의 백신 무력화 드라이버와 무인증 SSE MCP 서버 패치 | `OLLAMA` | [KR](fake-ollama-byovd-mcp/README.md) · [EN](fake-ollama-byovd-mcp/README_en.md) |
 | OpenRouter 프롬프트 탈취 | ZDR은 첫 번째 홉만 지킨다 — 업스트림 추론 제공자 점검과 토큰 로테이션 | `OPENROUTER` | [KR](openrouter-prompt-theft/README.md) · [EN](openrouter-prompt-theft/README_en.md) |
+| GitHub AI 보안 툴 4선 | Claude-BugHunter·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody — 레드팀은 허가 범위, 샌드박스는 격리 등급, 마스킹은 공개된 한계까지 | `AISEC` | [KR](github-ai-security-agents-2026-11/README.md) · [EN](github-ai-security-agents-2026-11/README_en.md) |
 
 ### 실무 가이드
 
@@ -141,6 +143,12 @@ bash check_pdf_redaction.sh document.pdf
 # AWS Windows AMI · SSM Agent · DHMC 노출 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-ssm-agent-cve-2026-134069/audit_ssm_windows_ami.sh
 bash audit_ssm_windows_ami.sh
+```
+
+```bash
+# AI 보안 툴 4선 — 환경 점검과 설치 명령 확인 (읽기 전용, 설치하지 않음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-ai-security-agents-2026-11/README_tools.sh
+bash README_tools.sh --print-install
 ```
 
 ```bash

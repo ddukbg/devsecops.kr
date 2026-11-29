@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-30 | [GitHub AI security and agent trends, four picks](github-ai-security-agents-2026-11/README_en.md) — Claude-BugHunter (28.3k★), PyRIT v1.2, OpenSandbox/CubeSandbox and Hody across attack validation, execution isolation and evidence masking, plus four checks before adopting | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` auth bypass & `--server` token theft (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README_en.md) — `tools/list`-only filtering bypassed via `tools/call`, `--server` flag exfiltrates ServiceAccount Bearer tokens, fixed in 3.9.0 | `K8SMCP` |
 | 11-29 | [AWS re:Invent 2026 — five keynotes and the security track, for practitioners](aws-reinvent-2026-guide/README_en.md) — KST keynote times and speakers, 12 of ~120 security sessions to book first, five checks to run in your own org | `REINVENT` |
 | 11-29 | [Post-quantum key exchange (PQC): keep the certificate, switch `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README_en.md) — a one-line `openssl s_client` check, Naver/Kakao measured, NGINX and cloud rollout, fragmented ClientHello pitfall | `PQC` |
@@ -101,6 +102,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | OpenShell (CNCF) | Open-source runtime isolating agents at the OS kernel level; 0.1.x limits | `OPEN` | [KR](openshell-cncf/README.md) · [EN](openshell-cncf/README_en.md) |
 | Fake Ollama BYOVD + MCP | A fake Korean Ollama site shipping an antivirus-killing driver, and unauthenticated SSE MCP server patches | `OLLAMA` | [KR](fake-ollama-byovd-mcp/README.md) · [EN](fake-ollama-byovd-mcp/README_en.md) |
 | OpenRouter prompt theft | ZDR protects only the first hop — upstream inference provider review and token rotation | `OPENROUTER` | [KR](openrouter-prompt-theft/README.md) · [EN](openrouter-prompt-theft/README_en.md) |
+| Four GitHub AI security tools | Claude-BugHunter, PyRIT v1.2, OpenSandbox/CubeSandbox and Hody — red-team within authorisation, check the isolation grade, know the published masking limits | `AISEC` | [KR](github-ai-security-agents-2026-11/README.md) · [EN](github-ai-security-agents-2026-11/README_en.md) |
 
 ### Practical guides
 
@@ -118,6 +120,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# AI security tools, four picks — environment check and install commands (read-only, installs nothing)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-ai-security-agents-2026-11/README_tools.sh
+bash README_tools.sh --print-install
+```
 
 ```bash
 # Docker Engine version and running containers with :ro bind mounts (read-only)
