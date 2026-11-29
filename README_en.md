@@ -13,6 +13,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 | Date | Topic | DM keyword |
 | --- | --- | --- |
 | 11-30 | [November 2026 in review — 15 breaches and the paperwork that passed](korea-breach-closing-2026-11/README_en.md) — KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms; 1,019 reports Jan–Oct (2.3× last year), four gaps the checklist missed and a decryption-point inventory | `NOV30` |
+| 11-30 | [Gmail third-party "Send as" sunset (Jan 2027) — Cloudflare, AWS SES & DMARC migration](gmail-sendas-sunset-2027/README_en.md) — consumer Gmail ends third-party Send as, web POP and Gmailify; Workspace & inbound forwarding exempt; 4 migration options & OAuth extension risk | `SENDAS` |
 | 11-30 | [Cacti `4HTTP2ROOT` — RCE from a guest account in four requests](cacti-4http2root-zeroday/README_en.md) — unauthenticated on 1.2.31 and earlier with guest enabled, exploitation observed on 11-27, guest off plus the manual patch (8910e2a) until 1.2.32 | `CACTI` |
 | 11-30 | [GitHub AI security and agent trends, four picks](github-ai-security-agents-2026-11/README_en.md) — Claude-BugHunter (28.3k★), PyRIT v1.2, OpenSandbox/CubeSandbox and Hody across attack validation, execution isolation and evidence masking, plus four checks before adopting | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` auth bypass & `--server` token theft (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README_en.md) — `tools/list`-only filtering bypassed via `tools/call`, `--server` flag exfiltrates ServiceAccount Bearer tokens, fixed in 3.9.0 | `K8SMCP` |
@@ -29,7 +30,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 8
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 13
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 14
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
 - [Quick checks](#quick) — runnable read-only scripts
@@ -57,6 +58,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Gmail third-party "Send as" sunset (Jan 2027) | Consumer Gmail retires third-party Send as (web & mobile), web POP and Gmailify; Workspace & Cloudflare inbound forwarding exempt; AWS SES Easy DKIM/Custom MAIL FROM & Cloudflare SMTPS :465 migration | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
 | Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | A guest-stored SQL string reaches the graph preview `LIMIT` clause, rewrites `poller_item.arg1`, and the poller runs it through `popen()`; 1.2.31 and earlier, exploitation seen 11-27, no CVE and no 1.2.32 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | Post-quantum key exchange (PQC) · TLS | Not a certificate swap — make the TLS 1.3 key exchange `X25519 + ML-KEM-768` hybrid (RFC 10024, `0x11EC`) and read the negotiated group with `openssl s_client -brief` | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS header bypass (CVE-2026-137480) | Client auth applies per host since v3.7.15 while `Ssl-Client-*` headers are built per Ingress, so an `optional_no_ca` neighbour lets a forged `Ssl-Client-Verify: SUCCESS` through; fixed in 3.7.18 / 3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
@@ -233,4 +235,12 @@ curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/jenkins-sc
 bash check_jenkins_script_security.sh --url "$JENKINS_URL" --user bot --token "$TOKEN" --jenkins-home /var/lib/jenkins
 ```
 
+```bash
+# Custom domain MX / SPF / DKIM / DMARC / AWS SES & Cloudflare SMTPS readiness audit (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/gmail-sendas-sunset-2027/check_domain_mail_readiness.sh
+bash check_domain_mail_readiness.sh yourdomain.com
+```
+
 > The documents and scripts here are aids for triage. Check vendor advisories and your organization's policy as well.
+
+| 2026-11-30 | **Google Brotli Decoder OOB Write (Node.js · Envoy Proxy)** | CVE-2026-111497 (CVSS 9.2) | BROTLI | [English Guide](./brotli-cve-2026-111497/README_en.md) · [한국어](./brotli-cve-2026-111497/README.md) | [check_brotli_exposure.sh](./brotli-cve-2026-111497/check_brotli_exposure.sh) |
