@@ -240,3 +240,5 @@ bash check_domain_mail_readiness.sh yourdomain.com
 ```
 
 > 이 저장소의 문서와 스크립트는 점검 보조용입니다. 벤더 권고와 조직 정책을 함께 확인하세요.
+
+| 2026-11-30 | **Google Brotli 디코더 OOB Write (Node.js · Envoy Proxy)** | CVE-2026-111497 (CVSS 9.2) | BROTLI | [한국어 가이드](./brotli-cve-2026-111497/README.md) · [English](./brotli-cve-2026-111497/README_en.md) | [check_brotli_exposure.sh](./brotli-cve-2026-111497/check_brotli_exposure.sh) |

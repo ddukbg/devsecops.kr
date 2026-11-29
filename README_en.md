@@ -234,3 +234,5 @@ bash check_domain_mail_readiness.sh yourdomain.com
 ```
 
 > The documents and scripts here are aids for triage. Check vendor advisories and your organization's policy as well.
+
+| 2026-11-30 | **Google Brotli Decoder OOB Write (Node.js · Envoy Proxy)** | CVE-2026-111497 (CVSS 9.2) | BROTLI | [English Guide](./brotli-cve-2026-111497/README_en.md) · [한국어](./brotli-cve-2026-111497/README.md) | [check_brotli_exposure.sh](./brotli-cve-2026-111497/check_brotli_exposure.sh) |
