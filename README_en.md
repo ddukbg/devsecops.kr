@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-30 | [November 2026 in review — 15 breaches and the paperwork that passed](korea-breach-closing-2026-11/README_en.md) — KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms; 1,019 reports Jan–Oct (2.3× last year), four gaps the checklist missed and a decryption-point inventory | `NOV30` |
 | 11-30 | [Cacti `4HTTP2ROOT` — RCE from a guest account in four requests](cacti-4http2root-zeroday/README_en.md) — unauthenticated on 1.2.31 and earlier with guest enabled, exploitation observed on 11-27, guest off plus the manual patch (8910e2a) until 1.2.32 | `CACTI` |
 | 11-30 | [GitHub AI security and agent trends, four picks](github-ai-security-agents-2026-11/README_en.md) — Claude-BugHunter (28.3k★), PyRIT v1.2, OpenSandbox/CubeSandbox and Hody across attack validation, execution isolation and evidence masking, plus four checks before adopting | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` auth bypass & `--server` token theft (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README_en.md) — `tools/list`-only filtering bypassed via `tools/call`, `--server` flag exfiltrates ServiceAccount Bearer tokens, fixed in 3.9.0 | `K8SMCP` |
@@ -27,7 +28,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 ## Collections
 
-- [🚨 Korean incidents & data breaches](#kr-breach) — 7
+- [🚨 Korean incidents & data breaches](#kr-breach) — 8
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 13
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
@@ -40,6 +41,7 @@ Breaches confirmed in Korea, plus the defence rules pulled out of each one.
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| November 2026 in review (the whole month) | KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms, five international cases; "no deficiencies" versus the four places it actually broke, plus decryption points, BOLA and rate limits | `NOV30` | [EN](korea-breach-closing-2026-11/README_en.md) · [KR](korea-breach-closing-2026-11/README.md) |
 | Korean breaches, November 2026 | 37 financial companies, KEPCO, Samsung Securities, KICC, CJ Olive Young, Danawa, Suhyup Bank, Hotel Story — the external entry points that keep getting hit, with lookup and response checklists | `KR` `DOSSIER` `FIN` `KICC` `KEPCO` `SAMSUNG` `VOC` | [KR](korea-breach-tracker-2026-11/README.md) · [EN](korea-breach-tracker-2026-11/README_en.md) |
 | Four Korean breaches in four days (2026-11-28) | Korea Post 113,855 people in one day, Danawa leak admission, E9pay 90+ attacks and KRW 2.5bn, KOFST 210,000 records — lookup-API authorisation and withdrawal controls | `DOMINO` | [KR](kr-breach-domino-2026-11-28/README.md) · [EN](kr-breach-domino-2026-11-28/README_en.md) |
 | KEPCO: encrypted at rest, leaked in plaintext | Why encryption at rest cannot stop the app/API decryption layer; response minimisation and object-level authorisation checklists | `PLAIN` | [KR](kepco-plaintext-exfiltration/README.md) · [EN](kepco-plaintext-exfiltration/README_en.md) |
@@ -127,6 +129,12 @@ Every script is read-only and does not change the system.
 # AI security tools, four picks — environment check and install commands (read-only, installs nothing)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-ai-security-agents-2026-11/README_tools.sh
 bash README_tools.sh --print-install
+```
+
+```bash
+# November review — where plaintext is produced, object-level auth, rate limits (read-only static search)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/korea-breach-closing-2026-11/check_app_dataflow.sh
+bash check_app_dataflow.sh --repo /path/to/your/api
 ```
 
 ```bash

@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-30 | [2026년 11월 결산 — 국내외 유출 15건과 '서류는 통과했다'](korea-breach-closing-2026-11/README.md) — 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+240만 건·금보원 48개사, 1~10월 신고 1,019건(작년 2.3배), 점검표가 놓친 4개 지점과 복호화 지점 인벤토리 | `NOV30` |
 | 11-30 | [GitHub AI 보안·에이전트 트렌드 4선](github-ai-security-agents-2026-11/README.md) — Claude-BugHunter(28.3k★)·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody, 공격 검증·실행 격리·증거 마스킹 3계층 비교와 도입 전 점검 4 | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` 권한 우회 · `--server` 토큰 탈취 (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README.md) — `tools/list`만 막고 `tools/call`은 통과, `--server` 인자 주입으로 Bearer 토큰 유출, 3.9.0+ | `K8SMCP` |
 | 11-30 | [Cacti `4HTTP2ROOT` — 게스트 계정에서 4번의 요청으로 RCE](cacti-4http2root-zeroday/README.md) — 1.2.31 이하·Guest 활성 시 비인증 실행, 11/27 실제 악용 포착, 1.2.32 전까지 게스트 차단·수동 패치(8910e2a) | `CACTI` |
@@ -27,7 +28,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 8편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 13편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
@@ -40,6 +41,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026년 11월 결산 (11월 한 달) | 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+회원번호 240만 건·금융보안원 48개사·국외 5건, '영향평가 결함 없음'과 실제 침해 지점 4쌍, 복호화 지점·BOLA·호출량 3원칙 | `NOV30` | [KR](korea-breach-closing-2026-11/README.md) · [EN](korea-breach-closing-2026-11/README_en.md) |
 | 2026년 11월 국내 유출 정리 | 금융권 37곳·한전·삼성증권·KICC·CJ올리브영·다나와·수협은행·호텔스토리까지, 반복해서 뚫린 외부 접점과 조회·대응 체크리스트 | `KR` `DOSSIER` `FIN` `KICC` `KEPCO` `SAMSUNG` `VOC` | [KR](korea-breach-tracker-2026-11/README.md) · [EN](korea-breach-tracker-2026-11/README_en.md) |
 | 국내 연쇄 해킹 4건 (2026-11-28) | 인터넷우체국 하루치 11만 3,855명·다나와 유출 인정·이나인페이 90여 회 25억 원·과기공제회 21만 건, 조회 API 인가와 출금 통제 | `DOMINO` | [KR](kr-breach-domino-2026-11-28/README.md) · [EN](kr-breach-domino-2026-11-28/README_en.md) |
 | 한전 — 저장은 암호문, 유출은 평문 | 암호키 유출·비인가 접근 없이 복호화된 평문이 나간 구조, Encryption at Rest로 못 막는 앱·API 복호화 계층, 응답 최소화·객체 인가 체크리스트 | `PLAIN` | [KR](kepco-plaintext-exfiltration/README.md) · [EN](kepco-plaintext-exfiltration/README_en.md) |
@@ -133,6 +135,12 @@ sudo bash check_nfs2root.sh --csv
 # Java4Shell / NGINX2Shell 발동 조건 확인
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/java4shell-nginx2shell/check_java_nginx_exposure.sh
 bash check_java_nginx_exposure.sh
+```
+
+```bash
+# 11월 결산 — 평문이 만들어지는 지점·객체 인가·호출량 정적 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/korea-breach-closing-2026-11/check_app_dataflow.sh
+bash check_app_dataflow.sh --repo /path/to/your/api
 ```
 
 ```bash
