@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-30 | [Gmail 외부 도메인 ‘Send as’ 2027년 1월 완전 종료 — Cloudflare · AWS SES · DMARC 전환 가이드](gmail-sendas-sunset-2027/README.md) — 외부 계정 Send as·웹 POP·Gmailify 종료, Workspace·수신 포워딩 예외, 대안 4종 비교와 비공식 확장 OAuth 탈취 주의 | `SENDAS` |
 | 11-30 | [GitHub AI 보안·에이전트 트렌드 4선](github-ai-security-agents-2026-11/README.md) — Claude-BugHunter(28.3k★)·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody, 공격 검증·실행 격리·증거 마스킹 3계층 비교와 도입 전 점검 4 | `AISEC` |
 | 11-29 | [`mcp-server-kubernetes` 권한 우회 · `--server` 토큰 탈취 (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README.md) — `tools/list`만 막고 `tools/call`은 통과, `--server` 인자 주입으로 Bearer 토큰 유출, 3.9.0+ | `K8SMCP` |
 | 11-30 | [Cacti `4HTTP2ROOT` — 게스트 계정에서 4번의 요청으로 RCE](cacti-4http2root-zeroday/README.md) — 1.2.31 이하·Guest 활성 시 비인증 실행, 11/27 실제 악용 포착, 1.2.32 전까지 게스트 차단·수동 패치(8910e2a) | `CACTI` |
@@ -28,7 +29,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 13편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 14편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -55,6 +56,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Gmail 외부 도메인 `Send as` 2027.01 종료 | 개인 Gmail 외부 계정 `Send as`·웹 POP·Gmailify 완전 종료 — Workspace·수신 포워딩 예외, Cloudflare Email Service(465 SMTPS)·AWS SES Easy DKIM/DMARC 정렬, 비공식 확장 OAuth 탈취 주의 | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
 | Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | 게스트가 저장한 SQL 문자열이 그래프 프리뷰 `LIMIT` 절에 붙어 `poller_item.arg1`을 바꾸고 폴러가 `popen()`으로 실행 — 1.2.31 이하, 11/27 실제 악용 관측, CVE 미부여·1.2.32 미출시 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | 양자내성암호(PQC) · TLS 키 교환 | 인증서 교체가 아니다 — TLS 1.3 키 교환만 `X25519 + ML-KEM-768` 하이브리드(RFC 10024, `0x11EC`)로, `openssl s_client -brief`로 협상 그룹 확인 | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
 | Traefik Ingress NGINX mTLS 헤더 우회 (CVE-2026-137480) | 클라이언트 인증은 host 단위인데 `Ssl-Client-*` 헤더는 Ingress 단위로 계산 — `optional_no_ca` 이웃을 거쳐 `Ssl-Client-Verify: SUCCESS` 위조, 3.7.18·3.8.0-rc.2 | `MTLS` | [KR](traefik-mtls-cve-2026-137480/README.md) · [EN](traefik-mtls-cve-2026-137480/README_en.md) |
@@ -229,6 +231,12 @@ bash check_jenkins_script_security.sh --url "$JENKINS_URL" --user bot --token "$
 # mcp-server-kubernetes 버전 · cluster-admin 바인딩 SA 노출 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/k8s-mcp-cve-2026-61459/check_k8s_mcp_exposure.sh
 bash check_k8s_mcp_exposure.sh
+```
+
+```bash
+# 커스텀 도메인 MX · SPF · DKIM · DMARC · AWS SES / Cloudflare SMTPS 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/gmail-sendas-sunset-2027/check_domain_mail_readiness.sh
+bash check_domain_mail_readiness.sh yourdomain.com
 ```
 
 > 이 저장소의 문서와 스크립트는 점검 보조용입니다. 벤더 권고와 조직 정책을 함께 확인하세요.
