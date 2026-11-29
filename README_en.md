@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 11-29 | [`mcp-server-kubernetes` auth bypass & `--server` token theft (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README_en.md) — `tools/list`-only filtering bypassed via `tools/call`, `--server` flag exfiltrates ServiceAccount Bearer tokens, fixed in 3.9.0 | `K8SMCP` |
 | 11-29 | [AWS re:Invent 2026 — five keynotes and the security track, for practitioners](aws-reinvent-2026-guide/README_en.md) — KST keynote times and speakers, 12 of ~120 security sessions to book first, five checks to run in your own org | `REINVENT` |
 | 11-29 | [Post-quantum key exchange (PQC): keep the certificate, switch `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README_en.md) — a one-line `openssl s_client` check, Naver/Kakao measured, NGINX and cloud rollout, fragmented ClientHello pitfall | `PQC` |
 | 11-29 | [Docker Engine: a `docker cp` opens `:ro` mounts](docker-engine-cve-2026-135124/README_en.md) — TOCTOU race below 29.10.1; not fixed by swapping images | `DOCKER` |
@@ -90,6 +91,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | Claude, the Riemann hypothesis and encryption | The proof does not break RSA — unconditional GRH results, the AI × Lean verification turning point, retiring 1024-bit RSA and crypto-agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
 | AI agent gateways | Google Workspace restricts direct REST calls from agents (2027-02-01) and AWS opens ELB for Envoy GA — both funnel inspection and patching through one gateway | `MCP` | [KR](ai-agent-mcp-envoy-gateway/README.md) · [EN](ai-agent-mcp-envoy-gateway/README_en.md) |
 | AI agent intrusions | EU Commission, Korean universities, finance and diplomacy; ARTEX / Storm-0940 / KimJEN automating recon, intrusion and defacement | `AI` | [KR](ai-agent-attacks/README.md) · [EN](ai-agent-attacks/README_en.md) |

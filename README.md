@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 11-29 | [`mcp-server-kubernetes` 권한 우회 · `--server` 토큰 탈취 (`CVE-2026-46519` · `CVE-2026-61459`)](k8s-mcp-cve-2026-61459/README.md) — `tools/list`만 막고 `tools/call`은 통과, `--server` 인자 주입으로 Bearer 토큰 유출, 3.9.0+ | `K8SMCP` |
 | 11-29 | [AWS re:Invent 2026 — 키노트 5개와 보안 트랙 실무 가이드](aws-reinvent-2026-guide/README.md) — 한국시간 키노트 일정·연사, 보안 세션 120개 중 먼저 볼 12개, 사내 에이전트 점검 5항목 | `REINVENT` |
 | 11-29 | [양자내성암호(PQC) — 인증서는 그대로, TLS 키 교환만 `X25519MLKEM768`](pqc-hybrid-tls-x25519mlkem768/README.md) — `openssl s_client` 한 줄 확인법, 네이버·카카오 적용 실측, NGINX·클라우드 적용과 ClientHello 분할 함정 | `PQC` |
 | 11-29 | [Docker Engine, `docker cp` 하는 동안 `:ro` 마운트가 열린다](docker-engine-cve-2026-135124/README.md) — TOCTOU 경쟁 컨디션, 29.10.1 미만, 앱 이미지 교체로는 해결되지 않음 | `DOCKER` |
@@ -27,7 +28,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 7편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 12편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 11편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -90,6 +91,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| `mcp-server-kubernetes` 권한 우회 · 토큰 탈취 | `ALLOW_ONLY_READONLY_TOOLS`가 `tools/list`만 가리고 `tools/call`은 우회(`< 3.6.0`), `kubectl_get` `--server` 인자 주입으로 Bearer 토큰 유출(`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | 클로드 · 리만 가설과 암호 | 리만 가설 증명은 RSA를 뚫지 않는다 — GRH 조건부 정리의 확정, AI×Lean 검증 전환점, 1024-bit RSA 퇴출과 Crypto-Agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
 | AI 에이전트 게이트웨이 | Google Workspace REST 직결 제한(2027-02-01)과 AWS ELB for Envoy GA — 검사와 패치를 단일 관문으로 모으는 두 발표 | `MCP` | [KR](ai-agent-mcp-envoy-gateway/README.md) · [EN](ai-agent-mcp-envoy-gateway/README_en.md) |
 | AI 에이전트 주도 침해 | EU 집행위·국내 대학·금융·외교에서 정찰·침투·웹 변조를 자동화한 사고, ARTEX/Storm-0940/KimJEN | `AI` | [KR](ai-agent-attacks/README.md) · [EN](ai-agent-attacks/README_en.md) |
@@ -205,6 +207,12 @@ bash check_agent_gateway_usage.sh --dir .
 # Jenkins Script Security 샌드박스 탈출(CVE-2026-136835) 노출 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/jenkins-script-security-cve-2026-136835/check_jenkins_script_security.sh
 bash check_jenkins_script_security.sh --url "$JENKINS_URL" --user bot --token "$TOKEN" --jenkins-home /var/lib/jenkins
+```
+
+```bash
+# mcp-server-kubernetes 버전 · cluster-admin 바인딩 SA 노출 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/k8s-mcp-cve-2026-61459/check_k8s_mcp_exposure.sh
+bash check_k8s_mcp_exposure.sh
 ```
 
 > 이 저장소의 문서와 스크립트는 점검 보조용입니다. 벤더 권고와 조직 정책을 함께 확인하세요.
