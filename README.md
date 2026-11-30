@@ -250,3 +250,5 @@ bash check_domain_mail_readiness.sh yourdomain.com
 > 이 저장소의 문서와 스크립트는 점검 보조용입니다. 벤더 권고와 조직 정책을 함께 확인하세요.
 
 | 2026-11-30 | **Google Brotli 디코더 OOB Write (Node.js · Envoy Proxy)** | CVE-2026-111497 (CVSS 9.2) | BROTLI | [한국어 가이드](./brotli-cve-2026-111497/README.md) · [English](./brotli-cve-2026-111497/README_en.md) | [check_brotli_exposure.sh](./brotli-cve-2026-111497/check_brotli_exposure.sh) |
+
+| 2026-11-30 | **한국거래소(KRX) 상장공시시스템(KIND) 악성코드 침해사고 및 대외 웹 보안 가이드** | 국내 금융·공시 인프라 침해사고 | KRX | [한국어 가이드](./krx-kind-malware-breach-2026-11/README.md) · [English](./krx-kind-malware-breach-2026-11/README_en.md) | [check_krx_web_upload_audit.sh](./krx-kind-malware-breach-2026-11/check_krx_web_upload_audit.sh) |
