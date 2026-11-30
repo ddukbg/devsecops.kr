@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [RSA-2048 "해독설" 팩트체크 — 머스크의 7단어와 실제 공개 기록](musk-rsa2048-rumor-factcheck/README.md) — 증거 0건, 공개 최고 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 본인 "실사용 RSA-2048 영향 없음·RSA-1024는 취약", AES·비트코인·TLS 1.3 무관와 NIST 2030/2035 인벤토리 | `RSA2048` |
 | 11-30 | [2026년 11월 결산 — 국내외 유출 15건과 '서류는 통과했다'](korea-breach-closing-2026-11/README.md) — 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+240만 건·금보원 48개사, 1~10월 신고 1,019건(작년 2.3배), 점검표가 놓친 4개 지점과 복호화 지점 인벤토리 | `NOV30` |
 | 11-30 | [Gmail 외부 도메인 ‘Send as’ 2027년 1월 완전 종료 — Cloudflare · AWS SES · DMARC 전환 가이드](gmail-sendas-sunset-2027/README.md) — 외부 계정 Send as·웹 POP·Gmailify 종료, Workspace·수신 포워딩 예외, 대안 4종 비교와 비공식 확장 OAuth 탈취 주의 | `SENDAS` |
 | 11-30 | [GitHub AI 보안·에이전트 트렌드 4선](github-ai-security-agents-2026-11/README.md) — Claude-BugHunter(28.3k★)·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody, 공격 검증·실행 격리·증거 마스킹 3계층 비교와 도입 전 점검 4 | `AISEC` |
@@ -99,6 +100,7 @@
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | `mcp-server-kubernetes` 권한 우회 · 토큰 탈취 | `ALLOW_ONLY_READONLY_TOOLS`가 `tools/list`만 가리고 `tools/call`은 우회(`< 3.6.0`), `kubectl_get` `--server` 인자 주입으로 Bearer 토큰 유출(`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
+| RSA-2048 해독설 팩트체크 | 머스크의 7단어로 퍼진 소문 — 증거는 0건, 공개 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 실무 숫자는 RSA-1024와 NIST 2030/2035 | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
 | 클로드 · 리만 가설과 암호 | 리만 가설 증명은 RSA를 뚫지 않는다 — GRH 조건부 정리의 확정, AI×Lean 검증 전환점, 1024-bit RSA 퇴출과 Crypto-Agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
 | AI 에이전트 게이트웨이 | Google Workspace REST 직결 제한(2027-02-01)과 AWS ELB for Envoy GA — 검사와 패치를 단일 관문으로 모으는 두 발표 | `MCP` | [KR](ai-agent-mcp-envoy-gateway/README.md) · [EN](ai-agent-mcp-envoy-gateway/README_en.md) |
 | AI 에이전트 주도 침해 | EU 집행위·국내 대학·금융·외교에서 정찰·침투·웹 변조를 자동화한 사고, ARTEX/Storm-0940/KimJEN | `AI` | [KR](ai-agent-attacks/README.md) · [EN](ai-agent-attacks/README_en.md) |
@@ -185,6 +187,12 @@ bash check_pqc_tls.sh naver.com kakao.com github.com
 # Traefik 버전 · access log 흔적 · gh CLI 버전 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/traefik-cve-2026-137481-gh-cli/check_traefik_ghcli.sh
 bash check_traefik_ghcli.sh --context prod
+```
+
+```bash
+# RSA 사용처 인벤토리 — SSH 키·로컬 인증서·TLS 엔드포인트 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/musk-rsa2048-rumor-factcheck/check_rsa_inventory.sh
+bash check_rsa_inventory.sh --hosts hosts.txt
 ```
 
 ```bash

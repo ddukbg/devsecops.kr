@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [RSA-2048 "cracked" rumor — fact check on Musk's seven words](musk-rsa2048-rumor-factcheck/README_en.md) — zero evidence, public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), the author's own "no impact on deployed RSA-2048, but RSA-1024 is exposed", why AES, Bitcoin and TLS 1.3 are not affected, and a NIST 2030/2035 inventory | `RSA2048` |
 | 11-30 | [November 2026 in review — 15 breaches and the paperwork that passed](korea-breach-closing-2026-11/README_en.md) — KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms; 1,019 reports Jan–Oct (2.3× last year), four gaps the checklist missed and a decryption-point inventory | `NOV30` |
 | 11-30 | [Gmail third-party "Send as" sunset (Jan 2027) — Cloudflare, AWS SES & DMARC migration](gmail-sendas-sunset-2027/README_en.md) — consumer Gmail ends third-party Send as, web POP and Gmailify; Workspace & inbound forwarding exempt; 4 migration options & OAuth extension risk | `SENDAS` |
 | 11-30 | [Cacti `4HTTP2ROOT` — RCE from a guest account in four requests](cacti-4http2root-zeroday/README_en.md) — unauthenticated on 1.2.31 and earlier with guest enabled, exploitation observed on 11-27, guest off plus the manual patch (8910e2a) until 1.2.32 | `CACTI` |
@@ -99,6 +100,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
+| RSA-2048 crack rumor fact check | Seven words from Musk — no evidence, the public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), and the number that matters is RSA-1024 against NIST's 2030/2035 schedule | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
 | Claude, the Riemann hypothesis and encryption | The proof does not break RSA — unconditional GRH results, the AI × Lean verification turning point, retiring 1024-bit RSA and crypto-agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
 | AI agent gateways | Google Workspace restricts direct REST calls from agents (2027-02-01) and AWS opens ELB for Envoy GA — both funnel inspection and patching through one gateway | `MCP` | [KR](ai-agent-mcp-envoy-gateway/README.md) · [EN](ai-agent-mcp-envoy-gateway/README_en.md) |
 | AI agent intrusions | EU Commission, Korean universities, finance and diplomacy; ARTEX / Storm-0940 / KimJEN automating recon, intrusion and defacement | `AI` | [KR](ai-agent-attacks/README.md) · [EN](ai-agent-attacks/README_en.md) |
@@ -155,6 +157,12 @@ bash check_docker_ro_cp.sh --csv
 # TLS hybrid key exchange (X25519MLKEM768) negotiation check (read-only, OpenSSL 3.5+)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/pqc-hybrid-tls-x25519mlkem768/check_pqc_tls.sh
 bash check_pqc_tls.sh naver.com kakao.com github.com
+```
+
+```bash
+# RSA inventory — SSH keys, local certificates, TLS endpoints (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/musk-rsa2048-rumor-factcheck/check_rsa_inventory.sh
+bash check_rsa_inventory.sh --hosts hosts.txt
 ```
 
 ```bash
