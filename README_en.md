@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [Three Korean breaches, two endings — Hantu Savings Bank, Korea Post, Shinhan Vietnam](kr-finance-epost-breach-dec2026/README_en.md) — 86,611 records (86,433 + 178 re-leaked the next day), ~730,000 for Korea Post over eight days, and zero for Shinhan Vietnam after a 3h10m preemptive stop; guest lookup BOLA, rate limits, replay tests and an isolation runbook | `KRSEC` |
 | 12-01 | [RSA-2048 "cracked" rumor — fact check on Musk's seven words](musk-rsa2048-rumor-factcheck/README_en.md) — zero evidence, public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), the author's own "no impact on deployed RSA-2048, but RSA-1024 is exposed", why AES, Bitcoin and TLS 1.3 are not affected, and a NIST 2030/2035 inventory | `RSA2048` |
 | 11-30 | [November 2026 in review — 15 breaches and the paperwork that passed](korea-breach-closing-2026-11/README_en.md) — KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms; 1,019 reports Jan–Oct (2.3× last year), four gaps the checklist missed and a decryption-point inventory | `NOV30` |
 | 11-30 | [Gmail third-party "Send as" sunset (Jan 2027) — Cloudflare, AWS SES & DMARC migration](gmail-sendas-sunset-2027/README_en.md) — consumer Gmail ends third-party Send as, web POP and Gmailify; Workspace & inbound forwarding exempt; 4 migration options & OAuth extension risk | `SENDAS` |
@@ -30,7 +31,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 ## Collections
 
-- [🚨 Korean incidents & data breaches](#kr-breach) — 8
+- [🚨 Korean incidents & data breaches](#kr-breach) — 9
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 14
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
@@ -43,6 +44,7 @@ Breaches confirmed in Korea, plus the defence rules pulled out of each one.
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Three Korean breaches (2026-11-22–30) | Hantu Savings Bank 86,611 — only the IP and path were blocked, and 178 more left the same page the next day; Korea Post ~730,000 over eight days of guest lookups; Shinhan Vietnam zero after stopping service 3h10m in. Authorization, rate limits, replay tests, isolation runbook | `KRSEC` | [KR](kr-finance-epost-breach-dec2026/README.md) · [EN](kr-finance-epost-breach-dec2026/README_en.md) |
 | November 2026 in review (the whole month) | KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms, five international cases; "no deficiencies" versus the four places it actually broke, plus decryption points, BOLA and rate limits | `NOV30` | [EN](korea-breach-closing-2026-11/README_en.md) · [KR](korea-breach-closing-2026-11/README.md) |
 | Korean breaches, November 2026 | 37 financial companies, KEPCO, Samsung Securities, KICC, CJ Olive Young, Danawa, Suhyup Bank, Hotel Story — the external entry points that keep getting hit, with lookup and response checklists | `KR` `DOSSIER` `FIN` `KICC` `KEPCO` `SAMSUNG` `VOC` | [KR](korea-breach-tracker-2026-11/README.md) · [EN](korea-breach-tracker-2026-11/README_en.md) |
 | Four Korean breaches in four days (2026-11-28) | Korea Post 113,855 people in one day, Danawa leak admission, E9pay 90+ attacks and KRW 2.5bn, KOFST 210,000 records — lookup-API authorisation and withdrawal controls | `DOMINO` | [KR](kr-breach-domino-2026-11-28/README.md) · [EN](kr-breach-domino-2026-11-28/README_en.md) |

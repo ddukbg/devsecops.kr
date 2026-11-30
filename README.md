@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [국내 금융·공공 3건 — 차단은 왜 두 번 실패했나](kr-finance-epost-breach-dec2026/README.md) — 한국투자저축은행 86,611명(1차 86,433 + 재유출 178)·인터넷우체국 73만여 명·신한베트남 유출 0건, 비회원 조회 API의 BOLA·호출량·차단 후 재현 테스트·격리 런북 | `KRSEC` |
 | 12-01 | [RSA-2048 "해독설" 팩트체크 — 머스크의 7단어와 실제 공개 기록](musk-rsa2048-rumor-factcheck/README.md) — 증거 0건, 공개 최고 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 본인 "실사용 RSA-2048 영향 없음·RSA-1024는 취약", AES·비트코인·TLS 1.3 무관와 NIST 2030/2035 인벤토리 | `RSA2048` |
 | 11-30 | [2026년 11월 결산 — 국내외 유출 15건과 '서류는 통과했다'](korea-breach-closing-2026-11/README.md) — 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+240만 건·금보원 48개사, 1~10월 신고 1,019건(작년 2.3배), 점검표가 놓친 4개 지점과 복호화 지점 인벤토리 | `NOV30` |
 | 11-30 | [Gmail 외부 도메인 ‘Send as’ 2027년 1월 완전 종료 — Cloudflare · AWS SES · DMARC 전환 가이드](gmail-sendas-sunset-2027/README.md) — 외부 계정 Send as·웹 POP·Gmailify 종료, Workspace·수신 포워딩 예외, 대안 4종 비교와 비공식 확장 OAuth 탈취 주의 | `SENDAS` |
@@ -30,7 +31,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 8편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 9편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 14편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
@@ -43,6 +44,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 국내 금융·공공 3건 (2026-11-22~30) | 한국투자저축은행 86,611명 — IP·경로만 막은 뒤 다음 날 같은 페이지에서 19분간 178명 추가. 인터넷우체국 73만여 명 — 비회원 조회 8일. 신한베트남 0건 — 3시간 10분 뒤 선제 중단. 인가·호출량·재현 테스트·격리 런북 | `KRSEC` | [KR](kr-finance-epost-breach-dec2026/README.md) · [EN](kr-finance-epost-breach-dec2026/README_en.md) |
 | 2026년 11월 결산 (11월 한 달) | 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+회원번호 240만 건·금융보안원 48개사·국외 5건, '영향평가 결함 없음'과 실제 침해 지점 4쌍, 복호화 지점·BOLA·호출량 3원칙 | `NOV30` | [KR](korea-breach-closing-2026-11/README.md) · [EN](korea-breach-closing-2026-11/README_en.md) |
 | 2026년 11월 국내 유출 정리 | 금융권 37곳·한전·삼성증권·KICC·CJ올리브영·다나와·수협은행·호텔스토리까지, 반복해서 뚫린 외부 접점과 조회·대응 체크리스트 | `KR` `DOSSIER` `FIN` `KICC` `KEPCO` `SAMSUNG` `VOC` | [KR](korea-breach-tracker-2026-11/README.md) · [EN](korea-breach-tracker-2026-11/README_en.md) |
 | 국내 연쇄 해킹 4건 (2026-11-28) | 인터넷우체국 하루치 11만 3,855명·다나와 유출 인정·이나인페이 90여 회 25억 원·과기공제회 21만 건, 조회 API 인가와 출금 통제 | `DOMINO` | [KR](kr-breach-domino-2026-11-28/README.md) · [EN](kr-breach-domino-2026-11-28/README_en.md) |
