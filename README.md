@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [React2Keys — React2Shell로 5만 개 자격증명 탈취, 패치 다음이 진짜](react2keys-react2shell-campaign/README.md) — 400개 조직·19,000대·50,000+ 자격증명(CVE-2025-55182, CVSS 10.0), CT 로그 3분 폴링·인증 없는 POST 1회, `bluelocale-foothold` SSH 키, 수정 버전 표와 로테이션 순서 | `REACT2KEYS` |
 | 12-01 | [국내 금융·공공 3건 — 차단은 왜 두 번 실패했나](kr-finance-epost-breach-dec2026/README.md) — 한국투자저축은행 86,611명(1차 86,433 + 재유출 178)·인터넷우체국 73만여 명·신한베트남 유출 0건, 비회원 조회 API의 BOLA·호출량·차단 후 재현 테스트·격리 런북 | `KRSEC` |
 | 12-01 | [RSA-2048 "해독설" 팩트체크 — 머스크의 7단어와 실제 공개 기록](musk-rsa2048-rumor-factcheck/README.md) — 증거 0건, 공개 최고 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 본인 "실사용 RSA-2048 영향 없음·RSA-1024는 취약", AES·비트코인·TLS 1.3 무관와 NIST 2030/2035 인벤토리 | `RSA2048` |
 | 11-30 | [2026년 11월 결산 — 국내외 유출 15건과 '서류는 통과했다'](korea-breach-closing-2026-11/README.md) — 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+240만 건·금보원 48개사, 1~10월 신고 1,019건(작년 2.3배), 점검표가 놓친 4개 지점과 복호화 지점 인벤토리 | `NOV30` |
@@ -32,7 +33,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 9편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 14편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 15편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -61,6 +62,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| React2Keys (CVE-2025-55182) | 1년 된 React2Shell을 그대로 둔 서버 19,000대에서 5만 개 자격증명 — CT 로그 3분 폴링으로 표적을 찾고 인증 없는 POST 1회로 실행, `authorized_keys`에 심은 `bluelocale-foothold` SSH 키는 패치해도 남는다 | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
 | Gmail 외부 도메인 `Send as` 2027.01 종료 | 개인 Gmail 외부 계정 `Send as`·웹 POP·Gmailify 완전 종료 — Workspace·수신 포워딩 예외, Cloudflare Email Service(465 SMTPS)·AWS SES Easy DKIM/DMARC 정렬, 비공식 확장 OAuth 탈취 주의 | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
 | Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | 게스트가 저장한 SQL 문자열이 그래프 프리뷰 `LIMIT` 절에 붙어 `poller_item.arg1`을 바꾸고 폴러가 `popen()`으로 실행 — 1.2.31 이하, 11/27 실제 악용 관측, CVE 미부여·1.2.32 미출시 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | 양자내성암호(PQC) · TLS 키 교환 | 인증서 교체가 아니다 — TLS 1.3 키 교환만 `X25519 + ML-KEM-768` 하이브리드(RFC 10024, `0x11EC`)로, `openssl s_client -brief`로 협상 그룹 확인 | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
@@ -171,6 +173,12 @@ bash README_tools.sh --print-install
 # Cacti 4HTTP2ROOT — guest 계정·수치 설정·폴러 명령·로그 흔적 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/cacti-4http2root-zeroday/check_cacti_4http2root.sh
 bash check_cacti_4http2root.sh --csv
+```
+
+```bash
+# React2Keys — react-server-dom-* / next 버전·bluelocale-foothold SSH 키·.env·K8s 토큰 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/react2keys-react2shell-campaign/check_react2keys.sh
+bash check_react2keys.sh --path /srv/app1 --path /srv/app2 --csv
 ```
 
 ```bash

@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [React2Keys — 50,000+ credentials through React2Shell, patching is not the end](react2keys-react2shell-campaign/README_en.md) — 400+ organizations, 19,000+ hosts, 50,000+ credentials (CVE-2025-55182, CVSS 10.0), CT-log polling every 3 minutes, a single unauthenticated POST, the `bluelocale-foothold` SSH key, fixed versions and rotation order | `REACT2KEYS` |
 | 12-01 | [Three Korean breaches, two endings — Hantu Savings Bank, Korea Post, Shinhan Vietnam](kr-finance-epost-breach-dec2026/README_en.md) — 86,611 records (86,433 + 178 re-leaked the next day), ~730,000 for Korea Post over eight days, and zero for Shinhan Vietnam after a 3h10m preemptive stop; guest lookup BOLA, rate limits, replay tests and an isolation runbook | `KRSEC` |
 | 12-01 | [RSA-2048 "cracked" rumor — fact check on Musk's seven words](musk-rsa2048-rumor-factcheck/README_en.md) — zero evidence, public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), the author's own "no impact on deployed RSA-2048, but RSA-1024 is exposed", why AES, Bitcoin and TLS 1.3 are not affected, and a NIST 2030/2035 inventory | `RSA2048` |
 | 11-30 | [November 2026 in review — 15 breaches and the paperwork that passed](korea-breach-closing-2026-11/README_en.md) — KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms; 1,019 reports Jan–Oct (2.3× last year), four gaps the checklist missed and a decryption-point inventory | `NOV30` |
@@ -32,7 +33,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 9
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 14
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 15
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
 - [Quick checks](#quick) — runnable read-only scripts
@@ -61,6 +62,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| React2Keys (CVE-2025-55182) | 50,000+ credentials from 19,000 hosts still running a year-old React2Shell — CT logs polled every 3 minutes, one unauthenticated POST, and the `bluelocale-foothold` SSH key that survives patching | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
 | Gmail third-party "Send as" sunset (Jan 2027) | Consumer Gmail retires third-party Send as (web & mobile), web POP and Gmailify; Workspace & Cloudflare inbound forwarding exempt; AWS SES Easy DKIM/Custom MAIL FROM & Cloudflare SMTPS :465 migration | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
 | Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | A guest-stored SQL string reaches the graph preview `LIMIT` clause, rewrites `poller_item.arg1`, and the poller runs it through `popen()`; 1.2.31 and earlier, exploitation seen 11-27, no CVE and no 1.2.32 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
 | Post-quantum key exchange (PQC) · TLS | Not a certificate swap — make the TLS 1.3 key exchange `X25519 + ML-KEM-768` hybrid (RFC 10024, `0x11EC`) and read the negotiated group with `openssl s_client -brief` | `PQC` | [KR](pqc-hybrid-tls-x25519mlkem768/README.md) · [EN](pqc-hybrid-tls-x25519mlkem768/README_en.md) |
@@ -147,6 +149,12 @@ bash check_app_dataflow.sh --repo /path/to/your/api
 # Cacti 4HTTP2ROOT — guest account, numeric settings, poller commands and log artifacts (read-only)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/cacti-4http2root-zeroday/check_cacti_4http2root.sh
 bash check_cacti_4http2root.sh --csv
+```
+
+```bash
+# React2Keys — react-server-dom-* / next versions, bluelocale-foothold SSH key, .env and K8s token (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/react2keys-react2shell-campaign/check_react2keys.sh
+bash check_react2keys.sh --path /srv/app1 --path /srv/app2 --csv
 ```
 
 ```bash
