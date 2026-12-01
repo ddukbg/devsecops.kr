@@ -137,7 +137,7 @@ The FSC stated in the plan that **"at present, AI cannot be used to explain fina
 | --- | --- |
 | DATA | Masking or tokenising personal data in prompts and attachments, separate authority and audit logs for functions that need raw values, and contract wording on training use |
 | SCOPE | Agent identity, delegated authority, amount limits, and how to revoke or stop the agent, written into settings and the contract |
-| LOG | Retention of recommendation reasons, tool calls and execution results, with a path for the user to read them |
+| LOG | Retention of recommendation reasons and cited sources, tool calls and execution results, with a path for the user to read them |
 | APPROVAL | A human approval gate for irreversible actions (transfer, cancellation, product sign-up), showing grounds and amount on the approval screen |
 
 Contract clauses are listed in [`agent-delegation-checklist.md`](agent-delegation-checklist.md) (Korean).
