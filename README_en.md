@@ -13,6 +13,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 | Date | Topic | DM keyword |
 | --- | --- | --- |
 | 12-01 | [Anthropic's six-week delay and OpenAI's capability ceiling — two documents from 2026-11-30](ai-frontier-pause-2026-12/README_en.md) — pretraining moved from November to January 2027 (at least six weeks, not incident-driven), 18,000+ internal security issues fixed, 100+ staff moved, restricted clusters, a 14-day waiting period versus the 60–90 days proposed for law, and OpenAI's two principles with perplexity and monitorability but no number, overseer or enforcement; plus the regulatory-capture critique, the antitrust suit and a four-item adoption checklist | `AIPACE` |
+| 12-01 | ['Moeui AI' launches 15 Dec · Korea's financial-sector AX plan — four concerns to check first](korea-ai-agent-concerns-2026-12/README_en.md) — 46 public-service tasks from 27 institutions (31 in 2026, 15 in 2027), a "90% of paid overseas services" claim with no published comparison, own-account transfer sandbox in January plus a new payment-instruction licence, network-separation removal and relaxed credit-information consent, the FSC's own line that hallucination still blocks AI explanations of financial products, six breaches confirmed the same day, and a read-only delegation/log/approval check with a contract checklist | `KOREAAI` |
 | 12-01 | [Gemini 4 Carbon and the 3D Hadwiger conjecture — 14 to 8, and what the check covers](gemini-hadwiger-conjecture-2026-12/README_en.md) — arXiv:2611.32334 (v1 11-24, v3 11-27), bound 14 → 8 (a cube needs 8), found by a Google harness and formalized in 15,025 lines of Lean 4, plus the layer the kernel does and does not cover | `HADWIGER` |
 | 12-01 | [OpenAI vs Apple — counterclaims over AI device trade secrets](openai-apple-trade-secrets-2026-12/README_en.md) — Apple's complaint (Dkt. 1, 10 Jul) and OpenAI's 81-page answer and counterclaims (Dkt. 217, 27 Nov, 12 causes of action): an unreturned work laptop, a colleague's authenticated Mac and an unknown authentication bug against six months of personal-account transfers, the personal iCloud/iMessage practice and supplier pressure, the 16 Oct stipulated order, Apple's 30 Nov move to 481 trade secrets, and a read-only offboarding check | `APPLEAI` |
 | 12-01 | [Five Korean finance and public-sector breaches on 1 Dec — confirmed and unconfirmed](kr-dec01-breaches-2026-12/README_en.md) — NH Investment & Securities 5,102 (5,042 staff + 60 customers), Hanwha Life 288, Samsung Securities VOC 12,168 (8,241 then +3,927 on re-check), 67 savings banks suspending a lookup and blocking overseas IPs, Korea Post ~730,000; what is open vs unpublished, plus web-surface, attachment and overseas-IP checklists | `DEC01KR` |
@@ -117,6 +118,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | RSA-2048 crack rumor fact check | Seven words from Musk — no evidence, the public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), and the number that matters is RSA-1024 against NIST's 2030/2035 schedule | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
 | Claude, the Riemann hypothesis and encryption | The proof does not break RSA — unconditional GRH results, the AI × Lean verification turning point, retiring 1024-bit RSA and crypto-agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
+| 'Moeui AI' 15 Dec · financial AX plan | Launch on 15 December, authority and liability rules in H1 2027 — training data and consent reform, why an approval button does not carry the liability, network-separation removal in the same week as six breaches, and what the 90% claim leaves unpublished. Includes a read-only delegation/log/approval check and a contract checklist | `KOREAAI` | [KR](korea-ai-agent-concerns-2026-12/README.md) · [EN](korea-ai-agent-concerns-2026-12/README_en.md) |
 | AI agent gateways | Google Workspace restricts direct REST calls from agents (2027-02-01) and AWS opens ELB for Envoy GA — both funnel inspection and patching through one gateway | `MCP` | [KR](ai-agent-mcp-envoy-gateway/README.md) · [EN](ai-agent-mcp-envoy-gateway/README_en.md) |
 | AI agent intrusions | EU Commission, Korean universities, finance and diplomacy; ARTEX / Storm-0940 / KimJEN automating recon, intrusion and defacement | `AI` | [KR](ai-agent-attacks/README.md) · [EN](ai-agent-attacks/README_en.md) |
 | Six security AI agents | Red/Blue team open-source comparison and in-house adoption guardrails | `AGENT` | [KR](ai-security-agents/README.md) · [EN](ai-security-agents/README_en.md) |
@@ -145,6 +147,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# AI agent delegation, logging and approval gates (read-only, never prints secrets)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/korea-ai-agent-concerns-2026-12/check_ai_agent_guardrails.sh
+bash check_ai_agent_guardrails.sh --path . --csv
+```
 
 ```bash
 # AI-produced Lean 4 artifact — toolchain pin, sorry, custom axioms, native_decide (read-only, no build)
