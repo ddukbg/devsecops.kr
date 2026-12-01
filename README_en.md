@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [Gemini 4 Carbon and the 3D Hadwiger conjecture — 14 to 8, and what the check covers](gemini-hadwiger-conjecture-2026-12/README_en.md) — arXiv:2611.32334 (v1 11-24, v3 11-27), bound 14 → 8 (a cube needs 8), found by a Google harness and formalized in 15,025 lines of Lean 4, plus the layer the kernel does and does not cover | `HADWIGER` |
 | 12-01 | [OpenAI vs Apple — counterclaims over AI device trade secrets](openai-apple-trade-secrets-2026-12/README_en.md) — Apple's complaint (Dkt. 1, 10 Jul) and OpenAI's 81-page answer and counterclaims (Dkt. 217, 27 Nov, 12 causes of action): an unreturned work laptop, a colleague's authenticated Mac and an unknown authentication bug against six months of personal-account transfers, the personal iCloud/iMessage practice and supplier pressure, the 16 Oct stipulated order, Apple's 30 Nov move to 481 trade secrets, and a read-only offboarding check | `APPLEAI` |
 | 12-01 | [Five Korean finance and public-sector breaches on 1 Dec — confirmed and unconfirmed](kr-dec01-breaches-2026-12/README_en.md) — NH Investment & Securities 5,102 (5,042 staff + 60 customers), Hanwha Life 288, Samsung Securities VOC 12,168 (8,241 then +3,927 on re-check), 67 savings banks suspending a lookup and blocking overseas IPs, Korea Post ~730,000; what is open vs unpublished, plus web-surface, attachment and overseas-IP checklists | `DEC01KR` |
 | 12-01 | [December 2026 security & cloud events — seven events with dates, fees and registration links](december-2026-events/README_en.md) — four in Korea (Hacking Prevention Workshop Dec 3, free, pre-registration closes Dec 2 17:00; incident response seminar Dec 9; fintech infosec seminar Dec 10; Secure Korea Dec 11) and three abroad (re:Invent until Dec 4, free online; Black Hat Europe Dec 7–10, £2,149; 40C3 Dec 27–30, from €200), with fees marked where organizers published none and the Black Hat MEA postponement to May 2027 | `DEC2026` |
@@ -123,6 +124,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | Fake Ollama BYOVD + MCP | A fake Korean Ollama site shipping an antivirus-killing driver, and unauthenticated SSE MCP server patches | `OLLAMA` | [KR](fake-ollama-byovd-mcp/README.md) · [EN](fake-ollama-byovd-mcp/README_en.md) |
 | OpenRouter prompt theft | ZDR protects only the first hop — upstream inference provider review and token rotation | `OPENROUTER` | [KR](openrouter-prompt-theft/README.md) · [EN](openrouter-prompt-theft/README_en.md) |
 | Four GitHub AI security tools | Claude-BugHunter, PyRIT v1.2, OpenSandbox/CubeSandbox and Hody — red-team within authorisation, check the isolation grade, know the published masking limits | `AISEC` | [KR](github-ai-security-agents-2026-11/README.md) · [EN](github-ai-security-agents-2026-11/README_en.md) |
+| Gemini · 3D Hadwiger conjecture | A proof found by an AI harness and formalized in Lean 4 — 14 to 8, four dimensions still open, and which layer the kernel covers (the stated theorem) versus what it does not (the statement, build reproduction, peer review) | `HADWIGER` | [KR](gemini-hadwiger-conjecture-2026-12/README.md) · [EN](gemini-hadwiger-conjecture-2026-12/README_en.md) |
 
 ### Practical guides
 
@@ -141,6 +143,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# AI-produced Lean 4 artifact — toolchain pin, sorry, custom axioms, native_decide (read-only, no build)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/gemini-hadwiger-conjecture-2026-12/audit_lean_artifact.sh
+bash audit_lean_artifact.sh --tarball ./hadwiger_3d_lean.tar.gz --csv
+```
 
 ```bash
 # AI security tools, four picks — environment check and install commands (read-only, installs nothing)

@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [Gemini 4 Carbon이 푼 3D 하트비거 덮개 추측 — 14에서 8로, 남는 건 검증 범위](gemini-hadwiger-conjecture-2026-12/README.md) — arXiv:2611.32334(v1 11-24, v3 11-27), 상한 14→8(정육면체가 8개 필요), Google 하네스가 찾고 에이전트가 Lean 4 15,025줄로 형식화, 커널 통과가 보장하는 층과 아닌 층 | `HADWIGER` |
 | 12-01 | [OpenAI vs 애플 — AI 기기 기밀 유출 맞소송, 양쪽 다 영업비밀 주장](openai-apple-trade-secrets-2026-12/README.md) — 애플 소장(Dkt.1, 7/10)과 OpenAI 반소(Dkt.217, 11/27, 81쪽·청구 12건), 반납 안 된 업무 맥북·동선 기기·인증 버그와 6개월 직원의 개인 계정 전송, 개인 iCloud·iMessage 관행·공급업체 압박, 10/16 합의 명령과 11/30 영업비밀 481건 확대 신청, 퇴사 통제·개인 계정 경계 점검 스크립트 | `APPLEAI` |
 | 12-01 | [12/1 국내 금융·공공 사고 5건 — 확인된 것과 아직 아닌 것](kr-dec01-breaches-2026-12/README.md) — NH투자증권 5,102명(임직원·협력사 5,042 + 고객 60)·한화생명 288명·삼성증권 VOC 12,168명(8,241 → 2차 검증 +3,927)·저축은행 67개사 조회 중단·해외 IP 차단·인터넷우체국 73만여 명, 취약점 유형 미공개 구분과 웹 접점·첨부파일·해외 IP 체크리스트 | `DEC01KR` |
 | 12-01 | [2026년 12월 보안·클라우드 행사 모음 — 7곳의 날짜·참가비·등록 링크](december-2026-events/README.md) — 국내 4(해킹방지워크샵 12/3 무료·사전등록 12/2 17:00, 침해사고 정보공유 12/9, 핀테크 정보보안 12/10, Secure Korea 12/11)·해외 3(re:Invent 12/4까지 온라인 무료, Black Hat Europe 12/7–10 £2,149, 40C3 12/27–30 200€), 참가비 미공지 구분과 Black Hat MEA 2027년 5월 연기 | `DEC2026` |
@@ -123,6 +124,7 @@
 | 가짜 Ollama BYOVD + MCP | 가짜 한국어 Ollama 사이트의 백신 무력화 드라이버와 무인증 SSE MCP 서버 패치 | `OLLAMA` | [KR](fake-ollama-byovd-mcp/README.md) · [EN](fake-ollama-byovd-mcp/README_en.md) |
 | OpenRouter 프롬프트 탈취 | ZDR은 첫 번째 홉만 지킨다 — 업스트림 추론 제공자 점검과 토큰 로테이션 | `OPENROUTER` | [KR](openrouter-prompt-theft/README.md) · [EN](openrouter-prompt-theft/README_en.md) |
 | GitHub AI 보안 툴 4선 | Claude-BugHunter·PyRIT v1.2·OpenSandbox/CubeSandbox·Hody — 레드팀은 허가 범위, 샌드박스는 격리 등급, 마스킹은 공개된 한계까지 | `AISEC` | [KR](github-ai-security-agents-2026-11/README.md) · [EN](github-ai-security-agents-2026-11/README_en.md) |
+| Gemini · 하트비거 3D 덮개 추측 | AI 하네스가 찾고 Lean 4로 형식화한 증명 — 14에서 8로, 4차원 이상은 미해결. 커널 통과가 보장하는 것(명세에 적힌 명제)과 보장하지 않는 것(명세·빌드 재현·동료심사) | `HADWIGER` | [KR](gemini-hadwiger-conjecture-2026-12/README.md) · [EN](gemini-hadwiger-conjecture-2026-12/README_en.md) |
 
 ### 실무 가이드
 
@@ -194,6 +196,12 @@ bash check_cacti_4http2root.sh --csv
 # React2Keys — react-server-dom-* / next 버전·bluelocale-foothold SSH 키·.env·K8s 토큰 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/react2keys-react2shell-campaign/check_react2keys.sh
 bash check_react2keys.sh --path /srv/app1 --path /srv/app2 --csv
+```
+
+```bash
+# AI가 만든 Lean 4 산출물 — 툴체인 핀·sorry·사용자 공리·native_decide 점검 (읽기 전용, 빌드 안 함)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/gemini-hadwiger-conjecture-2026-12/audit_lean_artifact.sh
+bash audit_lean_artifact.sh --tarball ./hadwiger_3d_lean.tar.gz --csv
 ```
 
 ```bash
