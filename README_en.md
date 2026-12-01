@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [Five Korean finance and public-sector breaches on 1 Dec — confirmed and unconfirmed](kr-dec01-breaches-2026-12/README_en.md) — NH Investment & Securities 5,102 (5,042 staff + 60 customers), Hanwha Life 288, Samsung Securities VOC 12,168 (8,241 then +3,927 on re-check), 67 savings banks suspending a lookup and blocking overseas IPs, Korea Post ~730,000; what is open vs unpublished, plus web-surface, attachment and overseas-IP checklists | `DEC01KR` |
 | 12-01 | [December 2026 security & cloud events — seven events with dates, fees and registration links](december-2026-events/README_en.md) — four in Korea (Hacking Prevention Workshop Dec 3, free, pre-registration closes Dec 2 17:00; incident response seminar Dec 9; fintech infosec seminar Dec 10; Secure Korea Dec 11) and three abroad (re:Invent until Dec 4, free online; Black Hat Europe Dec 7–10, £2,149; 40C3 Dec 27–30, from €200), with fees marked where organizers published none and the Black Hat MEA postponement to May 2027 | `DEC2026` |
 | 12-01 | [Three CVEs, one mistake — the checked value was not the value that ran](cve-trio-docker-openshift-kiro-2026-12/README_en.md) — Docker Sandboxes `CVE-2026-136998` (8.2, approval bound to the service name, v0.43.0 up to before v0.55.0), OpenShift oauth-proxy `CVE-2026-140330` (7.4, exemption checked on the decoded path while the raw URI was forwarded; no errata yet), AWS Kiro Web `CVE-2026-136267` (8.8, tool-call markup inside content the agent read ran without consent; fixed service-side) — comparison table and a read-only check script | `CVETRIO` |
 | 12-01 | [React2Keys — 50,000+ credentials through React2Shell, patching is not the end](react2keys-react2shell-campaign/README_en.md) — 400+ organizations, 19,000+ hosts, 50,000+ credentials (CVE-2025-55182, CVSS 10.0), CT-log polling every 3 minutes, a single unauthenticated POST, the `bluelocale-foothold` SSH key, fixed versions and rotation order | `REACT2KEYS` |
@@ -34,7 +35,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 ## Collections
 
-- [🚨 Korean incidents & data breaches](#kr-breach) — 9
+- [🚨 Korean incidents & data breaches](#kr-breach) — 10
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 7
 - [🤖 AI security · practical guides](#ai-guide) — 12
@@ -47,6 +48,7 @@ Breaches confirmed in Korea, plus the defence rules pulled out of each one.
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Five Korean finance & public breaches (2026-12-01) | NH Investment & Securities 5,102 — staff names, employee numbers, departments; Hanwha Life 288 — direct site; Samsung Securities VOC 12,168 — attachment re-count; 67 savings banks — lookup suspended, overseas IPs blocked; Korea Post ~730,000 — eight days of delivery-location changes. No vulnerability path published for any of them; web surface, object authorization, rate limits, attachment authorization | `DEC01KR` | [KR](kr-dec01-breaches-2026-12/README.md) · [EN](kr-dec01-breaches-2026-12/README_en.md) |
 | Three Korean breaches (2026-11-22–30) | Hantu Savings Bank 86,611 — only the IP and path were blocked, and 178 more left the same page the next day; Korea Post ~730,000 over eight days of guest lookups; Shinhan Vietnam zero after stopping service 3h10m in. Authorization, rate limits, replay tests, isolation runbook | `KRSEC` | [KR](kr-finance-epost-breach-dec2026/README.md) · [EN](kr-finance-epost-breach-dec2026/README_en.md) |
 | November 2026 in review (the whole month) | KEPCO 1.52M in plaintext, Korea Post 113,855 in one day, Olive Young 790 + 2.4M records, FSEC 48 firms, five international cases; "no deficiencies" versus the four places it actually broke, plus decryption points, BOLA and rate limits | `NOV30` | [EN](korea-breach-closing-2026-11/README_en.md) · [KR](korea-breach-closing-2026-11/README.md) |
 | Korean breaches, November 2026 | 37 financial companies, KEPCO, Samsung Securities, KICC, CJ Olive Young, Danawa, Suhyup Bank, Hotel Story — the external entry points that keep getting hit, with lookup and response checklists | `KR` `DOSSIER` `FIN` `KICC` `KEPCO` `SAMSUNG` `VOC` | [KR](korea-breach-tracker-2026-11/README.md) · [EN](korea-breach-tracker-2026-11/README_en.md) |
