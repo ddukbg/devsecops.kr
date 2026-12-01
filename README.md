@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [2026년 12월 보안·클라우드 행사 모음 — 7곳의 날짜·참가비·등록 링크](december-2026-events/README.md) — 국내 4(해킹방지워크샵 12/3 무료·사전등록 12/2 17:00, 침해사고 정보공유 12/9, 핀테크 정보보안 12/10, Secure Korea 12/11)·해외 3(re:Invent 12/4까지 온라인 무료, Black Hat Europe 12/7–10 £2,149, 40C3 12/27–30 200€), 참가비 미공지 구분과 Black Hat MEA 2027년 5월 연기 | `DEC2026` |
 | 12-01 | [CVE 3종 통합 — 문은 셋, 실수는 하나](cve-trio-docker-openshift-kiro-2026-12/README.md) — Docker Sandboxes `CVE-2026-136998`(8.2, v0.43.0~v0.55.0 미만, 승인이 서비스 이름에만 묶임) · OpenShift oauth-proxy `CVE-2026-140330`(7.4, 디코딩 경로로 검사·원본 경로 전달, errata 없음) · AWS Kiro Web `CVE-2026-136267`(8.8, 읽은 문서의 도구 호출이 동의 없이 실행, 서비스 측 수정), 세 건 비교표와 읽기 전용 점검 스크립트 | `CVETRIO` |
 | 12-01 | [React2Keys — React2Shell로 5만 개 자격증명 탈취, 패치 다음이 진짜](react2keys-react2shell-campaign/README.md) — 400개 조직·19,000대·50,000+ 자격증명(CVE-2025-55182, CVSS 10.0), CT 로그 3분 폴링·인증 없는 POST 1회, `bluelocale-foothold` SSH 키, 수정 버전 표와 로테이션 순서 | `REACT2KEYS` |
 | 12-01 | [국내 금융·공공 3건 — 차단은 왜 두 번 실패했나](kr-finance-epost-breach-dec2026/README.md) — 한국투자저축은행 86,611명(1차 86,433 + 재유출 178)·인터넷우체국 73만여 명·신한베트남 유출 0건, 비회원 조회 API의 BOLA·호출량·차단 후 재현 테스트·격리 런북 | `KRSEC` |
@@ -36,7 +37,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 9편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 12편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 13편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -129,6 +130,7 @@
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | AWS re:Invent 2026 | 에이전트를 프로덕션에 올리는 한 주 — 키노트 5개 KST 일정, 보안 세션 120개 중 먼저 볼 것, 사내 MCP·에이전트 점검 | `REINVENT` | [KR](aws-reinvent-2026-guide/README.md) · [EN](aws-reinvent-2026-guide/README_en.md) |
+| 2026년 12월 행사 모음 (7곳) | 12월 국내외 보안·클라우드 행사 — 국내 4곳은 서울 오프라인, 해외 3곳은 온라인·현장. 참가비가 공지되지 않은 행사는 '금액 공지 없음'으로 구분, 사전등록 마감일과 공식 링크 | `DEC2026` | [KR](december-2026-events/README.md) · [EN](december-2026-events/README_en.md) |
 
 <a id="quick" name="quick"></a>
 ## 바로 쓰는 점검

@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [December 2026 security & cloud events — seven events with dates, fees and registration links](december-2026-events/README_en.md) — four in Korea (Hacking Prevention Workshop Dec 3, free, pre-registration closes Dec 2 17:00; incident response seminar Dec 9; fintech infosec seminar Dec 10; Secure Korea Dec 11) and three abroad (re:Invent until Dec 4, free online; Black Hat Europe Dec 7–10, £2,149; 40C3 Dec 27–30, from €200), with fees marked where organizers published none and the Black Hat MEA postponement to May 2027 | `DEC2026` |
 | 12-01 | [Three CVEs, one mistake — the checked value was not the value that ran](cve-trio-docker-openshift-kiro-2026-12/README_en.md) — Docker Sandboxes `CVE-2026-136998` (8.2, approval bound to the service name, v0.43.0 up to before v0.55.0), OpenShift oauth-proxy `CVE-2026-140330` (7.4, exemption checked on the decoded path while the raw URI was forwarded; no errata yet), AWS Kiro Web `CVE-2026-136267` (8.8, tool-call markup inside content the agent read ran without consent; fixed service-side) — comparison table and a read-only check script | `CVETRIO` |
 | 12-01 | [React2Keys — 50,000+ credentials through React2Shell, patching is not the end](react2keys-react2shell-campaign/README_en.md) — 400+ organizations, 19,000+ hosts, 50,000+ credentials (CVE-2025-55182, CVSS 10.0), CT-log polling every 3 minutes, a single unauthenticated POST, the `bluelocale-foothold` SSH key, fixed versions and rotation order | `REACT2KEYS` |
 | 12-01 | [Three Korean breaches, two endings — Hantu Savings Bank, Korea Post, Shinhan Vietnam](kr-finance-epost-breach-dec2026/README_en.md) — 86,611 records (86,433 + 178 re-leaked the next day), ~730,000 for Korea Post over eight days, and zero for Shinhan Vietnam after a 3h10m preemptive stop; guest lookup BOLA, rate limits, replay tests and an isolation runbook | `KRSEC` |
@@ -36,7 +37,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 9
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
-- [🤖 AI security · practical guides](#ai-guide) — 11
+- [🤖 AI security · practical guides](#ai-guide) — 12
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -129,6 +130,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | AWS re:Invent 2026 | The week agents go to production — five keynotes in KST, which of ~120 security sessions to book first, and the MCP/agent checks to run in your own org | `REINVENT` | [KR](aws-reinvent-2026-guide/README.md) · [EN](aws-reinvent-2026-guide/README_en.md) |
+| December 2026 events (7) | Security and cloud events in or after December 2, 2026 — four in Korea (all in Seoul) and three abroad. Fees that organizers did not publish are marked as not announced, with pre-registration deadlines and official links | `DEC2026` | [KR](december-2026-events/README.md) · [EN](december-2026-events/README_en.md) |
 
 <a id="quick" name="quick"></a>
 ## Quick checks
