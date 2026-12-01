@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [OpenAI vs Apple — counterclaims over AI device trade secrets](openai-apple-trade-secrets-2026-12/README_en.md) — Apple's complaint (Dkt. 1, 10 Jul) and OpenAI's 81-page answer and counterclaims (Dkt. 217, 27 Nov, 12 causes of action): an unreturned work laptop, a colleague's authenticated Mac and an unknown authentication bug against six months of personal-account transfers, the personal iCloud/iMessage practice and supplier pressure, the 16 Oct stipulated order, Apple's 30 Nov move to 481 trade secrets, and a read-only offboarding check | `APPLEAI` |
 | 12-01 | [Five Korean finance and public-sector breaches on 1 Dec — confirmed and unconfirmed](kr-dec01-breaches-2026-12/README_en.md) — NH Investment & Securities 5,102 (5,042 staff + 60 customers), Hanwha Life 288, Samsung Securities VOC 12,168 (8,241 then +3,927 on re-check), 67 savings banks suspending a lookup and blocking overseas IPs, Korea Post ~730,000; what is open vs unpublished, plus web-surface, attachment and overseas-IP checklists | `DEC01KR` |
 | 12-01 | [December 2026 security & cloud events — seven events with dates, fees and registration links](december-2026-events/README_en.md) — four in Korea (Hacking Prevention Workshop Dec 3, free, pre-registration closes Dec 2 17:00; incident response seminar Dec 9; fintech infosec seminar Dec 10; Secure Korea Dec 11) and three abroad (re:Invent until Dec 4, free online; Black Hat Europe Dec 7–10, £2,149; 40C3 Dec 27–30, from €200), with fees marked where organizers published none and the Black Hat MEA postponement to May 2027 | `DEC2026` |
 | 12-01 | [Three CVEs, one mistake — the checked value was not the value that ran](cve-trio-docker-openshift-kiro-2026-12/README_en.md) — Docker Sandboxes `CVE-2026-136998` (8.2, approval bound to the service name, v0.43.0 up to before v0.55.0), OpenShift oauth-proxy `CVE-2026-140330` (7.4, exemption checked on the decoded path while the raw URI was forwarded; no errata yet), AWS Kiro Web `CVE-2026-136267` (8.8, tool-call markup inside content the agent read ran without consent; fixed service-side) — comparison table and a read-only check script | `CVETRIO` |
@@ -109,6 +110,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| OpenAI v. Apple trade secret suit | An unreturned work laptop, a colleague's authenticated Mac and a previously unknown authentication bug (Apple) against six months of personal-account transfers, personal iCloud/iMessage and supplier pressure (OpenAI) — allegations only; six offboarding controls to check | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | RSA-2048 crack rumor fact check | Seven words from Musk — no evidence, the public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), and the number that matters is RSA-1024 against NIST's 2030/2035 schedule | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
 | Claude, the Riemann hypothesis and encryption | The proof does not break RSA — unconditional GRH results, the AI × Lean verification turning point, retiring 1024-bit RSA and crypto-agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
@@ -186,6 +188,12 @@ bash check_rsa_inventory.sh --hosts hosts.txt
 # Legacy RSA, SHA-1 certificate and DKIM key check (read-only)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/claude-riemann-hypothesis-security/check_legacy_rsa_certs.sh
 bash check_legacy_rsa_certs.sh --hosts hosts.txt --csv
+```
+
+```bash
+# Offboarding and personal-account exposure check (macOS, read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/openai-apple-trade-secrets-2026-12/check_offboarding_gaps.sh
+bash check_offboarding_gaps.sh --csv
 ```
 
 ```bash

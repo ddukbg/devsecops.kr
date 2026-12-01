@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [OpenAI vs 애플 — AI 기기 기밀 유출 맞소송, 양쪽 다 영업비밀 주장](openai-apple-trade-secrets-2026-12/README.md) — 애플 소장(Dkt.1, 7/10)과 OpenAI 반소(Dkt.217, 11/27, 81쪽·청구 12건), 반납 안 된 업무 맥북·동선 기기·인증 버그와 6개월 직원의 개인 계정 전송, 개인 iCloud·iMessage 관행·공급업체 압박, 10/16 합의 명령과 11/30 영업비밀 481건 확대 신청, 퇴사 통제·개인 계정 경계 점검 스크립트 | `APPLEAI` |
 | 12-01 | [12/1 국내 금융·공공 사고 5건 — 확인된 것과 아직 아닌 것](kr-dec01-breaches-2026-12/README.md) — NH투자증권 5,102명(임직원·협력사 5,042 + 고객 60)·한화생명 288명·삼성증권 VOC 12,168명(8,241 → 2차 검증 +3,927)·저축은행 67개사 조회 중단·해외 IP 차단·인터넷우체국 73만여 명, 취약점 유형 미공개 구분과 웹 접점·첨부파일·해외 IP 체크리스트 | `DEC01KR` |
 | 12-01 | [2026년 12월 보안·클라우드 행사 모음 — 7곳의 날짜·참가비·등록 링크](december-2026-events/README.md) — 국내 4(해킹방지워크샵 12/3 무료·사전등록 12/2 17:00, 침해사고 정보공유 12/9, 핀테크 정보보안 12/10, Secure Korea 12/11)·해외 3(re:Invent 12/4까지 온라인 무료, Black Hat Europe 12/7–10 £2,149, 40C3 12/27–30 200€), 참가비 미공지 구분과 Black Hat MEA 2027년 5월 연기 | `DEC2026` |
 | 12-01 | [CVE 3종 통합 — 문은 셋, 실수는 하나](cve-trio-docker-openshift-kiro-2026-12/README.md) — Docker Sandboxes `CVE-2026-136998`(8.2, v0.43.0~v0.55.0 미만, 승인이 서비스 이름에만 묶임) · OpenShift oauth-proxy `CVE-2026-140330`(7.4, 디코딩 경로로 검사·원본 경로 전달, errata 없음) · AWS Kiro Web `CVE-2026-136267`(8.8, 읽은 문서의 도구 호출이 동의 없이 실행, 서비스 측 수정), 세 건 비교표와 읽기 전용 점검 스크립트 | `CVETRIO` |
@@ -38,7 +39,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 10편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 7편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 13편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 14편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -109,6 +110,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| OpenAI vs 애플 영업비밀 맞소송 | 반납 안 된 업무 맥북·동료 기기·알려지지 않은 인증 버그(애플) vs 6개월 직원의 개인 계정 전송·개인 iCloud·iMessage 관행·공급업체 압박(OpenAI) — 양측 주장 단계, 실무는 퇴사 통제 6항목 | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` 권한 우회 · 토큰 탈취 | `ALLOW_ONLY_READONLY_TOOLS`가 `tools/list`만 가리고 `tools/call`은 우회(`< 3.6.0`), `kubectl_get` `--server` 인자 주입으로 Bearer 토큰 유출(`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | RSA-2048 해독설 팩트체크 | 머스크의 7단어로 퍼진 소문 — 증거는 0건, 공개 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 실무 숫자는 RSA-1024와 NIST 2030/2035 | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
 | 클로드 · 리만 가설과 암호 | 리만 가설 증명은 RSA를 뚫지 않는다 — GRH 조건부 정리의 확정, AI×Lean 검증 전환점, 1024-bit RSA 퇴출과 Crypto-Agility | `RIEMANN` | [KR](claude-riemann-hypothesis-security/README.md) · [EN](claude-riemann-hypothesis-security/README_en.md) |
@@ -139,6 +141,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# 퇴사 통제·개인 계정 경계 점검 (macOS, 읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/openai-apple-trade-secrets-2026-12/check_offboarding_gaps.sh
+bash check_offboarding_gaps.sh --csv
+```
 
 ```bash
 # NFS2ROOT 노출 점검 (읽기 전용, CSV 집계)
