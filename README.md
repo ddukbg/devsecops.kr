@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-01 | [앤트로픽 6주 연기 · 오픈AI 초지능 상한 제안 — 2026-11-30 두 문서 정리](ai-frontier-pause-2026-12/README.md) — 프리트레이닝 11월 → 2027년 1월(최소 6주·사고 때문 아님·1월 미달 시 추가 연기), 내부 보안 이슈 18,000건 수정·인력 100명 이상 이동·제한 클러스터, 14일 대기 시범과 법안 60~90일, 오픈AI 원칙 2개·퍼플렉시티·관측 기준(숫자·감독 주체·집행 수단 없음), 규제 포획 비판·반독점 소송·CivAI 반론, 사내 도입 4항목 체크리스트와 문서 변경 감시 스크립트 | `AIPACE` |
 | 12-01 | [Gemini 4 Carbon이 푼 3D 하트비거 덮개 추측 — 14에서 8로, 남는 건 검증 범위](gemini-hadwiger-conjecture-2026-12/README.md) — arXiv:2611.32334(v1 11-24, v3 11-27), 상한 14→8(정육면체가 8개 필요), Google 하네스가 찾고 에이전트가 Lean 4 15,025줄로 형식화, 커널 통과가 보장하는 층과 아닌 층 | `HADWIGER` |
 | 12-01 | [OpenAI vs 애플 — AI 기기 기밀 유출 맞소송, 양쪽 다 영업비밀 주장](openai-apple-trade-secrets-2026-12/README.md) — 애플 소장(Dkt.1, 7/10)과 OpenAI 반소(Dkt.217, 11/27, 81쪽·청구 12건), 반납 안 된 업무 맥북·동선 기기·인증 버그와 6개월 직원의 개인 계정 전송, 개인 iCloud·iMessage 관행·공급업체 압박, 10/16 합의 명령과 11/30 영업비밀 481건 확대 신청, 퇴사 통제·개인 계정 경계 점검 스크립트 | `APPLEAI` |
 | 12-01 | [12/1 국내 금융·공공 사고 5건 — 확인된 것과 아직 아닌 것](kr-dec01-breaches-2026-12/README.md) — NH투자증권 5,102명(임직원·협력사 5,042 + 고객 60)·한화생명 288명·삼성증권 VOC 12,168명(8,241 → 2차 검증 +3,927)·저축은행 67개사 조회 중단·해외 IP 차단·인터넷우체국 73만여 명, 취약점 유형 미공개 구분과 웹 접점·첨부파일·해외 IP 체크리스트 | `DEC01KR` |
@@ -40,7 +41,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 10편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 7편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 14편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 15편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -111,6 +112,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 프론티어 AI 속도 조절 (앤트로픽 · 오픈AI) | 앤트로픽 사전학습 6주 연기(11월 → 2027-01, 사고 아닌 선제 조치)와 오픈AI 초지능 상한 제안 — 가중치·정렬·관측 3단어 설명, 14일·60~90일 대기, 퍼플렉시티 0.99 → 0.76 → 다음 구간 0.68~0.7, 규제 포획 비판과 반독점 소송, 사내 도입 4항목 | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | OpenAI vs 애플 영업비밀 맞소송 | 반납 안 된 업무 맥북·동료 기기·알려지지 않은 인증 버그(애플) vs 6개월 직원의 개인 계정 전송·개인 iCloud·iMessage 관행·공급업체 압박(OpenAI) — 양측 주장 단계, 실무는 퇴사 통제 6항목 | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` 권한 우회 · 토큰 탈취 | `ALLOW_ONLY_READONLY_TOOLS`가 `tools/list`만 가리고 `tools/call`은 우회(`< 3.6.0`), `kubectl_get` `--server` 인자 주입으로 Bearer 토큰 유출(`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | RSA-2048 해독설 팩트체크 | 머스크의 7단어로 퍼진 소문 — 증거는 0건, 공개 기록은 RSA-896(2,048 GPU·10.07일·30 GPU-년), 실무 숫자는 RSA-1024와 NIST 2030/2035 | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
@@ -143,6 +145,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# 프론티어 AI 속도 조절(2026-11-30) — 두 원문이 아직 같은 말을 하는지 확인 (읽기 전용, GET만)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/ai-frontier-pause-2026-12/check_pacing_updates.sh
+bash check_pacing_updates.sh
+```
 
 ```bash
 # 퇴사 통제·개인 계정 경계 점검 (macOS, 읽기 전용)

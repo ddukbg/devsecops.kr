@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [Anthropic's six-week delay and OpenAI's capability ceiling — two documents from 2026-11-30](ai-frontier-pause-2026-12/README_en.md) — pretraining moved from November to January 2027 (at least six weeks, not incident-driven), 18,000+ internal security issues fixed, 100+ staff moved, restricted clusters, a 14-day waiting period versus the 60–90 days proposed for law, and OpenAI's two principles with perplexity and monitorability but no number, overseer or enforcement; plus the regulatory-capture critique, the antitrust suit and a four-item adoption checklist | `AIPACE` |
 | 12-01 | [Gemini 4 Carbon and the 3D Hadwiger conjecture — 14 to 8, and what the check covers](gemini-hadwiger-conjecture-2026-12/README_en.md) — arXiv:2611.32334 (v1 11-24, v3 11-27), bound 14 → 8 (a cube needs 8), found by a Google harness and formalized in 15,025 lines of Lean 4, plus the layer the kernel does and does not cover | `HADWIGER` |
 | 12-01 | [OpenAI vs Apple — counterclaims over AI device trade secrets](openai-apple-trade-secrets-2026-12/README_en.md) — Apple's complaint (Dkt. 1, 10 Jul) and OpenAI's 81-page answer and counterclaims (Dkt. 217, 27 Nov, 12 causes of action): an unreturned work laptop, a colleague's authenticated Mac and an unknown authentication bug against six months of personal-account transfers, the personal iCloud/iMessage practice and supplier pressure, the 16 Oct stipulated order, Apple's 30 Nov move to 481 trade secrets, and a read-only offboarding check | `APPLEAI` |
 | 12-01 | [Five Korean finance and public-sector breaches on 1 Dec — confirmed and unconfirmed](kr-dec01-breaches-2026-12/README_en.md) — NH Investment & Securities 5,102 (5,042 staff + 60 customers), Hanwha Life 288, Samsung Securities VOC 12,168 (8,241 then +3,927 on re-check), 67 savings banks suspending a lookup and blocking overseas IPs, Korea Post ~730,000; what is open vs unpublished, plus web-surface, attachment and overseas-IP checklists | `DEC01KR` |
@@ -40,7 +41,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 10
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 7
-- [🤖 AI security · practical guides](#ai-guide) — 12
+- [🤖 AI security · practical guides](#ai-guide) — 13
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -111,6 +112,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Frontier AI pacing (Anthropic · OpenAI) | Anthropic delayed pretraining six weeks (November to January 2027; proactive, not incident-driven) and OpenAI proposed limits on superintelligence — weights, alignment and monitorability explained, 14 days versus 60–90 days, perplexity 0.99 → 0.76 → next window 0.68–0.7, the capture critique and the antitrust suit, four checks for adopters | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | OpenAI v. Apple trade secret suit | An unreturned work laptop, a colleague's authenticated Mac and a previously unknown authentication bug (Apple) against six months of personal-account transfers, personal iCloud/iMessage and supplier pressure (OpenAI) — allegations only; six offboarding controls to check | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
 | RSA-2048 crack rumor fact check | Seven words from Musk — no evidence, the public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), and the number that matters is RSA-1024 against NIST's 2030/2035 schedule | `RSA2048` | [KR](musk-rsa2048-rumor-factcheck/README.md) · [EN](musk-rsa2048-rumor-factcheck/README_en.md) |
@@ -148,6 +150,10 @@ Every script is read-only and does not change the system.
 # AI-produced Lean 4 artifact — toolchain pin, sorry, custom axioms, native_decide (read-only, no build)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/gemini-hadwiger-conjecture-2026-12/audit_lean_artifact.sh
 bash audit_lean_artifact.sh --tarball ./hadwiger_3d_lean.tar.gz --csv
+
+# Frontier AI pacing, 2026-11-30 — are the two source documents still saying the same thing? (read-only, GET only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/ai-frontier-pause-2026-12/check_pacing_updates.sh
+bash check_pacing_updates.sh
 ```
 
 ```bash
