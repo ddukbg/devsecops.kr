@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-01 | [Three CVEs, one mistake — the checked value was not the value that ran](cve-trio-docker-openshift-kiro-2026-12/README_en.md) — Docker Sandboxes `CVE-2026-136998` (8.2, approval bound to the service name, v0.43.0 up to before v0.55.0), OpenShift oauth-proxy `CVE-2026-140330` (7.4, exemption checked on the decoded path while the raw URI was forwarded; no errata yet), AWS Kiro Web `CVE-2026-136267` (8.8, tool-call markup inside content the agent read ran without consent; fixed service-side) — comparison table and a read-only check script | `CVETRIO` |
 | 12-01 | [React2Keys — 50,000+ credentials through React2Shell, patching is not the end](react2keys-react2shell-campaign/README_en.md) — 400+ organizations, 19,000+ hosts, 50,000+ credentials (CVE-2025-55182, CVSS 10.0), CT-log polling every 3 minutes, a single unauthenticated POST, the `bluelocale-foothold` SSH key, fixed versions and rotation order | `REACT2KEYS` |
 | 12-01 | [Three Korean breaches, two endings — Hantu Savings Bank, Korea Post, Shinhan Vietnam](kr-finance-epost-breach-dec2026/README_en.md) — 86,611 records (86,433 + 178 re-leaked the next day), ~730,000 for Korea Post over eight days, and zero for Shinhan Vietnam after a 3h10m preemptive stop; guest lookup BOLA, rate limits, replay tests and an isolation runbook | `KRSEC` |
 | 12-01 | [RSA-2048 "cracked" rumor — fact check on Musk's seven words](musk-rsa2048-rumor-factcheck/README_en.md) — zero evidence, public record stops at RSA-896 (2,048 GPUs, 10.07 days, 30 GPU-years), the author's own "no impact on deployed RSA-2048, but RSA-1024 is exposed", why AES, Bitcoin and TLS 1.3 are not affected, and a NIST 2030/2035 inventory | `RSA2048` |
@@ -33,7 +34,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 9
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 15
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 6
 - [🤖 AI security · practical guides](#ai-guide) — 11
 - [Quick checks](#quick) — runnable read-only scripts
@@ -62,6 +63,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| CVE trio (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | Checked one value, ran another — approval keyed to a service name, exemptions matched on the decoded path while the raw URI was forwarded, and content an agent read executed as a command. Comparison table, versions and mitigations | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
 | React2Keys (CVE-2025-55182) | 50,000+ credentials from 19,000 hosts still running a year-old React2Shell — CT logs polled every 3 minutes, one unauthenticated POST, and the `bluelocale-foothold` SSH key that survives patching | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
 | Gmail third-party "Send as" sunset (Jan 2027) | Consumer Gmail retires third-party Send as (web & mobile), web POP and Gmailify; Workspace & Cloudflare inbound forwarding exempt; AWS SES Easy DKIM/Custom MAIL FROM & Cloudflare SMTPS :465 migration | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
 | Cacti `4HTTP2ROOT` / `4HTTP2SHELL` (GHSA-5x85-g4vc-gq53) | A guest-stored SQL string reaches the graph preview `LIMIT` clause, rewrites `poller_item.arg1`, and the poller runs it through `popen()`; 1.2.31 and earlier, exploitation seen 11-27, no CVE and no 1.2.32 | `CACTI` | [KR](cacti-4http2root-zeroday/README.md) · [EN](cacti-4http2root-zeroday/README_en.md) |
