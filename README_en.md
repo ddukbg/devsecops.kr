@@ -36,7 +36,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 9
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
-- [🔧 CI/CD · supply chain · runtime](#cicd) — 6
+- [🔧 CI/CD · supply chain · runtime](#cicd) — 7
 - [🤖 AI security · practical guides](#ai-guide) — 12
 - [Quick checks](#quick) — runnable read-only scripts
 
@@ -88,6 +88,7 @@ Breaches that start from build pipelines, developer accounts and deployment cred
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Three CI/CD supply-chain defences (Claude Security · Package Firewall · Continuum) | PR scanning, npm install blocking and patch PRs from validated findings — human approval last, with plan, pricing and Region limits plus what the three leave uncovered | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub account breach | One employee's corporate GitHub account led to private source copies, CI/CD access and malicious backend code; four controls (no classic PATs, CODEOWNERS, OIDC, recovery-code handling) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
 | Docker Engine `docker cp` read-only mount bypass (CVE-2026-135124) | The daemon applies read-only flags late, through a path inside the container, so a path swap during the copy leaves the host directory writable — below 29.10.1, distribution `docker.io` backports lag | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |
 | Jenkins Script Security `@Builder` sandbox escape (CVE-2026-136835) | Arbitrary class constructors run at compile time, before the sandbox is applied; script-security `1436.1438.v3dc5ef7d16f2`, core 2.479.3+ | `JENKINS` | [KR](jenkins-script-security-cve-2026-136835/README.md) · [EN](jenkins-script-security-cve-2026-136835/README_en.md) |

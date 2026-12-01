@@ -1,0 +1,21 @@
+# GitHub Package Firewall — npm 설정 예시 (사용자 레벨 ~/.npmrc)
+# 출처: docs.github.com "Protecting endpoints with GitHub package firewall" (퍼블릭 프리뷰, 2026-10-20)
+# ENTERPRISE 자리에는 enterprise slug를 넣습니다.
+# GITHUB_TOKEN 자리에는 enterprise 멤버 계정의 토큰을 환경변수로 넣습니다.
+#   권한은 public 저장소 read면 충분합니다. 저장소에 커밋하지 마세요.
+
+registry=https://package-firewall.githubapp.com/npm/enterprises/ENTERPRISE
+//package-firewall.githubapp.com/npm/enterprises/ENTERPRISE/:_authToken=${GITHUB_TOKEN}
+
+# CLI로 같은 설정을 할 때:
+#   npm config set registry https://package-firewall.githubapp.com/npm/enterprises/ENTERPRISE
+#   npm config set '//package-firewall.githubapp.com/npm/enterprises/ENTERPRISE/:_authToken=${GITHUB_TOKEN}'
+#
+# 확인:
+#   npm config get registry        # 위 주소가 나와야 합니다
+#   npm view <package> version     # 차단되면 npm notice에 예외 요청 URL이 찍힙니다
+#
+# 주의:
+#   - 패키지 매니저·사내 프록시 캐시에 이미 있는 패키지는 요청이 오지 않아 정책이 적용되지 않습니다.
+#   - 예외는 차단 로그의 URL로 요청합니다. 버전은 정확히 쓰거나 *만 되고, ^1.2.3 같은 범위는 해석하지 않습니다.
+#   - 지원 에코시스템은 npm 하나입니다.

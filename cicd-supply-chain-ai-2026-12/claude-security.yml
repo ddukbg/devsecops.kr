@@ -1,0 +1,76 @@
+# Claude Security 플러그인 — PR 리뷰 워크플로 예시
+# 출처: Anthropic 공식 CI 문서 (plugins/claude-security/CI.md), 2026-11-30 기준.
+# 저장 위치: .github/workflows/claude-security.yml
+# 필요한 것: GitHub.com + GitHub-hosted Linux 러너, ANTHROPIC_API_KEY 저장소 시크릿.
+# 유료 플랜 로그인으로는 돌지 않습니다. fork PR은 기본 실패합니다.
+
+name: Claude Security plugin
+
+on:
+  pull_request:
+    # draft는 스캔 없이 통과하므로 ready_for_review를 반드시 포함합니다.
+    types: [opened, synchronize, reopened, ready_for_review, edited]
+  # merge queue를 쓰면 아래 주석을 풀어 주세요. merge queue에서는 잡이 건너뛰어지고, 건너뛴 실행은 통과로 계산됩니다.
+  # merge_group:
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: claude-security-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event.action != 'edited' || github.event.changes.base != null }}
+
+jobs:
+  # 머지를 막으려면 이 잡을 required status check로 지정해야 합니다.
+  claude-security:
+    # merge queue와, 저장소 내부 브랜치에서 도는 Dependabot 실행을 건너뜁니다. 건너뛴 실행은 통과입니다.
+    if: >-
+      github.event_name != 'merge_group'
+      && (github.actor != 'dependabot[bot]'
+      || github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-24.04 # GitHub-hosted Linux 러너여야 합니다.
+    timeout-minutes: 240
+    outputs:
+      report: ${{ steps.claude-security.outputs.report }}
+    steps: &steps
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: claude-security
+        uses: anthropics/claude-plugins-official/plugins/claude-security
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 수정 제안을 두 번째 잡에서 만듭니다. "false"면 만들지 않습니다.
+          suggest_patches: later
+          # 첫 잡에서는 비워 두고, 두 번째 잡이 첫 잡의 report를 넘겨받습니다.
+          report: ${{ needs.claude-security.outputs.report }}
+          # 머지를 막는 기준. required check로 지정했을 때만 실제로 막힙니다.
+          #   confident-high  CRITICAL·HIGH 중 신뢰도 높은 것만
+          #   high            CRITICAL·HIGH 전부 (기본값)
+          #   medium          CRITICAL·HIGH·MEDIUM
+          #   any             모든 발견
+          #   never           막지 않음
+          # fail_on: medium
+          #
+          # change_scan_effort: high  # 더 깊게 스캔, 비용 증가
+          # scan_drafts: "true"       # draft PR도 스캔
+          # model: opus
+          # fast_mode: "true"         # 빠른 스캔, 비용 증가
+
+      # 이 단계가 없으면 "Re-run all jobs" 때 리뷰 코멘트가 다시 달립니다.
+      - name: Receipt ${{ steps.claude-security.outputs.receipt }}
+        if: always()
+        run: "true"
+
+  # 첫 잡이 끝난 뒤 수정 제안을 만듭니다. 첫 잡에서 바로 만들려면 이 잡과 위의 suggest_patches·report 줄을 지우세요.
+  claude-security-fixes:
+    needs: claude-security
+    if: ${{ !cancelled() && needs.claude-security.outputs.report != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps: *steps

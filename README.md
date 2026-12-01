@@ -36,7 +36,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 9편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 6편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 7편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 13편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -88,6 +88,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| CI/CD·공급망 AI 방어 3종 (Claude Security · Package Firewall · Continuum) | PR 스캔·npm 설치 차단·악용 검증 후 패치 PR — 셋 다 마지막 승인은 사람, 플랜·요금·리전 조건과 비는 구간까지 정리 | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub 계정 침해 | 직원 기업 GitHub 계정 하나에서 비공개 소스 복사·CI/CD 접근·백엔드 악성코드까지, 4대 통제(Classic PAT 금지·CODEOWNERS·OIDC·복구 코드 관리) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
 | Docker Engine `docker cp` `:ro` 마운트 우회 (CVE-2026-135124) | 데몬이 읽기 전용 플래그를 컨테이너 내부 경로로 나중에 걸어, 복사 중 경로 스왑으로 호스트 디렉터리가 쓰기 가능해진다 — 29.10.1 미만, 배포판 `docker.io` 백포트 지연 | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |
 | Jenkins Script Security `@Builder` 샌드박스 탈출 (CVE-2026-136835) | 샌드박스가 씌워지기 전 컴파일 단계에서 임의 클래스 생성자 실행 — script-security `1436.1438.v3dc5ef7d16f2`·코어 2.479.3+ | `JENKINS` | [KR](jenkins-script-security-cve-2026-136835/README.md) · [EN](jenkins-script-security-cve-2026-136835/README_en.md) |
