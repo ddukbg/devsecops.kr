@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-02 | [Three runtime security items — Django4Shell, Istio 1.30.9, Node.js on 9 Dec](runtime-security-django4shell-istio-node-2026-12/README_en.md) — Django 6.1.4/6.0.11/5.2.20 (JSON assigned to `RasterField` reaches GDAL, which writes a file the next worker imports; staff + PostGIS + `EHdr` + writable CWD, `GeometryField` safe), Istio fixes seven CVEs (unauthenticated istiod kill at 8.6, SAN spoofing to TLS keys at 8.2, ambient ztunnel policy bypass at 6.8), and Node.js 12/9 for 26, 24 and 22 at HIGH; includes a read-only check script | `RUNTIME` |
 | 12-01 | [Anthropic's six-week delay and OpenAI's capability ceiling — two documents from 2026-11-30](ai-frontier-pause-2026-12/README_en.md) — pretraining moved from November to January 2027 (at least six weeks, not incident-driven), 18,000+ internal security issues fixed, 100+ staff moved, restricted clusters, a 14-day waiting period versus the 60–90 days proposed for law, and OpenAI's two principles with perplexity and monitorability but no number, overseer or enforcement; plus the regulatory-capture critique, the antitrust suit and a four-item adoption checklist | `AIPACE` |
 | 12-01 | ['Moeui AI' launches 15 Dec · Korea's financial-sector AX plan — four concerns to check first](korea-ai-agent-concerns-2026-12/README_en.md) — 46 public-service tasks from 27 institutions (31 in 2026, 15 in 2027), a "90% of paid overseas services" claim with no published comparison, own-account transfer sandbox in January plus a new payment-instruction licence, network-separation removal and relaxed credit-information consent, the FSC's own line that hallucination still blocks AI explanations of financial products, six breaches confirmed the same day, and a read-only delegation/log/approval check with a contract checklist | `KOREAAI` |
 | 12-01 | [Gemini 4 Carbon and the 3D Hadwiger conjecture — 14 to 8, and what the check covers](gemini-hadwiger-conjecture-2026-12/README_en.md) — arXiv:2611.32334 (v1 11-24, v3 11-27), bound 14 → 8 (a cube needs 8), found by a Google harness and formalized in 15,025 lines of Lean 4, plus the layer the kernel does and does not cover | `HADWIGER` |
@@ -41,7 +42,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 10
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
-- [🔧 CI/CD · supply chain · runtime](#cicd) — 7
+- [🔧 CI/CD · supply chain · runtime](#cicd) — 8
 - [🤖 AI security · practical guides](#ai-guide) — 13
 - [Quick checks](#quick) — runnable read-only scripts
 
@@ -94,6 +95,7 @@ Breaches that start from build pipelines, developer accounts and deployment cred
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Three runtime security items (Django4Shell · Istio 1.30.9 · Node.js 12/9) | GDAL writes a file during form validation, `sitecustomize.py` lands and the next worker runs it; conditions are staff, PostGIS, `EHdr` and a writable directory. Plus istiod DoS at 8.6, SAN spoofing at 8.2 and the 9 Dec Node.js HIGH notice | `RUNTIME` | [KR](runtime-security-django4shell-istio-node-2026-12/README.md) · [EN](runtime-security-django4shell-istio-node-2026-12/README_en.md) |
 | Three CI/CD supply-chain defences (Claude Security · Package Firewall · Continuum) | PR scanning, npm install blocking and patch PRs from validated findings — human approval last, with plan, pricing and Region limits plus what the three leave uncovered | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub account breach | One employee's corporate GitHub account led to private source copies, CI/CD access and malicious backend code; four controls (no classic PATs, CODEOWNERS, OIDC, recovery-code handling) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
 | Docker Engine `docker cp` read-only mount bypass (CVE-2026-135124) | The daemon applies read-only flags late, through a path inside the container, so a path swap during the copy leaves the host directory writable — below 29.10.1, distribution `docker.io` backports lag | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |

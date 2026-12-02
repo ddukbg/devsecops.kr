@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-02 | [런타임 보안 3건 — Django4Shell · Istio 1.30.9 · Node.js 12/9 예고](runtime-security-django4shell-istio-node-2026-12/README.md) — Django 6.1.4/6.0.11/5.2.20(`RasterField`에 넣은 JSON이 GDAL로 파일을 쓰고 다음 워커가 실행, staff+PostGIS+`EHdr`+쓰기 가능 CWD, `GeometryField`는 안전), Istio는 7건 수정(인증 없이 istiod 종료 8.6, SAN 위장으로 TLS 키 8.2, ambient ztunnel 정책 우회 6.8), Node.js 12/9 26·24·22 HIGH 예고, 읽기 전용 점검 스크립트 | `RUNTIME` |
 | 12-01 | [앤트로픽 6주 연기 · 오픈AI 초지능 상한 제안 — 2026-11-30 두 문서 정리](ai-frontier-pause-2026-12/README.md) — 프리트레이닝 11월 → 2027년 1월(최소 6주·사고 때문 아님·1월 미달 시 추가 연기), 내부 보안 이슈 18,000건 수정·인력 100명 이상 이동·제한 클러스터, 14일 대기 시범과 법안 60~90일, 오픈AI 원칙 2개·퍼플렉시티·관측 기준(숫자·감독 주체·집행 수단 없음), 규제 포획 비판·반독점 소송·CivAI 반론, 사내 도입 4항목 체크리스트와 문서 변경 감시 스크립트 | `AIPACE` |
 | 12-01 | [모두의 AI 12/15 출시 · 금융권 AX 추진방안 — 기대보다 먼저 볼 네 가지 우려](korea-ai-agent-concerns-2026-12/README.md) — 27개 기관 46개 공공과제(올해 31·내년 15), '외산 유료 90%' 주장과 비공개 비교 기준, 내년 1월 본인계좌 이체 샌드박스와 지급지시업 신설, 망분리 해제·개인신용정보 동의규제 개선, 환각 때문에 아직 상품 설명에 AI를 못 쓴다는 금융위 문장과 2027 상반기 책임 가이드라인, 12/1 유출 6건, 위임 범위·로그·승인 게이트 점검 스크립트 | `KOREAAI` |
 | 12-01 | [Gemini 4 Carbon이 푼 3D 하트비거 덮개 추측 — 14에서 8로, 남는 건 검증 범위](gemini-hadwiger-conjecture-2026-12/README.md) — arXiv:2611.32334(v1 11-24, v3 11-27), 상한 14→8(정육면체가 8개 필요), Google 하네스가 찾고 에이전트가 Lean 4 15,025줄로 형식화, 커널 통과가 보장하는 층과 아닌 층 | `HADWIGER` |
@@ -41,7 +42,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 10편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 7편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 8편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 15편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -94,6 +95,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 런타임 보안 3건 (Django4Shell · Istio 1.30.9 · Node.js 12/9) | 폼 검증 중 GDAL 파일 쓰기로 `sitecustomize.py`가 떨어지고 다음 워커가 실행 — staff·PostGIS·`EHdr`·쓰기 가능 디렉터리 조건, istiod DoS 8.6과 SAN 위장 8.2, 12/9 Node.js HIGH 예고 | `RUNTIME` | [KR](runtime-security-django4shell-istio-node-2026-12/README.md) · [EN](runtime-security-django4shell-istio-node-2026-12/README_en.md) |
 | CI/CD·공급망 AI 방어 3종 (Claude Security · Package Firewall · Continuum) | PR 스캔·npm 설치 차단·악용 검증 후 패치 PR — 셋 다 마지막 승인은 사람, 플랜·요금·리전 조건과 비는 구간까지 정리 | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub 계정 침해 | 직원 기업 GitHub 계정 하나에서 비공개 소스 복사·CI/CD 접근·백엔드 악성코드까지, 4대 통제(Classic PAT 금지·CODEOWNERS·OIDC·복구 코드 관리) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
 | Docker Engine `docker cp` `:ro` 마운트 우회 (CVE-2026-135124) | 데몬이 읽기 전용 플래그를 컨테이너 내부 경로로 나중에 걸어, 복사 중 경로 스왑으로 호스트 디렉터리가 쓰기 가능해진다 — 29.10.1 미만, 배포판 `docker.io` 백포트 지연 | `DOCKER` | [KR](docker-engine-cve-2026-135124/README.md) · [EN](docker-engine-cve-2026-135124/README_en.md) |
