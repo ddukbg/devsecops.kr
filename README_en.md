@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-03 | [AWS re:Invent 2026 — four agent governance launches](aws-reinvent-2026-agent-guardrails-iam/README_en.md) — Greenlight (preview, 7 Regions) turns natural-language rules into deterministic ones and checks every tool call in Strands Box or AgentCore Gateway; IAM for Agents gives each agent a SPIFFE identity with CloudTrail attribution (no extra charge on EKS except Bahrain and UAE); Bedrock Gateway enforces per-user, per-group and per-role dollar limits before the model call (gated preview); Ergo offers $1/$3 per 1M tokens, 400+ tok/s and a 1M context under a custom licence with a $20M model-as-a-service clause, including the limits on paths around the engine and on split requests | `GREENLIGHT` |
 | 12-02 | [Three runtime security items — Django4Shell, Istio 1.30.9, Node.js on 9 Dec](runtime-security-django4shell-istio-node-2026-12/README_en.md) — Django 6.1.4/6.0.11/5.2.20 (JSON assigned to `RasterField` reaches GDAL, which writes a file the next worker imports; staff + PostGIS + `EHdr` + writable CWD, `GeometryField` safe), Istio fixes seven CVEs (unauthenticated istiod kill at 8.6, SAN spoofing to TLS keys at 8.2, ambient ztunnel policy bypass at 6.8), and Node.js 12/9 for 26, 24 and 22 at HIGH; includes a read-only check script | `RUNTIME` |
 | 12-01 | [Anthropic's six-week delay and OpenAI's capability ceiling — two documents from 2026-11-30](ai-frontier-pause-2026-12/README_en.md) — pretraining moved from November to January 2027 (at least six weeks, not incident-driven), 18,000+ internal security issues fixed, 100+ staff moved, restricted clusters, a 14-day waiting period versus the 60–90 days proposed for law, and OpenAI's two principles with perplexity and monitorability but no number, overseer or enforcement; plus the regulatory-capture critique, the antitrust suit and a four-item adoption checklist | `AIPACE` |
 | 12-01 | ['Moeui AI' launches 15 Dec · Korea's financial-sector AX plan — four concerns to check first](korea-ai-agent-concerns-2026-12/README_en.md) — 46 public-service tasks from 27 institutions (31 in 2026, 15 in 2027), a "90% of paid overseas services" claim with no published comparison, own-account transfer sandbox in January plus a new payment-instruction licence, network-separation removal and relaxed credit-information consent, the FSC's own line that hallucination still blocks AI explanations of financial products, six breaches confirmed the same day, and a read-only delegation/log/approval check with a contract checklist | `KOREAAI` |
@@ -43,7 +44,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 10
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 8
-- [🤖 AI security · practical guides](#ai-guide) — 13
+- [🤖 AI security · practical guides](#ai-guide) — 14
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -115,6 +116,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Four agent governance launches at re:Invent 2026 (Greenlight · IAM for Agents · Bedrock Gateway · Ergo) | Control moved outside the agent harness — natural-language rules become deterministic checks in Strands Box or AgentCore Gateway before a call runs (preview, 7 Regions), a SPIFFE identity and short-lived JWT/X.509 credentials per agent with CloudTrail attribution (free on EKS except Bahrain and UAE), per-user, per-group and per-role dollar budgets that stop calls before they reach a model (gated preview), and Ergo at 1.1T parameters, 55B active, 1M context, $1/$3 and 400+ tok/s under a custom licence with a $20M clause, including cumulative and split-request bypasses | `GREENLIGHT` | [KR](aws-reinvent-2026-agent-guardrails-iam/README.md) · [EN](aws-reinvent-2026-agent-guardrails-iam/README_en.md) |
 | Frontier AI pacing (Anthropic · OpenAI) | Anthropic delayed pretraining six weeks (November to January 2027; proactive, not incident-driven) and OpenAI proposed limits on superintelligence — weights, alignment and monitorability explained, 14 days versus 60–90 days, perplexity 0.99 → 0.76 → next window 0.68–0.7, the capture critique and the antitrust suit, four checks for adopters | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | OpenAI v. Apple trade secret suit | An unreturned work laptop, a colleague's authenticated Mac and a previously unknown authentication bug (Apple) against six months of personal-account transfers, personal iCloud/iMessage and supplier pressure (OpenAI) — allegations only; six offboarding controls to check | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
@@ -149,6 +151,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# Agent governance check — Bedrock logging, CloudTrail, Pod Identity, budgets, roles (AWS CLI, read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-reinvent-2026-agent-guardrails-iam/check_agent_guardrails.sh
+bash check_agent_guardrails.sh --cluster my-eks
+```
 
 ```bash
 # AI agent delegation, logging and approval gates (read-only, never prints secrets)

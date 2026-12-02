@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-03 | [AWS re:Invent 2026 — 에이전트 통제 4종](aws-reinvent-2026-agent-guardrails-iam/README.md) — Greenlight(Preview, 7개 리전)가 자연어 규칙을 결정론 규칙으로 바꿔 Strands Box·AgentCore Gateway에서 호출마다 판정, IAM for Agents가 에이전트별 SPIFFE 신원과 CloudTrail 추적(EKS는 바레인·UAE 제외 추가 비용 없음), Bedrock Gateway가 사용자·그룹·IAM 역할별 $ 한도로 모델 앞 차단(Gated Preview), Ergo는 $1/$3·400+ tok/s·1M 컨텍스트(자체 라이선스, MaaS 매출 $20M 초과 시 별도 계약). 엔진 밖 경로와 분할 요청은 직접 조건을 넣어야 한다는 제약까지 | `GREENLIGHT` |
 | 12-02 | [런타임 보안 3건 — Django4Shell · Istio 1.30.9 · Node.js 12/9 예고](runtime-security-django4shell-istio-node-2026-12/README.md) — Django 6.1.4/6.0.11/5.2.20(`RasterField`에 넣은 JSON이 GDAL로 파일을 쓰고 다음 워커가 실행, staff+PostGIS+`EHdr`+쓰기 가능 CWD, `GeometryField`는 안전), Istio는 7건 수정(인증 없이 istiod 종료 8.6, SAN 위장으로 TLS 키 8.2, ambient ztunnel 정책 우회 6.8), Node.js 12/9 26·24·22 HIGH 예고, 읽기 전용 점검 스크립트 | `RUNTIME` |
 | 12-01 | [앤트로픽 6주 연기 · 오픈AI 초지능 상한 제안 — 2026-11-30 두 문서 정리](ai-frontier-pause-2026-12/README.md) — 프리트레이닝 11월 → 2027년 1월(최소 6주·사고 때문 아님·1월 미달 시 추가 연기), 내부 보안 이슈 18,000건 수정·인력 100명 이상 이동·제한 클러스터, 14일 대기 시범과 법안 60~90일, 오픈AI 원칙 2개·퍼플렉시티·관측 기준(숫자·감독 주체·집행 수단 없음), 규제 포획 비판·반독점 소송·CivAI 반론, 사내 도입 4항목 체크리스트와 문서 변경 감시 스크립트 | `AIPACE` |
 | 12-01 | [모두의 AI 12/15 출시 · 금융권 AX 추진방안 — 기대보다 먼저 볼 네 가지 우려](korea-ai-agent-concerns-2026-12/README.md) — 27개 기관 46개 공공과제(올해 31·내년 15), '외산 유료 90%' 주장과 비공개 비교 기준, 내년 1월 본인계좌 이체 샌드박스와 지급지시업 신설, 망분리 해제·개인신용정보 동의규제 개선, 환각 때문에 아직 상품 설명에 AI를 못 쓴다는 금융위 문장과 2027 상반기 책임 가이드라인, 12/1 유출 6건, 위임 범위·로그·승인 게이트 점검 스크립트 | `KOREAAI` |
@@ -43,7 +44,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 10편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 8편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 15편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -115,6 +116,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| AWS re:Invent 2026 에이전트 통제 4종 (Greenlight · IAM for Agents · Bedrock Gateway · Ergo) | 통제를 에이전트 하네스 밖으로 — 자연어 규칙을 결정론으로 바꿔 Strands Box·AgentCore Gateway에서 실행 전 차단(Preview 7개 리전), 에이전트별 SPIFFE 신원·JWT/X.509 단기 자격증명·CloudTrail 추적(EKS는 바레인·UAE 제외 무료), 사용자·그룹·IAM 역할별 $ 한도로 모델 호출 전 차단(Gated Preview), Ergo 1.1T MoE·활성 55B·1M 컨텍스트·$1/$3·400+ tok/s와 자체 라이선스 $20M 조항, 누적·분할 요청 우회까지 | `GREENLIGHT` | [KR](aws-reinvent-2026-agent-guardrails-iam/README.md) · [EN](aws-reinvent-2026-agent-guardrails-iam/README_en.md) |
 | 프론티어 AI 속도 조절 (앤트로픽 · 오픈AI) | 앤트로픽 사전학습 6주 연기(11월 → 2027-01, 사고 아닌 선제 조치)와 오픈AI 초지능 상한 제안 — 가중치·정렬·관측 3단어 설명, 14일·60~90일 대기, 퍼플렉시티 0.99 → 0.76 → 다음 구간 0.68~0.7, 규제 포획 비판과 반독점 소송, 사내 도입 4항목 | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | '모두의 AI' 12/15 · 금융권 AX 추진방안 | 출시일은 12월 15일, 권한·책임 기준은 2027 상반기 — 학습 데이터·동의 규제 개선, 승인 버튼이 지지 않는 책임, 망분리 해제와 같은 주의 유출 6건, '유료 90%'의 미공개 항목. 위임·로그·승인 게이트 점검 스크립트와 계약서 체크리스트 | `KOREAAI` | [KR](korea-ai-agent-concerns-2026-12/README.md) · [EN](korea-ai-agent-concerns-2026-12/README_en.md) |
 | OpenAI vs 애플 영업비밀 맞소송 | 반납 안 된 업무 맥북·동료 기기·알려지지 않은 인증 버그(애플) vs 6개월 직원의 개인 계정 전송·개인 iCloud·iMessage 관행·공급업체 압박(OpenAI) — 양측 주장 단계, 실무는 퇴사 통제 6항목 | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
@@ -149,6 +151,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# 에이전트 통제 상태 점검 — Bedrock 로깅·CloudTrail·Pod Identity·예산·역할 (AWS CLI, 읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-reinvent-2026-agent-guardrails-iam/check_agent_guardrails.sh
+bash check_agent_guardrails.sh --cluster my-eks
+```
 
 ```bash
 # 프론티어 AI 속도 조절(2026-11-30) — 두 원문이 아직 같은 말을 하는지 확인 (읽기 전용, GET만)
