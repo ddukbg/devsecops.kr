@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-03 | [GitHub Actions `pull_request_target` 기본 차단 시행 (2026-12-02)](github-actions-prt-default-block-2026-12/README.md) — 12/2부터 GitHub Free·Team·GHEC 공개 저장소의 `pull_request_target` 워크플로우 기본 차단(11/9·11/16 브라운아웃 후 영구 발효), Private·Internal·GHES 예외와 `workflow_run`·`issue_comment` 사각지대, `actions/checkout@v7`·Read-Only 캐시, AWS IAM OIDC `sub` 조건 강화와 로컬·조직 전수 점검 스크립트 | `PRTARGET` |
 | 12-03 | [레진엔터테인먼트 324만 건 유출 — 클라우드 이전 뒤에 남은 데이터](lezhin-324m-cloud-migration-leak/README.md) — 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력(약 324만 건 + 문의 4만 9,000건, 11/30 확인·12/3 개보위 신고), 비밀번호 미유출과 미공개 범위, 마이그레이션 후 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검표와 읽기 전용 점검 스크립트 | `LEZHIN` |
 | 12-03 | [AWS re:Invent 2026 — 에이전트 통제 4종](aws-reinvent-2026-agent-guardrails-iam/README.md) — Greenlight(Preview, 7개 리전)가 자연어 규칙을 결정론 규칙으로 바꿔 Strands Box·AgentCore Gateway에서 호출마다 판정, IAM for Agents가 에이전트별 SPIFFE 신원과 CloudTrail 추적(EKS는 바레인·UAE 제외 추가 비용 없음), Bedrock Gateway가 사용자·그룹·IAM 역할별 $ 한도로 모델 앞 차단(Gated Preview), Ergo는 $1/$3·400+ tok/s·1M 컨텍스트(자체 라이선스, MaaS 매출 $20M 초과 시 별도 계약). 엔진 밖 경로와 분할 요청은 직접 조건을 넣어야 한다는 제약까지 | `GREENLIGHT` |
 | 12-02 | [런타임 보안 3건 — Django4Shell · Istio 1.30.9 · Node.js 12/9 예고](runtime-security-django4shell-istio-node-2026-12/README.md) — Django 6.1.4/6.0.11/5.2.20(`RasterField`에 넣은 JSON이 GDAL로 파일을 쓰고 다음 워커가 실행, staff+PostGIS+`EHdr`+쓰기 가능 CWD, `GeometryField`는 안전), Istio는 7건 수정(인증 없이 istiod 종료 8.6, SAN 위장으로 TLS 키 8.2, ambient ztunnel 정책 우회 6.8), Node.js 12/9 26·24·22 HIGH 예고, 읽기 전용 점검 스크립트 | `RUNTIME` |
@@ -44,7 +45,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 11편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 8편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -98,6 +99,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| GitHub Actions `pull_request_target` 기본 차단 (2026-12-02) | 12/2부터 공개 저장소(Free·Team·GHEC)의 `pull_request_target` 기본 차단 — Pwn Request 3조건, Private·Internal·GHES 예외, `actions/checkout@v7`·Read-Only 캐시, AWS OIDC `sub` 제한과 읽기 전용 전수 점검 스크립트 | `PRTARGET` | [KR](github-actions-prt-default-block-2026-12/README.md) · [EN](github-actions-prt-default-block-2026-12/README_en.md) |
 | 런타임 보안 3건 (Django4Shell · Istio 1.30.9 · Node.js 12/9) | 폼 검증 중 GDAL 파일 쓰기로 `sitecustomize.py`가 떨어지고 다음 워커가 실행 — staff·PostGIS·`EHdr`·쓰기 가능 디렉터리 조건, istiod DoS 8.6과 SAN 위장 8.2, 12/9 Node.js HIGH 예고 | `RUNTIME` | [KR](runtime-security-django4shell-istio-node-2026-12/README.md) · [EN](runtime-security-django4shell-istio-node-2026-12/README_en.md) |
 | CI/CD·공급망 AI 방어 3종 (Claude Security · Package Firewall · Continuum) | PR 스캔·npm 설치 차단·악용 검증 후 패치 PR — 셋 다 마지막 승인은 사람, 플랜·요금·리전 조건과 비는 구간까지 정리 | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub 계정 침해 | 직원 기업 GitHub 계정 하나에서 비공개 소스 복사·CI/CD 접근·백엔드 악성코드까지, 4대 통제(Classic PAT 금지·CODEOWNERS·OIDC·복구 코드 관리) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
@@ -153,6 +155,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# GitHub Actions pull_request_target · Pwn Request · AWS OIDC 노출 점검 (로컬/조직, 읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-actions-prt-default-block-2026-12/check_gha_prt_policy.sh
+bash check_gha_prt_policy.sh --dir .
+```
 
 ```bash
 # 에이전트 통제 상태 점검 — Bedrock 로깅·CloudTrail·Pod Identity·예산·역할 (AWS CLI, 읽기 전용)

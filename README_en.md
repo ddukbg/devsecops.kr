@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-03 | [GitHub Actions `pull_request_target` blocked by default (2026-12-02)](github-actions-prt-default-block-2026-12/README_en.md) — permanent enforcement on public repos across GitHub Free, Team and GHEC (after Nov 9 & Nov 16 brownouts), Private/Internal/GHES exemptions and `workflow_run`/`issue_comment` blind spots, `actions/checkout@v7` & read-only cache, AWS IAM OIDC `sub` lockdown and a read-only local/org audit script | `PRTARGET` |
 | 12-03 | [Lezhin Entertainment: 3.24 million records, and what stayed behind after the cloud migration](lezhin-324m-cloud-migration-leak/README_en.md) — IDs and dates of birth for customers who joined before June 2024, encrypted name/phone/address/refund account, and support history (~3.24M records plus ~49,000 tickets; found 11/30, reported 12/3), passwords not leaked and what remains unpublished, plus a migration-residue checklist and read-only AWS check script | `LEZHIN` |
 | 12-03 | [AWS re:Invent 2026 — four agent governance launches](aws-reinvent-2026-agent-guardrails-iam/README_en.md) — Greenlight (preview, 7 Regions) turns natural-language rules into deterministic ones and checks every tool call in Strands Box or AgentCore Gateway; IAM for Agents gives each agent a SPIFFE identity with CloudTrail attribution (no extra charge on EKS except Bahrain and UAE); Bedrock Gateway enforces per-user, per-group and per-role dollar limits before the model call (gated preview); Ergo offers $1/$3 per 1M tokens, 400+ tok/s and a 1M context under a custom licence with a $20M model-as-a-service clause, including the limits on paths around the engine and on split requests | `GREENLIGHT` |
 | 12-02 | [Three runtime security items — Django4Shell, Istio 1.30.9, Node.js on 9 Dec](runtime-security-django4shell-istio-node-2026-12/README_en.md) — Django 6.1.4/6.0.11/5.2.20 (JSON assigned to `RasterField` reaches GDAL, which writes a file the next worker imports; staff + PostGIS + `EHdr` + writable CWD, `GeometryField` safe), Istio fixes seven CVEs (unauthenticated istiod kill at 8.6, SAN spoofing to TLS keys at 8.2, ambient ztunnel policy bypass at 6.8), and Node.js 12/9 for 26, 24 and 22 at HIGH; includes a read-only check script | `RUNTIME` |
@@ -44,7 +45,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 11
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 16
-- [🔧 CI/CD · supply chain · runtime](#cicd) — 8
+- [🔧 CI/CD · supply chain · runtime](#cicd) — 9
 - [🤖 AI security · practical guides](#ai-guide) — 14
 - [Quick checks](#quick) — runnable read-only scripts
 
@@ -98,6 +99,7 @@ Breaches that start from build pipelines, developer accounts and deployment cred
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| GitHub Actions `pull_request_target` blocked by default (2026-12-02) | Public repos on GitHub Free, Team and GHEC block `pull_request_target` by default from 2 Dec 2026 — Pwn Request 3 conditions, Private/Internal/GHES exemptions, `actions/checkout@v7`, read-only cache, AWS OIDC `sub` scoping and a read-only audit script | `PRTARGET` | [KR](github-actions-prt-default-block-2026-12/README.md) · [EN](github-actions-prt-default-block-2026-12/README_en.md) |
 | Three runtime security items (Django4Shell · Istio 1.30.9 · Node.js 12/9) | GDAL writes a file during form validation, `sitecustomize.py` lands and the next worker runs it; conditions are staff, PostGIS, `EHdr` and a writable directory. Plus istiod DoS at 8.6, SAN spoofing at 8.2 and the 9 Dec Node.js HIGH notice | `RUNTIME` | [KR](runtime-security-django4shell-istio-node-2026-12/README.md) · [EN](runtime-security-django4shell-istio-node-2026-12/README_en.md) |
 | Three CI/CD supply-chain defences (Claude Security · Package Firewall · Continuum) | PR scanning, npm install blocking and patch PRs from validated findings — human approval last, with plan, pricing and Region limits plus what the three leave uncovered | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
 | 1Password GitHub account breach | One employee's corporate GitHub account led to private source copies, CI/CD access and malicious backend code; four controls (no classic PATs, CODEOWNERS, OIDC, recovery-code handling) | `1PASS` | [KR](1password-github-breach/README.md) · [EN](1password-github-breach/README_en.md) |
@@ -153,6 +155,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# GitHub Actions pull_request_target, Pwn Request & AWS OIDC audit (local/org, read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-actions-prt-default-block-2026-12/check_gha_prt_policy.sh
+bash check_gha_prt_policy.sh --dir .
+```
 
 ```bash
 # Agent governance check — Bedrock logging, CloudTrail, Pod Identity, budgets, roles (AWS CLI, read-only)
