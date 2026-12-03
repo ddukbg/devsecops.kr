@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-04 | [Linux 커널 IPv6 netfilter 우회 — 21년 된 `u8` 하나](linux-netfilter-cve-2026-139281/README.md) — 단편화된 IPv6 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 엉뚱한 바이트를 덮고, conntrack은 UDP 53으로 기록하는데 커널은 UDP 9999로 전달. `CVE-2026-139281`(CVSS 9.1 Critical, Ubuntu는 Medium 6.9), 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian stable·Ubuntu 표준 커널 아직 취약, RHEL 8만 errata, 읽기 전용 점검 스크립트 | `NETFILTER` |
 | 12-03 | [GitHub Actions `pull_request_target` 기본 차단 시행 (2026-12-02)](github-actions-prt-default-block-2026-12/README.md) — 12/2부터 GitHub Free·Team·GHEC 공개 저장소의 `pull_request_target` 워크플로우 기본 차단(11/9·11/16 브라운아웃 후 영구 발효), Private·Internal·GHES 예외와 `workflow_run`·`issue_comment` 사각지대, `actions/checkout@v7`·Read-Only 캐시, AWS IAM OIDC `sub` 조건 강화와 로컬·조직 전수 점검 스크립트 | `PRTARGET` |
 | 12-03 | [레진엔터테인먼트 324만 건 유출 — 클라우드 이전 뒤에 남은 데이터](lezhin-324m-cloud-migration-leak/README.md) — 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력(약 324만 건 + 문의 4만 9,000건, 11/30 확인·12/3 개보위 신고), 비밀번호 미유출과 미공개 범위, 마이그레이션 후 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검표와 읽기 전용 점검 스크립트 | `LEZHIN` |
 | 12-03 | [AWS re:Invent 2026 — 에이전트 통제 4종](aws-reinvent-2026-agent-guardrails-iam/README.md) — Greenlight(Preview, 7개 리전)가 자연어 규칙을 결정론 규칙으로 바꿔 Strands Box·AgentCore Gateway에서 호출마다 판정, IAM for Agents가 에이전트별 SPIFFE 신원과 CloudTrail 추적(EKS는 바레인·UAE 제외 추가 비용 없음), Bedrock Gateway가 사용자·그룹·IAM 역할별 $ 한도로 모델 앞 차단(Gated Preview), Ergo는 $1/$3·400+ tok/s·1M 컨텍스트(자체 라이선스, MaaS 매출 $20M 초과 시 별도 계약). 엔진 밖 경로와 분할 요청은 직접 조건을 넣어야 한다는 제약까지 | `GREENLIGHT` |
@@ -44,7 +45,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 11편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 17편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -75,6 +76,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Linux 커널 IPv6 netfilter 우회 (CVE-2026-139281) | 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 틀린 바이트를 덮는다 — conntrack은 UDP 53, 실제 전달은 UDP 9999, 호스트 `ct state` 규칙이 그 기록으로 통과시킨다. 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian bookworm·trixie와 Ubuntu 표준 커널은 아직 취약 | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
 | CVE 3종 통합 (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | 검사한 값과 실행된 값이 달랐다 — `CVE-2026-136998` 승인은 서비스 이름에, `CVE-2026-140330` 검사는 디코딩 경로·전달은 원본, `CVE-2026-136267` 읽은 문서가 곧 명령으로. 세 건 비교표와 버전·완화 조치 | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
 | React2Keys (CVE-2025-55182) | 1년 된 React2Shell을 그대로 둔 서버 19,000대에서 5만 개 자격증명 — CT 로그 3분 폴링으로 표적을 찾고 인증 없는 POST 1회로 실행, `authorized_keys`에 심은 `bluelocale-foothold` SSH 키는 패치해도 남는다 | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
 | Gmail 외부 도메인 `Send as` 2027.01 종료 | 개인 Gmail 외부 계정 `Send as`·웹 POP·Gmailify 완전 종료 — Workspace·수신 포워딩 예외, Cloudflare Email Service(465 SMTPS)·AWS SES Easy DKIM/DMARC 정렬, 비공식 확장 OAuth 탈취 주의 | `SENDAS` | [KR](gmail-sendas-sunset-2027/README.md) · [EN](gmail-sendas-sunset-2027/README_en.md) |
@@ -155,6 +157,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# 커널 IPv6 conntrack 우회(CVE-2026-139281) 노출 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/linux-netfilter-cve-2026-139281/check_netfilter_ipv6.sh
+bash check_netfilter_ipv6.sh --csv
+```
 
 ```bash
 # GitHub Actions pull_request_target · Pwn Request · AWS OIDC 노출 점검 (로컬/조직, 읽기 전용)
