@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-03 | [레진엔터테인먼트 324만 건 유출 — 클라우드 이전 뒤에 남은 데이터](lezhin-324m-cloud-migration-leak/README.md) — 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력(약 324만 건 + 문의 4만 9,000건, 11/30 확인·12/3 개보위 신고), 비밀번호 미유출과 미공개 범위, 마이그레이션 후 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검표와 읽기 전용 점검 스크립트 | `LEZHIN` |
 | 12-03 | [AWS re:Invent 2026 — 에이전트 통제 4종](aws-reinvent-2026-agent-guardrails-iam/README.md) — Greenlight(Preview, 7개 리전)가 자연어 규칙을 결정론 규칙으로 바꿔 Strands Box·AgentCore Gateway에서 호출마다 판정, IAM for Agents가 에이전트별 SPIFFE 신원과 CloudTrail 추적(EKS는 바레인·UAE 제외 추가 비용 없음), Bedrock Gateway가 사용자·그룹·IAM 역할별 $ 한도로 모델 앞 차단(Gated Preview), Ergo는 $1/$3·400+ tok/s·1M 컨텍스트(자체 라이선스, MaaS 매출 $20M 초과 시 별도 계약). 엔진 밖 경로와 분할 요청은 직접 조건을 넣어야 한다는 제약까지 | `GREENLIGHT` |
 | 12-02 | [런타임 보안 3건 — Django4Shell · Istio 1.30.9 · Node.js 12/9 예고](runtime-security-django4shell-istio-node-2026-12/README.md) — Django 6.1.4/6.0.11/5.2.20(`RasterField`에 넣은 JSON이 GDAL로 파일을 쓰고 다음 워커가 실행, staff+PostGIS+`EHdr`+쓰기 가능 CWD, `GeometryField`는 안전), Istio는 7건 수정(인증 없이 istiod 종료 8.6, SAN 위장으로 TLS 키 8.2, ambient ztunnel 정책 우회 6.8), Node.js 12/9 26·24·22 HIGH 예고, 읽기 전용 점검 스크립트 | `RUNTIME` |
 | 12-01 | [앤트로픽 6주 연기 · 오픈AI 초지능 상한 제안 — 2026-11-30 두 문서 정리](ai-frontier-pause-2026-12/README.md) — 프리트레이닝 11월 → 2027년 1월(최소 6주·사고 때문 아님·1월 미달 시 추가 연기), 내부 보안 이슈 18,000건 수정·인력 100명 이상 이동·제한 클러스터, 14일 대기 시범과 법안 60~90일, 오픈AI 원칙 2개·퍼플렉시티·관측 기준(숫자·감독 주체·집행 수단 없음), 규제 포획 비판·반독점 소송·CivAI 반론, 사내 도입 4항목 체크리스트와 문서 변경 감시 스크립트 | `AIPACE` |
@@ -41,7 +42,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 10편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 11편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 16편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 8편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
@@ -54,6 +55,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 레진엔터테인먼트 324만 건 (2026-12-03) | 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력. 회사 설명은 기존 서버를 클라우드로 이전하는 과정, 유출 데이터는 과거 저장소에 있던 것. 침입자·최초 시점·잔여 사본 처리 미공개. 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검 | `LEZHIN` | [KR](lezhin-324m-cloud-migration-leak/README.md) · [EN](lezhin-324m-cloud-migration-leak/README_en.md) |
 | 12/1 금융·공공 5건 (2026-12-01) | NH투자증권 5,102명 — 임직원·협력사 이름·사번·부서, 한화생명 288명 — 다이렉트 홈페이지, 삼성증권 VOC 12,168명 — 첨부파일 재검증, 저축은행 67개사 — 조회 중단·해외 IP 차단, 인터넷우체국 73만여 명 — 배달장소 변경 8일. 다섯 사 모두 취약점 경로 미공개, 웹 접점·객체 인가·호출량·첨부 인가 점검 | `DEC01KR` | [KR](kr-dec01-breaches-2026-12/README.md) · [EN](kr-dec01-breaches-2026-12/README_en.md) |
 | 국내 금융·공공 3건 (2026-11-22~30) | 한국투자저축은행 86,611명 — IP·경로만 막은 뒤 다음 날 같은 페이지에서 19분간 178명 추가. 인터넷우체국 73만여 명 — 비회원 조회 8일. 신한베트남 0건 — 3시간 10분 뒤 선제 중단. 인가·호출량·재현 테스트·격리 런북 | `KRSEC` | [KR](kr-finance-epost-breach-dec2026/README.md) · [EN](kr-finance-epost-breach-dec2026/README_en.md) |
 | 2026년 11월 결산 (11월 한 달) | 한전 152만 평문·우체국 하루치 11만 3,855명·올리브영 790명+회원번호 240만 건·금융보안원 48개사·국외 5건, '영향평가 결함 없음'과 실제 침해 지점 4쌍, 복호화 지점·BOLA·호출량 3원칙 | `NOV30` | [KR](korea-breach-closing-2026-11/README.md) · [EN](korea-breach-closing-2026-11/README_en.md) |
