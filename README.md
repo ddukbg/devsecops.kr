@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-04 | [국내 금융·MSP 연쇄 유출 5건 — 솔트웨어 AWS 키·ISMS-P 취소 심사](kr-msp-finance-breach-dec2026/README.md) — 솔트웨어 FitCloud 계정 1개 도용으로 관리자 자격 탈취·고객사 AWS 액세스 키 유출 판단(규모 미공개), NH투자증권 누적 7,901명(고객 2,859 추가), 웰컴페이먼츠 1,327명 중 35명 마스킹 카드번호·빌링키, 쿠팡 12-09 ISMS-P 취소 청문(3,755만 명), 산업은행 퇴직연금 유출 가능성 조사(12-05 현장점검). 9월 말 이후 은행 8곳, 읽기 전용 AWS 자격증명 점검 스크립트 | `MSPKEY` |
 | 12-04 | [Linux 커널 IPv6 netfilter 우회 — 21년 된 `u8` 하나](linux-netfilter-cve-2026-139281/README.md) — 단편화된 IPv6 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 엉뚱한 바이트를 덮고, conntrack은 UDP 53으로 기록하는데 커널은 UDP 9999로 전달. `CVE-2026-139281`(CVSS 9.1 Critical, Ubuntu는 Medium 6.9), 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian stable·Ubuntu 표준 커널 아직 취약, RHEL 8만 errata, 읽기 전용 점검 스크립트 | `NETFILTER` |
 | 12-03 | [GitHub Actions `pull_request_target` 기본 차단 시행 (2026-12-02)](github-actions-prt-default-block-2026-12/README.md) — 12/2부터 GitHub Free·Team·GHEC 공개 저장소의 `pull_request_target` 워크플로우 기본 차단(11/9·11/16 브라운아웃 후 영구 발효), Private·Internal·GHES 예외와 `workflow_run`·`issue_comment` 사각지대, `actions/checkout@v7`·Read-Only 캐시, AWS IAM OIDC `sub` 조건 강화와 로컬·조직 전수 점검 스크립트 | `PRTARGET` |
 | 12-03 | [레진엔터테인먼트 324만 건 유출 — 클라우드 이전 뒤에 남은 데이터](lezhin-324m-cloud-migration-leak/README.md) — 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력(약 324만 건 + 문의 4만 9,000건, 11/30 확인·12/3 개보위 신고), 비밀번호 미유출과 미공개 범위, 마이그레이션 후 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검표와 읽기 전용 점검 스크립트 | `LEZHIN` |
@@ -44,7 +45,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 11편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 12편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 17편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
@@ -57,6 +58,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 국내 금융·MSP 연쇄 유출 (2026-12-04) | 솔트웨어 FitCloud 계정 도용 → 고객사 AWS 키 유출 판단(규모 미공개), NH투자증권 7,901명, 웰컴페이먼츠 1,327명(35명 카드번호), 쿠팡 ISMS-P 취소 청문 12-09, 산업은행 퇴직연금 유출 가능성 조사. 뚫린 곳은 코어가 아니라 바깥에 열린 조회·관리 화면, 협력사 키 회수 전까지 유효 | `MSPKEY` | [KR](kr-msp-finance-breach-dec2026/README.md) · [EN](kr-msp-finance-breach-dec2026/README_en.md) |
 | 레진엔터테인먼트 324만 건 (2026-12-03) | 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력. 회사 설명은 기존 서버를 클라우드로 이전하는 과정, 유출 데이터는 과거 저장소에 있던 것. 침입자·최초 시점·잔여 사본 처리 미공개. 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검 | `LEZHIN` | [KR](lezhin-324m-cloud-migration-leak/README.md) · [EN](lezhin-324m-cloud-migration-leak/README_en.md) |
 | 12/1 금융·공공 5건 (2026-12-01) | NH투자증권 5,102명 — 임직원·협력사 이름·사번·부서, 한화생명 288명 — 다이렉트 홈페이지, 삼성증권 VOC 12,168명 — 첨부파일 재검증, 저축은행 67개사 — 조회 중단·해외 IP 차단, 인터넷우체국 73만여 명 — 배달장소 변경 8일. 다섯 사 모두 취약점 경로 미공개, 웹 접점·객체 인가·호출량·첨부 인가 점검 | `DEC01KR` | [KR](kr-dec01-breaches-2026-12/README.md) · [EN](kr-dec01-breaches-2026-12/README_en.md) |
 | 국내 금융·공공 3건 (2026-11-22~30) | 한국투자저축은행 86,611명 — IP·경로만 막은 뒤 다음 날 같은 페이지에서 19분간 178명 추가. 인터넷우체국 73만여 명 — 비회원 조회 8일. 신한베트남 0건 — 3시간 10분 뒤 선제 중단. 인가·호출량·재현 테스트·격리 런북 | `KRSEC` | [KR](kr-finance-epost-breach-dec2026/README.md) · [EN](kr-finance-epost-breach-dec2026/README_en.md) |
