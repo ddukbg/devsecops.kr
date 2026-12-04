@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-05 | [AWS Credential Daemon (credsd) — plaintext `~/.aws` keys into the hardware keystore](aws-credential-daemon-credsd/README_en.md) — an AI coding agent running as the same uid reads the plaintext access keys and session caches under `~/.aws/`, and Sign-In sessions can now last up to 90 days. credsd seals long-lived material in the macOS data protection keychain or a Linux TPM 2.0, vends short-lived sessions on demand, and logs the kernel-reported uid, pid and executable path locally (Apache 2.0, AWS CLI v2 preview). `aws sso login`, automatic migration of existing keys and native SDK support are not there yet (use `credential_process`), and the scope-down ceiling is described differently by the blog, the overview and the command reference, so verify before rollout. Read-only check script | `CREDSD` |
 | 12-05 | [Calico FlexVolume container escape — node root from a spelling change](calico-flexvolume-cve-2026-129109/README_en.md) — the FlexVolume driver the Tigera Operator installs on every Linux node (`nodeagent~uds`) runs as root under the kubelet; the API server reserves volume option keys only by exact spelling while the driver matched keys case-insensitively through Go `encoding/json`. A differently-spelled reserved key carrying a `../` pod UID was joined into the host path without validation and bind-mounted read-write into the pod (`CVE-2026-129109`, CVSS 4.0 9.4 Critical). Needs only a namespace without the restricted profile and pod-create rights; on a control-plane node the CA private key follows. Fixed in 3.32.4 / 3.33.1 and operator v1.42.8 / v1.44.1, **3.31.x has no fixed build**, `flexVolumePath: None` leaves a custom-path driver behind, plus a read-only check script | `CALICO` |
 | 12-04 | [Five Korean finance and MSP breaches — Saltware AWS keys, ISMS-P revocation hearing](kr-msp-finance-breach-dec2026/README_en.md) — one hijacked FitCloud account led to stolen admin credentials and customer AWS access keys at Saltware (size undisclosed), NH Investment at 7,901 confirmed, Welcome Payments 1,327 with 35 masked card numbers and billing keys, Coupang facing an ISMS-P revocation hearing on 12-09 (37.55M records), KDB investigating a possible pension data leak (on-site check 12-05). Eight banks since late September, plus a read-only AWS credential check script | `MSPKEY` |
 | 12-04 | [Linux kernel IPv6 netfilter bypass — one `u8` after 21 years](linux-netfilter-cve-2026-139281/README_en.md) — a long IPv6 extension header chain pushes the Next Header offset past 255, the `u8` truncates it (287→31), reassembly overwrites the wrong byte, and conntrack records UDP 53 while the kernel delivers to UDP 9999. `CVE-2026-139281` (9.1 Critical from Red Hat, Medium 6.9 from Ubuntu), present since 2.6.15, fixed in 5.10.275/5.15.226/6.1.193/6.6.163/6.12.119/6.18.65/7.3.6/7.4-rc1, Debian stable and Ubuntu standard kernels still vulnerable, only RHEL 8 has an erratum, plus a read-only check script | `NETFILTER` |
@@ -49,7 +50,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 12
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 18
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 9
-- [🤖 AI security · practical guides](#ai-guide) — 14
+- [🤖 AI security · practical guides](#ai-guide) — 18
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -127,6 +128,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | Four agent governance launches at re:Invent 2026 (Greenlight · IAM for Agents · Bedrock Gateway · Ergo) | Control moved outside the agent harness — natural-language rules become deterministic checks in Strands Box or AgentCore Gateway before a call runs (preview, 7 Regions), a SPIFFE identity and short-lived JWT/X.509 credentials per agent with CloudTrail attribution (free on EKS except Bahrain and UAE), per-user, per-group and per-role dollar budgets that stop calls before they reach a model (gated preview), and Ergo at 1.1T parameters, 55B active, 1M context, $1/$3 and 400+ tok/s under a custom licence with a $20M clause, including cumulative and split-request bypasses | `GREENLIGHT` | [KR](aws-reinvent-2026-agent-guardrails-iam/README.md) · [EN](aws-reinvent-2026-agent-guardrails-iam/README_en.md) |
+| AWS Credential Daemon (credsd) — local credential isolation | Seals `~/.aws` plaintext keys and session caches in the macOS keychain or a Linux TPM 2.0 and vends short-lived sessions only — cuts off same-uid agent inheritance, signs at the Strands Box egress (the sandbox sees placeholder keys only). Preview limits (`aws sso login`, automatic key migration, SDK support), a scope-down contradiction between `creds boundary` and the overview doc, and the file-backend exception on Linux hosts without a TPM | `CREDSD` | [KR](aws-credential-daemon-credsd/README.md) · [EN](aws-credential-daemon-credsd/README_en.md) |
 | Frontier AI pacing (Anthropic · OpenAI) | Anthropic delayed pretraining six weeks (November to January 2027; proactive, not incident-driven) and OpenAI proposed limits on superintelligence — weights, alignment and monitorability explained, 14 days versus 60–90 days, perplexity 0.99 → 0.76 → next window 0.68–0.7, the capture critique and the antitrust suit, four checks for adopters | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | OpenAI v. Apple trade secret suit | An unreturned work laptop, a colleague's authenticated Mac and a previously unknown authentication bug (Apple) against six months of personal-account transfers, personal iCloud/iMessage and supplier pressure (OpenAI) — allegations only; six offboarding controls to check | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
 | `mcp-server-kubernetes` auth bypass & token theft | `ALLOW_ONLY_READONLY_TOOLS` only filters `tools/list` while `tools/call` executes (`< 3.6.0`), and `--server` argument injection leaks ServiceAccount Bearer tokens (`< 3.9.0`, CVSS 9.8) | `K8SMCP` | [KR](k8s-mcp-cve-2026-61459/README.md) · [EN](k8s-mcp-cve-2026-61459/README_en.md) |
@@ -161,6 +163,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# Plaintext ~/.aws keys, session caches and shell exports (local, read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-credential-daemon-credsd/check_aws_creds_exposure.sh
+bash check_aws_creds_exposure.sh --csv
+```
 
 ```bash
 # Calico FlexVolume escape (CVE-2026-129109) exposure check (read-only)

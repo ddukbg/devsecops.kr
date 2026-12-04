@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-05 | [AWS Credential Daemon(credsd) — `~/.aws` 평문 키를 하드웨어 키체인으로](aws-credential-daemon-credsd/README.md) — 같은 uid로 도는 AI 코딩 에이전트는 `~/.aws/`의 평문 액세스 키·세션 캐시를 그대로 읽고, Sign-In 세션이 최대 90일까지 설정되면서 노출 창이 길어졌다. credsd가 장기 키를 macOS 데이터 보호 키체인·Linux TPM 2.0에 봉인하고 요청마다 단기 세션만 발급하며 커널 uid·pid·실행경로를 로컬 감사 로그에 남긴다(Apache 2.0, AWS CLI v2 프리뷰). `aws sso login`·기존 키 자동 이전·SDK 직접 읽기는 아직 미지원(`credential_process` 우회), scope-down 상한은 블로그·개요문서·명령문서 서술이 서로 달라 배포 전 확인 필요. 읽기 전용 점검 스크립트 | `CREDSD` |
 | 12-05 | [Calico FlexVolume 컨테이너 탈출 — 대소문자 하나로 노드 root](calico-flexvolume-cve-2026-129109/README.md) — Tigera Operator가 모든 Linux 노드에 기본 설치하는 FlexVolume 드라이버(`nodeagent~uds`)를 kubelet이 root로 실행하는데, API 서버는 예약 볼륨 옵션 키를 철자 그대로만 막고 드라이버는 Go `encoding/json`으로 대소문자를 무시해 매칭. 대소문자만 바꾼 키에 `../`가 든 pod UID를 넣으면 경로 검증 없이 호스트 루트를 파드에 읽기·쓰기로 바인드 마운트(`CVE-2026-129109`, CVSS 4.0 9.4 Critical). restricted 프로필이 없는 네임스페이스와 파드 생성 권한만 있으면 되고, 컨트롤 플레인 노드면 CA 개인키까지. 수정 3.32.4·3.33.1 / Operator v1.42.8·v1.44.1, **3.31.x는 수정 빌드 없음**, `flexVolumePath: None`으로 바꿔도 커스텀 경로 바이너리는 남음, 읽기 전용 점검 스크립트 | `CALICO` |
 | 12-04 | [국내 금융·MSP 연쇄 유출 5건 — 솔트웨어 AWS 키·ISMS-P 취소 심사](kr-msp-finance-breach-dec2026/README.md) — 솔트웨어 FitCloud 계정 1개 도용으로 관리자 자격 탈취·고객사 AWS 액세스 키 유출 판단(규모 미공개), NH투자증권 누적 7,901명(고객 2,859 추가), 웰컴페이먼츠 1,327명 중 35명 마스킹 카드번호·빌링키, 쿠팡 12-09 ISMS-P 취소 청문(3,755만 명), 산업은행 퇴직연금 유출 가능성 조사(12-05 현장점검). 9월 말 이후 은행 8곳, 읽기 전용 AWS 자격증명 점검 스크립트 | `MSPKEY` |
 | 12-04 | [Linux 커널 IPv6 netfilter 우회 — 21년 된 `u8` 하나](linux-netfilter-cve-2026-139281/README.md) — 단편화된 IPv6 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 엉뚱한 바이트를 덮고, conntrack은 UDP 53으로 기록하는데 커널은 UDP 9999로 전달. `CVE-2026-139281`(CVSS 9.1 Critical, Ubuntu는 Medium 6.9), 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian stable·Ubuntu 표준 커널 아직 취약, RHEL 8만 errata, 읽기 전용 점검 스크립트 | `NETFILTER` |
@@ -49,7 +50,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 12편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 18편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -127,6 +128,7 @@
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | AWS re:Invent 2026 에이전트 통제 4종 (Greenlight · IAM for Agents · Bedrock Gateway · Ergo) | 통제를 에이전트 하네스 밖으로 — 자연어 규칙을 결정론으로 바꿔 Strands Box·AgentCore Gateway에서 실행 전 차단(Preview 7개 리전), 에이전트별 SPIFFE 신원·JWT/X.509 단기 자격증명·CloudTrail 추적(EKS는 바레인·UAE 제외 무료), 사용자·그룹·IAM 역할별 $ 한도로 모델 호출 전 차단(Gated Preview), Ergo 1.1T MoE·활성 55B·1M 컨텍스트·$1/$3·400+ tok/s와 자체 라이선스 $20M 조항, 누적·분할 요청 우회까지 | `GREENLIGHT` | [KR](aws-reinvent-2026-agent-guardrails-iam/README.md) · [EN](aws-reinvent-2026-agent-guardrails-iam/README_en.md) |
+| AWS Credential Daemon(credsd) — 로컬 자격증명 격리 | 개발자 머신의 `~/.aws` 평문 키·세션 캐시를 macOS 키체인·Linux TPM 2.0에 봉인하고 단기 세션만 발급 — 같은 uid 에이전트의 상속을 끊고 Strands Box egress에서 SigV4 서명(샌드박스에는 자리표시자 키만). 프리뷰 제약(`aws sso login`·기존 키 자동 이전·SDK 미지원), `creds boundary`와 개요문서의 scope-down 서술 불일치, TPM 없는 Linux는 file 백엔드 예외 | `CREDSD` | [KR](aws-credential-daemon-credsd/README.md) · [EN](aws-credential-daemon-credsd/README_en.md) |
 | 프론티어 AI 속도 조절 (앤트로픽 · 오픈AI) | 앤트로픽 사전학습 6주 연기(11월 → 2027-01, 사고 아닌 선제 조치)와 오픈AI 초지능 상한 제안 — 가중치·정렬·관측 3단어 설명, 14일·60~90일 대기, 퍼플렉시티 0.99 → 0.76 → 다음 구간 0.68~0.7, 규제 포획 비판과 반독점 소송, 사내 도입 4항목 | `AIPACE` | [KR](ai-frontier-pause-2026-12/README.md) · [EN](ai-frontier-pause-2026-12/README_en.md) |
 | '모두의 AI' 12/15 · 금융권 AX 추진방안 | 출시일은 12월 15일, 권한·책임 기준은 2027 상반기 — 학습 데이터·동의 규제 개선, 승인 버튼이 지지 않는 책임, 망분리 해제와 같은 주의 유출 6건, '유료 90%'의 미공개 항목. 위임·로그·승인 게이트 점검 스크립트와 계약서 체크리스트 | `KOREAAI` | [KR](korea-ai-agent-concerns-2026-12/README.md) · [EN](korea-ai-agent-concerns-2026-12/README_en.md) |
 | OpenAI vs 애플 영업비밀 맞소송 | 반납 안 된 업무 맥북·동료 기기·알려지지 않은 인증 버그(애플) vs 6개월 직원의 개인 계정 전송·개인 iCloud·iMessage 관행·공급업체 압박(OpenAI) — 양측 주장 단계, 실무는 퇴사 통제 6항목 | `APPLEAI` | [KR](openai-apple-trade-secrets-2026-12/README.md) · [EN](openai-apple-trade-secrets-2026-12/README_en.md) |
@@ -161,6 +163,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# ~/.aws 평문 키·세션 캐시·셸 export 노출 점검 (로컬, 읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/aws-credential-daemon-credsd/check_aws_creds_exposure.sh
+bash check_aws_creds_exposure.sh --csv
+```
 
 ```bash
 # Calico FlexVolume 컨테이너 탈출(CVE-2026-129109) 노출 점검 (읽기 전용)
