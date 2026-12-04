@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-05 | [Calico FlexVolume container escape — node root from a spelling change](calico-flexvolume-cve-2026-129109/README_en.md) — the FlexVolume driver the Tigera Operator installs on every Linux node (`nodeagent~uds`) runs as root under the kubelet; the API server reserves volume option keys only by exact spelling while the driver matched keys case-insensitively through Go `encoding/json`. A differently-spelled reserved key carrying a `../` pod UID was joined into the host path without validation and bind-mounted read-write into the pod (`CVE-2026-129109`, CVSS 4.0 9.4 Critical). Needs only a namespace without the restricted profile and pod-create rights; on a control-plane node the CA private key follows. Fixed in 3.32.4 / 3.33.1 and operator v1.42.8 / v1.44.1, **3.31.x has no fixed build**, `flexVolumePath: None` leaves a custom-path driver behind, plus a read-only check script | `CALICO` |
 | 12-04 | [Five Korean finance and MSP breaches — Saltware AWS keys, ISMS-P revocation hearing](kr-msp-finance-breach-dec2026/README_en.md) — one hijacked FitCloud account led to stolen admin credentials and customer AWS access keys at Saltware (size undisclosed), NH Investment at 7,901 confirmed, Welcome Payments 1,327 with 35 masked card numbers and billing keys, Coupang facing an ISMS-P revocation hearing on 12-09 (37.55M records), KDB investigating a possible pension data leak (on-site check 12-05). Eight banks since late September, plus a read-only AWS credential check script | `MSPKEY` |
 | 12-04 | [Linux kernel IPv6 netfilter bypass — one `u8` after 21 years](linux-netfilter-cve-2026-139281/README_en.md) — a long IPv6 extension header chain pushes the Next Header offset past 255, the `u8` truncates it (287→31), reassembly overwrites the wrong byte, and conntrack records UDP 53 while the kernel delivers to UDP 9999. `CVE-2026-139281` (9.1 Critical from Red Hat, Medium 6.9 from Ubuntu), present since 2.6.15, fixed in 5.10.275/5.15.226/6.1.193/6.6.163/6.12.119/6.18.65/7.3.6/7.4-rc1, Debian stable and Ubuntu standard kernels still vulnerable, only RHEL 8 has an erratum, plus a read-only check script | `NETFILTER` |
 | 12-03 | [GitHub Actions `pull_request_target` blocked by default (2026-12-02)](github-actions-prt-default-block-2026-12/README_en.md) — permanent enforcement on public repos across GitHub Free, Team and GHEC (after Nov 9 & Nov 16 brownouts), Private/Internal/GHES exemptions and `workflow_run`/`issue_comment` blind spots, `actions/checkout@v7` & read-only cache, AWS IAM OIDC `sub` lockdown and a read-only local/org audit script | `PRTARGET` |
@@ -46,7 +47,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 12
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 17
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 18
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 9
 - [🤖 AI security · practical guides](#ai-guide) — 14
 - [Quick checks](#quick) — runnable read-only scripts
@@ -78,6 +79,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Calico FlexVolume container escape (CVE-2026-129109) | Changing the capitalization of a reserved volume option key passes the API server and still fills the driver's field, so a `../` pod UID becomes a host path — the kubelet runs the driver as root, and a control-plane node hands over the CA private key. A namespace without restricted plus pod-create rights is enough; fixed in 3.32.4 and 3.33.1, and 3.31.x has no fixed build | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
 | Linux kernel IPv6 netfilter bypass (CVE-2026-139281) | An extension header chain past 255 bytes truncates the Next Header offset in a `u8` (287→31), so reassembly overwrites the wrong byte — conntrack records UDP 53 while the packet is delivered to UDP 9999, and host `ct state` rules pass it on that record. Since 2.6.15; fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1; Debian bookworm/trixie and Ubuntu standard kernels still vulnerable | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
 | CVE trio (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | Checked one value, ran another — approval keyed to a service name, exemptions matched on the decoded path while the raw URI was forwarded, and content an agent read executed as a command. Comparison table, versions and mitigations | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
 | React2Keys (CVE-2025-55182) | 50,000+ credentials from 19,000 hosts still running a year-old React2Shell — CT logs polled every 3 minutes, one unauthenticated POST, and the `bluelocale-foothold` SSH key that survives patching | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
@@ -159,6 +161,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# Calico FlexVolume escape (CVE-2026-129109) exposure check (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/calico-flexvolume-cve-2026-129109/check_calico_flexvol.sh
+bash check_calico_flexvol.sh --csv
+```
 
 ```bash
 # Linux IPv6 conntrack bypass (CVE-2026-139281) exposure check (read-only)

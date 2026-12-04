@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-05 | [Calico FlexVolume 컨테이너 탈출 — 대소문자 하나로 노드 root](calico-flexvolume-cve-2026-129109/README.md) — Tigera Operator가 모든 Linux 노드에 기본 설치하는 FlexVolume 드라이버(`nodeagent~uds`)를 kubelet이 root로 실행하는데, API 서버는 예약 볼륨 옵션 키를 철자 그대로만 막고 드라이버는 Go `encoding/json`으로 대소문자를 무시해 매칭. 대소문자만 바꾼 키에 `../`가 든 pod UID를 넣으면 경로 검증 없이 호스트 루트를 파드에 읽기·쓰기로 바인드 마운트(`CVE-2026-129109`, CVSS 4.0 9.4 Critical). restricted 프로필이 없는 네임스페이스와 파드 생성 권한만 있으면 되고, 컨트롤 플레인 노드면 CA 개인키까지. 수정 3.32.4·3.33.1 / Operator v1.42.8·v1.44.1, **3.31.x는 수정 빌드 없음**, `flexVolumePath: None`으로 바꿔도 커스텀 경로 바이너리는 남음, 읽기 전용 점검 스크립트 | `CALICO` |
 | 12-04 | [국내 금융·MSP 연쇄 유출 5건 — 솔트웨어 AWS 키·ISMS-P 취소 심사](kr-msp-finance-breach-dec2026/README.md) — 솔트웨어 FitCloud 계정 1개 도용으로 관리자 자격 탈취·고객사 AWS 액세스 키 유출 판단(규모 미공개), NH투자증권 누적 7,901명(고객 2,859 추가), 웰컴페이먼츠 1,327명 중 35명 마스킹 카드번호·빌링키, 쿠팡 12-09 ISMS-P 취소 청문(3,755만 명), 산업은행 퇴직연금 유출 가능성 조사(12-05 현장점검). 9월 말 이후 은행 8곳, 읽기 전용 AWS 자격증명 점검 스크립트 | `MSPKEY` |
 | 12-04 | [Linux 커널 IPv6 netfilter 우회 — 21년 된 `u8` 하나](linux-netfilter-cve-2026-139281/README.md) — 단편화된 IPv6 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 엉뚱한 바이트를 덮고, conntrack은 UDP 53으로 기록하는데 커널은 UDP 9999로 전달. `CVE-2026-139281`(CVSS 9.1 Critical, Ubuntu는 Medium 6.9), 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian stable·Ubuntu 표준 커널 아직 취약, RHEL 8만 errata, 읽기 전용 점검 스크립트 | `NETFILTER` |
 | 12-03 | [GitHub Actions `pull_request_target` 기본 차단 시행 (2026-12-02)](github-actions-prt-default-block-2026-12/README.md) — 12/2부터 GitHub Free·Team·GHEC 공개 저장소의 `pull_request_target` 워크플로우 기본 차단(11/9·11/16 브라운아웃 후 영구 발효), Private·Internal·GHES 예외와 `workflow_run`·`issue_comment` 사각지대, `actions/checkout@v7`·Read-Only 캐시, AWS IAM OIDC `sub` 조건 강화와 로컬·조직 전수 점검 스크립트 | `PRTARGET` |
@@ -46,7 +47,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 12편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 17편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 18편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 16편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -78,6 +79,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Calico FlexVolume 컨테이너 탈출 (CVE-2026-129109) | 예약 키의 대소문자만 바꾸면 API 서버 검사를 통과하고 드라이버는 같은 필드로 받아들여, `../`가 든 pod UID가 호스트 루트 경로가 된다 — kubelet이 root로 실행하므로 노드 장악, 컨트롤 플레인 노드면 CA 개인키까지. restricted가 없는 네임스페이스 + 파드 생성 권한, 3.32.4·3.33.1 수정, 3.31.x는 수정 빌드 없음 | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
 | Linux 커널 IPv6 netfilter 우회 (CVE-2026-139281) | 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 틀린 바이트를 덮는다 — conntrack은 UDP 53, 실제 전달은 UDP 9999, 호스트 `ct state` 규칙이 그 기록으로 통과시킨다. 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian bookworm·trixie와 Ubuntu 표준 커널은 아직 취약 | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
 | CVE 3종 통합 (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | 검사한 값과 실행된 값이 달랐다 — `CVE-2026-136998` 승인은 서비스 이름에, `CVE-2026-140330` 검사는 디코딩 경로·전달은 원본, `CVE-2026-136267` 읽은 문서가 곧 명령으로. 세 건 비교표와 버전·완화 조치 | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
 | React2Keys (CVE-2025-55182) | 1년 된 React2Shell을 그대로 둔 서버 19,000대에서 5만 개 자격증명 — CT 로그 3분 폴링으로 표적을 찾고 인증 없는 POST 1회로 실행, `authorized_keys`에 심은 `bluelocale-foothold` SSH 키는 패치해도 남는다 | `REACT2KEYS` | [KR](react2keys-react2shell-campaign/README.md) · [EN](react2keys-react2shell-campaign/README_en.md) |
@@ -159,6 +161,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# Calico FlexVolume 컨테이너 탈출(CVE-2026-129109) 노출 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/calico-flexvolume-cve-2026-129109/check_calico_flexvol.sh
+bash check_calico_flexvol.sh --csv
+```
 
 ```bash
 # 커널 IPv6 conntrack 우회(CVE-2026-139281) 노출 점검 (읽기 전용)
