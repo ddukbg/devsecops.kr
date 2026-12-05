@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-06 | [OpenTelemetry OBI v1.0 — 코드 없이 붙였더니 요청당 CPU 25%](48_opentelemetry_obi_v1/README.md) — Grafana Beyla 기증에서 시작한 eBPF 계측이 2026-10-30에 첫 안정판(v1.0.0)이 됐다. Config v2와 텔레메트리 스키마 호환을 1.0 계약으로 걸었고, Config v1은 동결. STCLab SRE팀이 C 데몬(약 2,400 req/s, 운영 CPU 한도)에 직접 붙여 잰 요청당 CPU는 41.6 → 51.8µs(**+25%**)이고 그중 2/3는 기본 비활성인 W3C `traceparent` 헤더 추적 비용, 샘플링을 켜도 프로브는 매 요청 실행된다. 커널 큐 대기 누락(10초 타임아웃 요청을 0.125ms 200 OK로 기록), 쿼리스트링 전체 캡처(세션 토큰 스트립 필요), Java 가상 스레드 로그 상관 미지원, Pod 재시작 후 메트릭 누락·부모-자식 스팬 역전. 고트래픽 코어 상시 제외·저트래픽 CPU 한도 약 1%·장애 시 2시간 확장 규칙과 읽기 전용 점검 스크립트 | `OBI10` |
 | 12-05 | [AWS Credential Daemon(credsd) — `~/.aws` 평문 키를 하드웨어 키체인으로](aws-credential-daemon-credsd/README.md) — 같은 uid로 도는 AI 코딩 에이전트는 `~/.aws/`의 평문 액세스 키·세션 캐시를 그대로 읽고, Sign-In 세션이 최대 90일까지 설정되면서 노출 창이 길어졌다. credsd가 장기 키를 macOS 데이터 보호 키체인·Linux TPM 2.0에 봉인하고 요청마다 단기 세션만 발급하며 커널 uid·pid·실행경로를 로컬 감사 로그에 남긴다(Apache 2.0, AWS CLI v2 프리뷰). `aws sso login`·기존 키 자동 이전·SDK 직접 읽기는 아직 미지원(`credential_process` 우회), scope-down 상한은 블로그·개요문서·명령문서 서술이 서로 달라 배포 전 확인 필요. 읽기 전용 점검 스크립트 | `CREDSD` |
 | 12-05 | [국내 주변부 접점 유출 5건 — 인터넷우체국·세계일보·프리티·효성에프엠에스·서울대 도서관](kr-edge-breach-dec2026/README.md) — 다섯 건 모두 본 서비스 인증이 아니라 옆 화면이 경로였다. 인터넷우체국은 회원가입 없이 열린 배달장소 조회에 해외 100여 개 IP로 임의 13자리 등기번호를 반복 입력해 8일간 73만여 명(이상 징후는 11-23, 시작 엿새 뒤), 세계일보는 2016-09~2026 지원서 전부와 임시저장 건까지 유출(증명사진·자소서·CI, 주민번호·계좌는 미수집), 프리티는 업무시스템 경유 DB로 5만 7,731명(수정 공지에서 규모 추가), 효성에프엠에스는 연동 프로그램 접근정보 노출로 가린 계좌·카드번호, 서울대 중앙도서관은 학번·소속·주소 10개 항목. 무인증 조회 호출량·열거, 레거시 지원서 보유, 연동 자격증명 점검 스크립트 | `EDGE5` |
 | 12-05 | [Calico FlexVolume 컨테이너 탈출 — 대소문자 하나로 노드 root](calico-flexvolume-cve-2026-129109/README.md) — Tigera Operator가 모든 Linux 노드에 기본 설치하는 FlexVolume 드라이버(`nodeagent~uds`)를 kubelet이 root로 실행하는데, API 서버는 예약 볼륨 옵션 키를 철자 그대로만 막고 드라이버는 Go `encoding/json`으로 대소문자를 무시해 매칭. 대소문자만 바꾼 키에 `../`가 든 pod UID를 넣으면 경로 검증 없이 호스트 루트를 파드에 읽기·쓰기로 바인드 마운트(`CVE-2026-129109`, CVSS 4.0 9.4 Critical). restricted 프로필이 없는 네임스페이스와 파드 생성 권한만 있으면 되고, 컨트롤 플레인 노드면 CA 개인키까지. 수정 3.32.4·3.33.1 / Operator v1.42.8·v1.44.1, **3.31.x는 수정 빌드 없음**, `flexVolumePath: None`으로 바꿔도 커스텀 경로 바이너리는 남음, 읽기 전용 점검 스크립트 | `CALICO` |
@@ -49,7 +50,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 13편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 18편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 19편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -82,6 +83,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| OpenTelemetry OBI v1.0 (eBPF 계측) | 코드 수정·재시작 없이 HTTP·gRPC를 커널에서 계측 — 실측 요청당 CPU 41.6 → 51.8µs(+25%, 2/3는 기본 비활성 traceparent), 샘플링해도 프로브는 매 요청 실행. 커널 큐 대기 누락으로 10초 타임아웃을 0.125ms 200 OK로 기록, 쿼리스트링 전체 캡처(세션 토큰 스트립), Java 가상 스레드 로그 상관 미지원, Config v1 동결·receiver는 collector/v0.15.2 | `OBI10` | [KR](48_opentelemetry_obi_v1/README.md) · [EN](48_opentelemetry_obi_v1/README_en.md) |
 | Calico FlexVolume 컨테이너 탈출 (CVE-2026-129109) | 예약 키의 대소문자만 바꾸면 API 서버 검사를 통과하고 드라이버는 같은 필드로 받아들여, `../`가 든 pod UID가 호스트 루트 경로가 된다 — kubelet이 root로 실행하므로 노드 장악, 컨트롤 플레인 노드면 CA 개인키까지. restricted가 없는 네임스페이스 + 파드 생성 권한, 3.32.4·3.33.1 수정, 3.31.x는 수정 빌드 없음 | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
 | Linux 커널 IPv6 netfilter 우회 (CVE-2026-139281) | 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 틀린 바이트를 덮는다 — conntrack은 UDP 53, 실제 전달은 UDP 9999, 호스트 `ct state` 규칙이 그 기록으로 통과시킨다. 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian bookworm·trixie와 Ubuntu 표준 커널은 아직 취약 | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
 | CVE 3종 통합 (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | 검사한 값과 실행된 값이 달랐다 — `CVE-2026-136998` 승인은 서비스 이름에, `CVE-2026-140330` 검사는 디코딩 경로·전달은 원본, `CVE-2026-136267` 읽은 문서가 곧 명령으로. 세 건 비교표와 버전·완화 조치 | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
@@ -165,6 +167,12 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# OBI v1.0 도입 전 커널·BTF·lockdown·권한·Config v2 점검 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/48_opentelemetry_obi_v1/check_obi_readiness.sh
+bash check_obi_readiness.sh --config /etc/obi/config.yaml
+```
 
 ```bash
 # 주변부 접점 노출 점검 — 무인증 조회 호출량·레거시 지원서·연동 자격증명 (읽기 전용)

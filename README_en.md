@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword |
 | --- | --- | --- |
+| 12-06 | [OpenTelemetry OBI v1.0 — zero-code eBPF tracing, +25% CPU per request measured](48_opentelemetry_obi_v1/README_en.md) — the Grafana Beyla donation reached its first stable release (v1.0.0) on 2026-10-30, with Config v2 and telemetry-schema compatibility as the 1.0 contract and Config v1 frozen. The STCLab SRE team attached it to a C daemon (~2,400 req/s at the production CPU limit) and measured CPU per request rising 41.6 → 51.8 µs (**+25%**); about two-thirds is W3C `traceparent` header tracking that is off by default, and sampling cuts exports only — probes still run on every request. Kernel queue wait is missing (a 10s client timeout recorded as 0.125 ms 200 OK), full query strings are captured (strip session tokens), Java virtual threads are not enriched, and v1.0 keeps known Pod-restart metric gaps and parent/child span ordering issues. Deployment rules (no always-on on the high-traffic core, ~1% of the CPU limit on low-traffic workloads, two-hour incident expansion) and a read-only check script | `OBI10` |
 | 12-05 | [Five Korean edge-surface breaches — Korea Post, Segye Ilbo, FreeT, Hyosung FMS, SNU library](kr-edge-breach-dec2026/README_en.md) — in all five the way in was a screen beside the main service, not its authentication. Korea Post: a guest delivery-location lookup hit with 100+ overseas IPs submitting random 13-digit waybill numbers for eight days, ~730,000 records (abnormalities noticed 11-23, six days in). Segye Ilbo: every application from 09/2016 to 2026 including drafts never submitted (ID photos, cover letters, CI; resident numbers and accounts never collected). FreeT: database via the work system, 57,731 (size added to a revised notice). Hyosung FMS: integration program credentials exposed, masked account and card numbers. SNU Central Library: 10 fields including student number, affiliation and address. Read-only check for guest lookup rate limits and enumeration, legacy applicant retention, and integration credentials | `EDGE5` |
 | 12-05 | [AWS Credential Daemon (credsd) — plaintext `~/.aws` keys into the hardware keystore](aws-credential-daemon-credsd/README_en.md) — an AI coding agent running as the same uid reads the plaintext access keys and session caches under `~/.aws/`, and Sign-In sessions can now last up to 90 days. credsd seals long-lived material in the macOS data protection keychain or a Linux TPM 2.0, vends short-lived sessions on demand, and logs the kernel-reported uid, pid and executable path locally (Apache 2.0, AWS CLI v2 preview). `aws sso login`, automatic migration of existing keys and native SDK support are not there yet (use `credential_process`), and the scope-down ceiling is described differently by the blog, the overview and the command reference, so verify before rollout. Read-only check script | `CREDSD` |
 | 12-05 | [Calico FlexVolume container escape — node root from a spelling change](calico-flexvolume-cve-2026-129109/README_en.md) — the FlexVolume driver the Tigera Operator installs on every Linux node (`nodeagent~uds`) runs as root under the kubelet; the API server reserves volume option keys only by exact spelling while the driver matched keys case-insensitively through Go `encoding/json`. A differently-spelled reserved key carrying a `../` pod UID was joined into the host path without validation and bind-mounted read-write into the pod (`CVE-2026-129109`, CVSS 4.0 9.4 Critical). Needs only a namespace without the restricted profile and pod-create rights; on a control-plane node the CA private key follows. Fixed in 3.32.4 / 3.33.1 and operator v1.42.8 / v1.44.1, **3.31.x has no fixed build**, `flexVolumePath: None` leaves a custom-path driver behind, plus a read-only check script | `CALICO` |
@@ -49,7 +50,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 ## Collections
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 13
-- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 18
+- [☸️ Kubernetes · cloud · network](#k8s-cloud) — 19
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 9
 - [🤖 AI security · practical guides](#ai-guide) — 18
 - [Quick checks](#quick) — runnable read-only scripts
@@ -82,6 +83,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| OpenTelemetry OBI v1.0 (eBPF instrumentation) | HTTP/gRPC from the kernel with no code change or restart — measured 41.6 → 51.8 µs CPU per request (+25%, two-thirds of it the default-off traceparent), and sampling does not reduce probe cost. Kernel queue wait missing (a 10s timeout logged as 0.125 ms 200 OK), full query-string capture (strip session tokens), no Java virtual-thread log enrichment, Config v1 frozen and the receiver on collector/v0.15.2 | `OBI10` | [KR](48_opentelemetry_obi_v1/README.md) · [EN](48_opentelemetry_obi_v1/README_en.md) |
 | Calico FlexVolume container escape (CVE-2026-129109) | Changing the capitalization of a reserved volume option key passes the API server and still fills the driver's field, so a `../` pod UID becomes a host path — the kubelet runs the driver as root, and a control-plane node hands over the CA private key. A namespace without restricted plus pod-create rights is enough; fixed in 3.32.4 and 3.33.1, and 3.31.x has no fixed build | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
 | Linux kernel IPv6 netfilter bypass (CVE-2026-139281) | An extension header chain past 255 bytes truncates the Next Header offset in a `u8` (287→31), so reassembly overwrites the wrong byte — conntrack records UDP 53 while the packet is delivered to UDP 9999, and host `ct state` rules pass it on that record. Since 2.6.15; fixed in 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 and 7.4-rc1; Debian bookworm/trixie and Ubuntu standard kernels still vulnerable | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
 | CVE trio (Docker Sandboxes · OpenShift oauth-proxy · AWS Kiro Web) | Checked one value, ran another — approval keyed to a service name, exemptions matched on the decoded path while the raw URI was forwarded, and content an agent read executed as a command. Comparison table, versions and mitigations | `CVETRIO` | [KR](cve-trio-docker-openshift-kiro-2026-12/README.md) · [EN](cve-trio-docker-openshift-kiro-2026-12/README_en.md) |
@@ -165,6 +167,12 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# OBI v1.0 readiness: kernel, BTF, lockdown, privileges, Config v2 (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/48_opentelemetry_obi_v1/check_obi_readiness.sh
+bash check_obi_readiness.sh --config /etc/obi/config.yaml
+```
 
 ```bash
 # Plaintext ~/.aws keys, session caches and shell exports (local, read-only)
