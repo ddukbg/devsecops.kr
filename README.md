@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-06 | [Node.js undici · RabbitMQ OAuth2 · MCP 서버 3종 — 12월 첫 주 패치 묶음](49_nodejs_rabbitmq_mcp_patches/README.md) — undici가 cross-origin 리다이렉트에서 첫 요청의 TLS `servername`을 지우지 않아 두 번째 호스트 인증서를 첫 이름으로 검증(`CVE-2026-141996`, 7.4, `fetch()` 미영향), HTTP/2 `stream()` 업로드 중 세션 종료로 프로세스 종료(`CVE-2026-139829`, 7.5). RabbitMQ management의 `/js/oidc-oauth/token-endpoint`는 호출자 인증 없이 브로커 `client_secret`을 붙여 임의 scope JWT를 발급(`CVE-2026-144233`, CVSS 4.0 9.1, Management API와 AMQP 0-9-1이 모두 통과). MCP는 git 서버 `.git/config` 필터로 읽기 도구가 명령을 실행(2026.11.18, LFS 2026.11.27), AWS API MCP가 다른 앱 토큰 수용(`CVE-2026-115413`, 7.3 → 1.6.0), ruflo SSRF(3.71.4). 셋 다 야생 악용 보고 없음, 읽기 전용 점검 스크립트 | `NODEPATCH` |
 | 12-06 | [OpenTelemetry OBI v1.0 — 코드 없이 붙였더니 요청당 CPU 25%](48_opentelemetry_obi_v1/README.md) — Grafana Beyla 기증에서 시작한 eBPF 계측이 2026-10-30에 첫 안정판(v1.0.0)이 됐다. Config v2와 텔레메트리 스키마 호환을 1.0 계약으로 걸었고, Config v1은 동결. STCLab SRE팀이 C 데몬(약 2,400 req/s, 운영 CPU 한도)에 직접 붙여 잰 요청당 CPU는 41.6 → 51.8µs(**+25%**)이고 그중 2/3는 기본 비활성인 W3C `traceparent` 헤더 추적 비용, 샘플링을 켜도 프로브는 매 요청 실행된다. 커널 큐 대기 누락(10초 타임아웃 요청을 0.125ms 200 OK로 기록), 쿼리스트링 전체 캡처(세션 토큰 스트립 필요), Java 가상 스레드 로그 상관 미지원, Pod 재시작 후 메트릭 누락·부모-자식 스팬 역전. 고트래픽 코어 상시 제외·저트래픽 CPU 한도 약 1%·장애 시 2시간 확장 규칙과 읽기 전용 점검 스크립트 | `OBI10` |
 | 12-05 | [AWS Credential Daemon(credsd) — `~/.aws` 평문 키를 하드웨어 키체인으로](aws-credential-daemon-credsd/README.md) — 같은 uid로 도는 AI 코딩 에이전트는 `~/.aws/`의 평문 액세스 키·세션 캐시를 그대로 읽고, Sign-In 세션이 최대 90일까지 설정되면서 노출 창이 길어졌다. credsd가 장기 키를 macOS 데이터 보호 키체인·Linux TPM 2.0에 봉인하고 요청마다 단기 세션만 발급하며 커널 uid·pid·실행경로를 로컬 감사 로그에 남긴다(Apache 2.0, AWS CLI v2 프리뷰). `aws sso login`·기존 키 자동 이전·SDK 직접 읽기는 아직 미지원(`credential_process` 우회), scope-down 상한은 블로그·개요문서·명령문서 서술이 서로 달라 배포 전 확인 필요. 읽기 전용 점검 스크립트 | `CREDSD` |
 | 12-05 | [국내 주변부 접점 유출 5건 — 인터넷우체국·세계일보·프리티·효성에프엠에스·서울대 도서관](kr-edge-breach-dec2026/README.md) — 다섯 건 모두 본 서비스 인증이 아니라 옆 화면이 경로였다. 인터넷우체국은 회원가입 없이 열린 배달장소 조회에 해외 100여 개 IP로 임의 13자리 등기번호를 반복 입력해 8일간 73만여 명(이상 징후는 11-23, 시작 엿새 뒤), 세계일보는 2016-09~2026 지원서 전부와 임시저장 건까지 유출(증명사진·자소서·CI, 주민번호·계좌는 미수집), 프리티는 업무시스템 경유 DB로 5만 7,731명(수정 공지에서 규모 추가), 효성에프엠에스는 연동 프로그램 접근정보 노출로 가린 계좌·카드번호, 서울대 중앙도서관은 학번·소속·주소 10개 항목. 무인증 조회 호출량·열거, 레거시 지원서 보유, 연동 자격증명 점검 스크립트 | `EDGE5` |
@@ -51,7 +52,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 13편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 19편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 9편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -106,10 +107,11 @@
 <a id="cicd" name="cicd"></a>
 ## 🔧 CI/CD · 공급망 · 런타임
 
-빌드 파이프라인·개발자 계정·배포 자격증명에서 시작하는 침해와, 그 파이프라인이 배포하는 런타임(JDK·NGINX) 취약점입니다.
+빌드 파이프라인·개발자 계정·배포 자격증명에서 시작하는 침해와, 그 파이프라인이 배포하는 런타임(JDK·NGINX·Node.js) 취약점입니다.
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Node.js undici · RabbitMQ OAuth2 · MCP 서버 3종 (2026-12-04~05) | undici 리다이렉트가 첫 요청의 `servername`을 유지해 두 번째 호스트를 첫 이름으로 검증(`CVE-2026-141996` 7.4, `fetch()` 미영향) · HTTP/2 `stream()` 업로드 중 세션 종료로 프로세스 종료(`CVE-2026-139829` 7.5) · RabbitMQ management 토큰 프록시가 무인증으로 브로커 시크릿을 붙여 임의 scope JWT 발급(`CVE-2026-144233` 9.1) · git MCP 서버 `.git/config` 필터 실행(2026.11.18/11.27) · AWS API MCP audience 미검증(`CVE-2026-115413` 7.3 → 1.6.0 + `AUTH_AUDIENCE`) · ruflo SSRF(3.71.4) | `NODEPATCH` | [KR](49_nodejs_rabbitmq_mcp_patches/README.md) · [EN](49_nodejs_rabbitmq_mcp_patches/README_en.md) |
 | GitHub Actions `pull_request_target` 기본 차단 (2026-12-02) | 12/2부터 공개 저장소(Free·Team·GHEC)의 `pull_request_target` 기본 차단 — Pwn Request 3조건, Private·Internal·GHES 예외, `actions/checkout@v7`·Read-Only 캐시, AWS OIDC `sub` 제한과 읽기 전용 전수 점검 스크립트 | `PRTARGET` | [KR](github-actions-prt-default-block-2026-12/README.md) · [EN](github-actions-prt-default-block-2026-12/README_en.md) |
 | 런타임 보안 3건 (Django4Shell · Istio 1.30.9 · Node.js 12/9) | 폼 검증 중 GDAL 파일 쓰기로 `sitecustomize.py`가 떨어지고 다음 워커가 실행 — staff·PostGIS·`EHdr`·쓰기 가능 디렉터리 조건, istiod DoS 8.6과 SAN 위장 8.2, 12/9 Node.js HIGH 예고 | `RUNTIME` | [KR](runtime-security-django4shell-istio-node-2026-12/README.md) · [EN](runtime-security-django4shell-istio-node-2026-12/README_en.md) |
 | CI/CD·공급망 AI 방어 3종 (Claude Security · Package Firewall · Continuum) | PR 스캔·npm 설치 차단·악용 검증 후 패치 PR — 셋 다 마지막 승인은 사람, 플랜·요금·리전 조건과 비는 구간까지 정리 | `SUPPLYAI` | [KR](cicd-supply-chain-ai-2026-12/README.md) · [EN](cicd-supply-chain-ai-2026-12/README_en.md) |
