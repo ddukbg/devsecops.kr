@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-06 | [금융권 몸값 불응 가이드라인 초안 · 11번가 7,485명 · 웅진씽크빅 212건](50_kr_finance_ransom_guideline/README.md) — 금융당국이 전 금융사에 보낸 초안에 **KISA 복호화 비용 지급 금지 권고**가 들어가 사실상 몸값 불응이 원칙이 됐다(법적 구속력 없음, 내년 시행 예정). 같은 문서가 포렌식 보존(초기화·재설치·로그 삭제 금지, 메모리·디스크 우선), 대표이사 위원장 대응위원회 의무, 격리·배포 중단·DR 전환 권한 사전 부여, 독립 조직의 개선 이행 검증(원인 조직 단독 종결 금지), 재기동·화면 접속만으로 복구 불인정, 제3자 사고 동일 기준을 요구한다. 같은 주 11번가 7,485명(판매자 약 80%, 이름+휴대폰 61건, 아이디·비밀번호·카드 미유출)과 웅진씽크빅 212건(자녀 이름·생년월일·진단 이력, 직원 비밀번호) 공지. 두 사고 침입 경로 미공개. 로그 보존·감사 로그·DR·백업 불변성 읽기 전용 점검 스크립트 | `NORANSOM` |
 | 12-06 | [Node.js undici · RabbitMQ OAuth2 · MCP 서버 3종 — 12월 첫 주 패치 묶음](49_nodejs_rabbitmq_mcp_patches/README.md) — undici가 cross-origin 리다이렉트에서 첫 요청의 TLS `servername`을 지우지 않아 두 번째 호스트 인증서를 첫 이름으로 검증(`CVE-2026-141996`, 7.4, `fetch()` 미영향), HTTP/2 `stream()` 업로드 중 세션 종료로 프로세스 종료(`CVE-2026-139829`, 7.5). RabbitMQ management의 `/js/oidc-oauth/token-endpoint`는 호출자 인증 없이 브로커 `client_secret`을 붙여 임의 scope JWT를 발급(`CVE-2026-144233`, CVSS 4.0 9.1, Management API와 AMQP 0-9-1이 모두 통과). MCP는 git 서버 `.git/config` 필터로 읽기 도구가 명령을 실행(2026.11.18, LFS 2026.11.27), AWS API MCP가 다른 앱 토큰 수용(`CVE-2026-115413`, 7.3 → 1.6.0), ruflo SSRF(3.71.4). 셋 다 야생 악용 보고 없음, 읽기 전용 점검 스크립트 | `NODEPATCH` |
 | 12-06 | [OpenTelemetry OBI v1.0 — 코드 없이 붙였더니 요청당 CPU 25%](48_opentelemetry_obi_v1/README.md) — Grafana Beyla 기증에서 시작한 eBPF 계측이 2026-10-30에 첫 안정판(v1.0.0)이 됐다. Config v2와 텔레메트리 스키마 호환을 1.0 계약으로 걸었고, Config v1은 동결. STCLab SRE팀이 C 데몬(약 2,400 req/s, 운영 CPU 한도)에 직접 붙여 잰 요청당 CPU는 41.6 → 51.8µs(**+25%**)이고 그중 2/3는 기본 비활성인 W3C `traceparent` 헤더 추적 비용, 샘플링을 켜도 프로브는 매 요청 실행된다. 커널 큐 대기 누락(10초 타임아웃 요청을 0.125ms 200 OK로 기록), 쿼리스트링 전체 캡처(세션 토큰 스트립 필요), Java 가상 스레드 로그 상관 미지원, Pod 재시작 후 메트릭 누락·부모-자식 스팬 역전. 고트래픽 코어 상시 제외·저트래픽 CPU 한도 약 1%·장애 시 2시간 확장 규칙과 읽기 전용 점검 스크립트 | `OBI10` |
 | 12-05 | [AWS Credential Daemon(credsd) — `~/.aws` 평문 키를 하드웨어 키체인으로](aws-credential-daemon-credsd/README.md) — 같은 uid로 도는 AI 코딩 에이전트는 `~/.aws/`의 평문 액세스 키·세션 캐시를 그대로 읽고, Sign-In 세션이 최대 90일까지 설정되면서 노출 창이 길어졌다. credsd가 장기 키를 macOS 데이터 보호 키체인·Linux TPM 2.0에 봉인하고 요청마다 단기 세션만 발급하며 커널 uid·pid·실행경로를 로컬 감사 로그에 남긴다(Apache 2.0, AWS CLI v2 프리뷰). `aws sso login`·기존 키 자동 이전·SDK 직접 읽기는 아직 미지원(`credential_process` 우회), scope-down 상한은 블로그·개요문서·명령문서 서술이 서로 달라 배포 전 확인 필요. 읽기 전용 점검 스크립트 | `CREDSD` |
@@ -50,7 +51,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 13편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 14편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 19편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
@@ -63,6 +64,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 금융권 몸값 불응 가이드라인 초안 + 11번가·웅진씽크빅 (2026-12-06) | KISA 복호화 비용 지급 금지 권고를 명시한 금융권 대응 가이드라인 초안(포렌식 보존 우선, CEO 위원장 대응위원회, 독립 조직 검증, 제3자 사고 동일 기준) · 11번가 7,485명(판매자 약 80%, 이름+휴대폰 61건) · 웅진씽크빅 212건(자녀 이름·생년월일·진단 이력, 직원 비밀번호) · 두 사고 침입 경로 미공개 | `NORANSOM` | [KR](50_kr_finance_ransom_guideline/README.md) · [EN](50_kr_finance_ransom_guideline/README_en.md) |
 | 국내 주변부 접점 유출 5건 (2026-12-04) | 인터넷우체국 73만여 명 — 무인증 배달장소 조회에 해외 100여 개 IP·임의 13자리 등기번호(8일, 이상 징후는 엿새 뒤), 세계일보 — 2016-09~2026 지원서와 임시저장 건(증명사진·자소서·CI, 1년 내 삭제했지만 서버 잔존), 프리티 5만 7,731명 — 업무시스템 경유 DB, 효성에프엠에스 — 연동 프로그램 접근정보 노출(규모 미공개), 서울대 중앙도서관 — 학번·소속·주소(규모 미공개). 다섯 건 모두 취약점 유형 미공개, 무인증 조회·레거시 보유·연동 계정 점검 | `EDGE5` | [KR](kr-edge-breach-dec2026/README.md) · [EN](kr-edge-breach-dec2026/README_en.md) |
 | 국내 금융·MSP 연쇄 유출 (2026-12-04) | 솔트웨어 FitCloud 계정 도용 → 고객사 AWS 키 유출 판단(규모 미공개), NH투자증권 7,901명, 웰컴페이먼츠 1,327명(35명 카드번호), 쿠팡 ISMS-P 취소 청문 12-09, 산업은행 퇴직연금 유출 가능성 조사. 뚫린 곳은 코어가 아니라 바깥에 열린 조회·관리 화면, 협력사 키 회수 전까지 유효 | `MSPKEY` | [KR](kr-msp-finance-breach-dec2026/README.md) · [EN](kr-msp-finance-breach-dec2026/README_en.md) |
 | 레진엔터테인먼트 324만 건 (2026-12-03) | 2024년 6월 이전 가입 고객의 ID·생년월일, 암호화 저장된 이름·전화·주소·환불계좌, 문의 이력. 회사 설명은 기존 서버를 클라우드로 이전하는 과정, 유출 데이터는 과거 저장소에 있던 것. 침입자·최초 시점·잔여 사본 처리 미공개. 잔여 볼륨·스냅샷·AMI·이관용 버킷·스테이징 DB 점검 | `LEZHIN` | [KR](lezhin-324m-cloud-migration-leak/README.md) · [EN](lezhin-324m-cloud-migration-leak/README_en.md) |
@@ -169,6 +171,13 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# 침해사고 초기 대응 준비 점검 — journal 보존·감사 로그·로그 사본·백업 불변성 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/50_kr_finance_ransom_guideline/check_ir_forensic_readiness.sh
+bash check_ir_forensic_readiness.sh --self-test        # 파서 로직부터
+bash check_ir_forensic_readiness.sh --backup-path /backup
+```
 
 ```bash
 # OBI v1.0 도입 전 커널·BTF·lockdown·권한·Config v2 점검 (읽기 전용)

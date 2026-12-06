@@ -10,6 +10,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 ## Latest
 
+| 12-06 | [Korean no-ransom guideline draft · 11st 7,485 · Woongjin Thinkbig 212](50_kr_finance_ransom_guideline/README_en.md) — the draft sent to every financial company writes in **KISA's recommendation not to pay decryption costs**, making no-payment the de facto principle (not legally binding, to apply next year). It also requires forensic preservation (no re-imaging, re-installation or log deletion; memory and disk first), a CEO-chaired response committee, pre-approved authority to isolate systems, halt deployment and switch to DR, independent verification of remediation (the team that caused the incident cannot close it alone), a recovery test beyond restart and reachable screens, and the same materiality standard for third-party incidents. Same week: 11st 7,485 records (about 80% sellers, 61 name+phone cases, IDs/passwords/cards not leaked) and Woongjin Thinkbig 212 (child name, birth date and assessment history; employee passwords). Intrusion paths undisclosed for both. Read-only check script for log retention, audit logs, DR and backup immutability | `NORANSOM` |
 | Date | Topic | DM keyword |
 | --- | --- | --- |
 | 12-06 | [Node.js undici · RabbitMQ OAuth2 · three MCP servers — first-week-of-December patch set](49_nodejs_rabbitmq_mcp_patches/README_en.md) — undici kept the first request's TLS `servername` across a cross-origin redirect, so the second host's certificate was checked against the first name (`CVE-2026-141996`, 7.4, `fetch()` unaffected); an HTTP/2 `stream()` upload that loses the session after the response starts terminates the process (`CVE-2026-139829`, 7.5). RabbitMQ's management `/js/oidc-oauth/token-endpoint` proxy relays to the provider with the broker's `client_secret` and no caller authentication, minting JWTs with attacker-chosen scope (`CVE-2026-144233`, CVSS 4.0 9.1, accepted by the management API and the AMQP 0-9-1 listener). On the MCP side the git server's `.git/config` filters run commands from read-only tools (2026.11.18, LFS 2026.11.27), the AWS API MCP server accepts tokens issued to other apps (`CVE-2026-115413`, 7.3 → 1.6.0), and ruflo's ruvocal chat app reaches internal services (3.71.4). No in-the-wild exploitation reported; read-only check script | `NODEPATCH` |
@@ -50,7 +51,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 ## Collections
 
-- [🚨 Korean incidents & data breaches](#kr-breach) — 13
+- [🚨 Korean incidents & data breaches](#kr-breach) — 14
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 19
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 10
 - [🤖 AI security · practical guides](#ai-guide) — 18
@@ -63,6 +64,7 @@ Breaches confirmed in Korea, plus the defence rules pulled out of each one.
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| Korean no-ransom guideline draft + 11st / Woongjin Thinkbig (2026-12-06) | Draft guideline writes in KISA's recommendation against paying decryption costs (de facto no-payment; not legally binding, applying next year), with forensic preservation first, a CEO-chaired response committee, pre-approved isolation/DR authority, independent verification of remediation (the team that caused the incident cannot close it alone), recovery judged beyond a restart, and the same standard for third-party incidents · 11st 7,485 (about 80% sellers, 61 name+phone cases, IDs/passwords/cards not leaked) · Woongjin Thinkbig 212 (child name, birth date and assessment history; employee passwords) · intrusion paths undisclosed | `NORANSOM` | [KR](50_kr_finance_ransom_guideline/README.md) · [EN](50_kr_finance_ransom_guideline/README_en.md) |
 | Five Korean edge-surface breaches (2026-12-04) | Korea Post ~730,000 through a guest delivery-location lookup hit by 100+ overseas IPs with random 13-digit waybill numbers (eight days, six days to notice); Segye Ilbo applications and drafts from 09/2016 to 2026 (ID photos, cover letters, CI; deleted within a year but left on the server); FreeT 57,731 via the work system; Hyosung FMS integration credentials exposed (size undisclosed); SNU Central Library student numbers and addresses (size undisclosed). No vulnerability type published in any of them; guest lookup, legacy retention and integration account checks | `EDGE5` | [KR](kr-edge-breach-dec2026/README.md) · [EN](kr-edge-breach-dec2026/README_en.md) |
 | Korean finance & MSP breach chain (2026-12-04) | Hijacked FitCloud account led to stolen admin credentials and customer AWS key exposure at Saltware (size undisclosed), NH Investment 7,901, Welcome Payments 1,327 (35 with card numbers), Coupang ISMS-P revocation hearing 12-09, KDB possible pension leak under investigation. Entry points were exposed query and admin screens, not the core ledger; partner keys stay valid until revoked | `MSPKEY` | [KR](kr-msp-finance-breach-dec2026/README.md) · [EN](kr-msp-finance-breach-dec2026/README_en.md) |
 | Lezhin Entertainment, 3.24M records (2026-12-03) | IDs and dates of birth for customers who joined before June 2024, encrypted name/phone/address/refund account, and support history. The company says data was moved from existing servers to a cloud environment and the leaked data came from an old repository. Intruder, first point of leakage and disposal of leftover copies are unpublished; covers leftover volumes, snapshots, AMIs, migration buckets and staging DBs | `LEZHIN` | [KR](lezhin-324m-cloud-migration-leak/README.md) · [EN](lezhin-324m-cloud-migration-leak/README_en.md) |
@@ -169,6 +171,13 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 ## Quick checks
 
 Every script is read-only and does not change the system.
+
+```bash
+# IR readiness — journal retention, audit logs, log copies, backup immutability (read-only)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/50_kr_finance_ransom_guideline/check_ir_forensic_readiness.sh
+bash check_ir_forensic_readiness.sh --self-test
+bash check_ir_forensic_readiness.sh --backup-path /backup
+```
 
 ```bash
 # OBI v1.0 readiness: kernel, BTF, lockdown, privileges, Config v2 (read-only)
