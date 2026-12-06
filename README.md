@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-07 | [LG에너지솔루션 랜섬웨어 의심 사이버 공격 — 국내외 글로벌 IT 시스템 전면 차단 (2026-12-06)](lgensol-global-it-shutdown-2026-12/README.md) — 12/6 이른 오전 사내 온라인 IT 시스템에 랜섬웨어 추정 외부 공격이 감지돼 국내외 글로벌 사업장 IT 시스템 전원을 선제 차단하고 KISA 등에 신고(머니투데이·코리아헤럴드 교차확인). 직전 11/27 고객계좌관리시스템(VARS) 일부 임직원 이메일 유출(고객·주민번호·금융정보 미유출)과의 상관관계 조사 중. 공격 주체·암호화/반출 범위·생산라인(OT) 영향은 미확인. 1차 유출 후 14일 SSO/VPN 집중 감시, 전원 차단 전 VLAN 격리·메모리 포렌식 트레이드오프, IT/OT 경계·S3 Object Lock 읽기 전용 점검 스크립트 | `LGENSOL` |
 | 12-06 | [GitHub Dependabot 1년 비활성 저장소 취약점 알림 자동 중단 (2026-12-08 시행)](github-dependabot-inactive-pause-2026-12/README.md) — 12/8부터 github.com 전 플랜·GHEC(데이터 레지던시 포함)에서 최근 1년간 활동 없는 저장소의 Dependabot 알림을 자동 일시정지(기존 알림은 삭제가 아닌 archived 보관, 재활성화 시 복원). 브랜치·태그 git push·저장소 생성·알림 수동 활성화 3가지만 활동 인정(GitHub Actions 정기 빌드·Issue·PR은 미인정). GHES·Enforced Security Configuration 강제 적용 조직·엔터프라이즈 해제 금지 정책 예외, 읽기 전용 gh api 전수 점검 스크립트 | `DEPALERT` |
 | 12-06 | [BerriAI LiteLLM Proxy 5건 보안 CVE 일괄 공개 (CVE-2026-145672 CVSS 10.0 외 4건)](litellm-proxy-cve-2026-145672/README.md) — 12/6 NVD·GitHub Advisory DB 일괄 등재. Enterprise 무인증 파일 읽기(CVE-2026-145672, CVSS 10.0, /proc/self/environ 외부 전송 → LITELLM_MASTER_KEY·프로바이더 키 탈취, 무료 OSS 단독 미영향)·Azure Entra 6개 키 누락(CVE-2026-145671, 최신 1.108·1.109 브랜치 영향)·Vertex AI ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-the-Hash(CVE-2026-145676)·/sso/debug/callback XSS(CVE-2026-145674). 권장 패치 1.108.26/1.112.2 이상, WAF 11개 키 차단·EKS Egress 화이트리스트·읽기 전용 점검 스크립트 | LITELLM |
 | 12-06 | [Prometheus v3.17.0-rc.0 — Remote Write 2.0 모드 2개 · 메타데이터 리라벨링 · PromQL UTF-8](51_prometheus_v317_rc/README.md) — RC 공개(태그 이름 2026-11-30, 공개 2026-12-01), PR 188·파일 362·+41,942/-20,606으로 **최근 5개 마이너 중 최대 코드 변경**. `remote_write.mode`에 실험값 `stateless`/`stateless-st`(PR 20098, v2 Request에서만) — `stateless`는 metadata-wal-records 또는 type-and-unit-labels가 필요하고 클래식 히스토그램 float·타입 미지정 시리즈·짝 없는 exemplar를 버리며, `stateless-st`는 st-storage까지 요구하고 시작 타임스탬프 없는 누적 시리즈를 버린다. `--enable-feature=metadata-relabeling`으로 `__type__`·`__unit__`·`__help__` 노출(PR 20101), Recording Rule `metadata` 블록(PR 20243)·자동 추론(PR 20274), 알림 라벨 정리(PR 20407). PromQL은 점(.)·UTF-8 이름을 따옴표 없이 기본 허용(PR 20169·20345, 출력은 따옴표 기본), `bitand`/`bitor`/`bitxor`(PR 19827), NHCB 클래식 조회(PR 18048), OpenMetricsText 2.0 RC 스크레이프(PR 20091). 보안 3건(Go 1.26.10 CVE-2026-111943 · x/net v0.62.0 · `/graph` 오픈 리다이렉트). 읽기 전용 준비 상태 점검 스크립트 | `PROM317` |
@@ -56,7 +57,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 15편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 16편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 19편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
@@ -69,6 +70,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| LG에너지솔루션 글로벌 IT 전원 차단 (2026-12-06) | 12-06 오전 사내 온라인망 랜섬웨어 추정 외부 공격 감지 → 국내외 글로벌 IT 전원 선제 차단 및 KISA 신고, 11-27 VARS 임직원 이메일 유출과의 연관성 조사 중(공격 주체·암호화/유출 범위·생산라인 OT 영향 미확인). 유출 직후 14일 SSO/VPN 감시·전원 차단 전 VLAN 격리/포렌식 보존·IT/OT 경계 및 S3 Object Lock 읽기 전용 점검 | `LGENSOL` | [KR](lgensol-global-it-shutdown-2026-12/README.md) · [EN](lgensol-global-it-shutdown-2026-12/README_en.md) |
 | 국내 유출 3건 — 공소청·이나인페이·골프존카운티 (2026-12-06) | 공소청 복지 예약 사이트 13,927명(이름·소속·직급, KICS와 분리, 검사 사칭 보이스피싱) · 이나인페이 258명·407건(25억 탈취 추가 조사, 주민번호·계좌번호, 12-09 상장 일정 보류) · 골프존카운티 예약정보 8종 유출 가능성(12-01 차단·12-03 공지, 비밀번호·결제정보 제외). 세 건 모두 침입 경로 미공개, 외부 접점 분리·MFA·응답 필드·사칭 채널 점검 | `KR3BREACH` | [KR](reel_17_kr_breach_trio_dec2026/README.md) · [EN](reel_17_kr_breach_trio_dec2026/README_en.md) |
 | 금융권 몸값 불응 가이드라인 초안 + 11번가·웅진씽크빅 (2026-12-06) | KISA 복호화 비용 지급 금지 권고를 명시한 금융권 대응 가이드라인 초안(포렌식 보존 우선, CEO 위원장 대응위원회, 독립 조직 검증, 제3자 사고 동일 기준) · 11번가 7,485명(판매자 약 80%, 이름+휴대폰 61건) · 웅진씽크빅 212건(자녀 이름·생년월일·진단 이력, 직원 비밀번호) · 두 사고 침입 경로 미공개 | `NORANSOM` | [KR](50_kr_finance_ransom_guideline/README.md) · [EN](50_kr_finance_ransom_guideline/README_en.md) |
 | 국내 주변부 접점 유출 5건 (2026-12-04) | 인터넷우체국 73만여 명 — 무인증 배달장소 조회에 해외 100여 개 IP·임의 13자리 등기번호(8일, 이상 징후는 엿새 뒤), 세계일보 — 2016-09~2026 지원서와 임시저장 건(증명사진·자소서·CI, 1년 내 삭제했지만 서버 잔존), 프리티 5만 7,731명 — 업무시스템 경유 DB, 효성에프엠에스 — 연동 프로그램 접근정보 노출(규모 미공개), 서울대 중앙도서관 — 학번·소속·주소(규모 미공개). 다섯 건 모두 취약점 유형 미공개, 무인증 조회·레거시 보유·연동 계정 점검 | `EDGE5` | [KR](kr-edge-breach-dec2026/README.md) · [EN](kr-edge-breach-dec2026/README_en.md) |
