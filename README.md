@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-06 | [Prometheus v3.17.0-rc.0 — Remote Write 2.0 모드 2개 · 메타데이터 리라벨링 · PromQL UTF-8](51_prometheus_v317_rc/README.md) — RC 공개(태그 이름 2026-11-30, 공개 2026-12-01), PR 188·파일 362·+41,942/-20,606으로 **최근 5개 마이너 중 최대 코드 변경**. `remote_write.mode`에 실험값 `stateless`/`stateless-st`(PR 20098, v2 Request에서만) — `stateless`는 metadata-wal-records 또는 type-and-unit-labels가 필요하고 클래식 히스토그램 float·타입 미지정 시리즈·짝 없는 exemplar를 버리며, `stateless-st`는 st-storage까지 요구하고 시작 타임스탬프 없는 누적 시리즈를 버린다. `--enable-feature=metadata-relabeling`으로 `__type__`·`__unit__`·`__help__` 노출(PR 20101), Recording Rule `metadata` 블록(PR 20243)·자동 추론(PR 20274), 알림 라벨 정리(PR 20407). PromQL은 점(.)·UTF-8 이름을 따옴표 없이 기본 허용(PR 20169·20345, 출력은 따옴표 기본), `bitand`/`bitor`/`bitxor`(PR 19827), NHCB 클래식 조회(PR 18048), OpenMetricsText 2.0 RC 스크레이프(PR 20091). 보안 3건(Go 1.26.10 CVE-2026-111943 · x/net v0.62.0 · `/graph` 오픈 리다이렉트). 읽기 전용 준비 상태 점검 스크립트 | `PROM317` |
 | 12-06 | [Amazon Q Developer · Language Servers for AWS 5건 보안 권고 (2026-206-AWS)](aws-language-servers-2026-206-aws/README.md) — MCP 승인 지문 누락(`CVE-2026-137931`)·`OR` 로직 오류(`CVE-2026-137932`)·코드 리뷰 도구 무승인 OS 명령 주입(`CVE-2026-137933`, CVSS 4.0 8.5, VS Code·JetBrains 한정)·심볼릭 링크 경계 우회(`CVE-2026-137934`·`137935`). 공식 우회 조치 없음, `v1.81.0`(`@aws/lsp-codewhisperer 0.0.130`) 이상 업그레이드 + IDE 완전 재시작 필수. 읽기 전용 런타임·MCP·심볼릭 링크 점검 스크립트 | `AWSLSP` |
 | 12-06 | [국내 유출 3건 — 공소청 13,927명 · 이나인페이 258명 · 골프존카운티 예약정보](reel_17_kr_breach_trio_dec2026/README.md) — 하루에 올라온 세 건. 공소청 직원 복지 사이트 '복지징검다리'에 **12-04 비정상 접근**, 전현직 **13,927명**의 이름·소속·직급·전현직 여부 유출. KICS 등 내부망과 분리돼 사건 처리 영향 없음, 검사 사칭 보이스피싱 주의(신고 010-3570-8242). 이나인페이는 25억 원 탈취 사고 **추가 조사**에서 고객 **258명·407건**(주민번호·계좌번호·주소·이메일·휴대전화), **12-09 상장 일정 잠정 보류**. 골프존카운티는 **12-01 인지·차단 → 12-03 공지**, 라운드일자·티타임·내장자명·그린피 등 **예약정보 8종 유출 가능성**(비밀번호·결제정보 제외, 실제 반출은 조사 중). 세 건 모두 침입 경로·취약점 유형 미공개. 외부 접점 쿠키 Domain·MFA·조회 API 응답 점검 스크립트 | `KR3BREACH` |
 | 12-06 | [금융권 몸값 불응 가이드라인 초안 · 11번가 7,485명 · 웅진씽크빅 212건](50_kr_finance_ransom_guideline/README.md) — 금융당국이 전 금융사에 보낸 초안에 **KISA 복호화 비용 지급 금지 권고**가 들어가 사실상 몸값 불응이 원칙이 됐다(법적 구속력 없음, 내년 시행 예정). 같은 문서가 포렌식 보존(초기화·재설치·로그 삭제 금지, 메모리·디스크 우선), 대표이사 위원장 대응위원회 의무, 격리·배포 중단·DR 전환 권한 사전 부여, 독립 조직의 개선 이행 검증(원인 조직 단독 종결 금지), 재기동·화면 접속만으로 복구 불인정, 제3자 사고 동일 기준을 요구한다. 같은 주 11번가 7,485명(판매자 약 80%, 이름+휴대폰 61건, 아이디·비밀번호·카드 미유출)과 웅진씽크빅 212건(자녀 이름·생년월일·진단 이력, 직원 비밀번호) 공지. 두 사고 침입 경로 미공개. 로그 보존·감사 로그·DR·백업 불변성 읽기 전용 점검 스크립트 | `NORANSOM` |
@@ -89,6 +90,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Prometheus v3.17.0-rc.0 (Remote Write 2.0 · 메타데이터) | Remote Write 2.0 `mode: stateless`/`stateless-st`가 배치를 자체 완결로 만든다 — 대신 타입 미지정 시리즈·클래식 히스토그램 float·짝 없는 exemplar(stateless-st는 시작 타임스탬프 없는 누적)를 버리므로 켜기 전에 개수를 세야 한다. 메타데이터는 `__type__`/`__unit__`/`__help__`로 relabel 단계에 노출(PR 20101), Recording Rule `metadata` 블록(PR 20243). PromQL은 점(.)·UTF-8 이름 따옴표 없이 허용, 출력은 그대로 | `PROM317` | [KR](51_prometheus_v317_rc/README.md) · [EN](51_prometheus_v317_rc/README_en.md) |
 | OpenTelemetry OBI v1.0 (eBPF 계측) | 코드 수정·재시작 없이 HTTP·gRPC를 커널에서 계측 — 실측 요청당 CPU 41.6 → 51.8µs(+25%, 2/3는 기본 비활성 traceparent), 샘플링해도 프로브는 매 요청 실행. 커널 큐 대기 누락으로 10초 타임아웃을 0.125ms 200 OK로 기록, 쿼리스트링 전체 캡처(세션 토큰 스트립), Java 가상 스레드 로그 상관 미지원, Config v1 동결·receiver는 collector/v0.15.2 | `OBI10` | [KR](48_opentelemetry_obi_v1/README.md) · [EN](48_opentelemetry_obi_v1/README_en.md) |
 | Calico FlexVolume 컨테이너 탈출 (CVE-2026-129109) | 예약 키의 대소문자만 바꾸면 API 서버 검사를 통과하고 드라이버는 같은 필드로 받아들여, `../`가 든 pod UID가 호스트 루트 경로가 된다 — kubelet이 root로 실행하므로 노드 장악, 컨트롤 플레인 노드면 CA 개인키까지. restricted가 없는 네임스페이스 + 파드 생성 권한, 3.32.4·3.33.1 수정, 3.31.x는 수정 빌드 없음 | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
 | Linux 커널 IPv6 netfilter 우회 (CVE-2026-139281) | 확장 헤더 체인이 255바이트를 넘으면 Next Header 오프셋이 `u8`에서 잘려(287→31) 재조립이 틀린 바이트를 덮는다 — conntrack은 UDP 53, 실제 전달은 UDP 9999, 호스트 `ct state` 규칙이 그 기록으로 통과시킨다. 2.6.15부터 21년, 수정 5.10.275·5.15.226·6.1.193·6.6.163·6.12.119·6.18.65·7.3.6·7.4-rc1, Debian bookworm·trixie와 Ubuntu 표준 커널은 아직 취약 | `NETFILTER` | [KR](linux-netfilter-cve-2026-139281/README.md) · [EN](linux-netfilter-cve-2026-139281/README_en.md) |
@@ -174,6 +176,13 @@
 ## 바로 쓰는 점검
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
+
+```bash
+# Prometheus 3.17 RC 준비 상태 — 버전·feature flag 조합·remote_write mode·이름 검증 (읽기 전용, GET만)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/51_prometheus_v317_rc/check_prom_317_readiness.sh
+bash check_prom_317_readiness.sh --self-test      # 판정 로직 13건
+bash check_prom_317_readiness.sh --url http://localhost:9090
+```
 
 ```bash
 # 외부 접점(복지·예약) 웹앱 노출 점검 — 쿠키 Domain 공유·MFA·관리/조회 블록 (읽기 전용)
