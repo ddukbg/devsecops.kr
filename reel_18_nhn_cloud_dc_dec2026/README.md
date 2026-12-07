@@ -77,4 +77,4 @@ bash check_gpu_node_exposure.sh --since 2026-11-29 --strict   # WARN 있으면 �
 
 - 릴스 18편 (`NHNCLOUD` 키워드): [인스타그램 @devsecops.kr](https://www.instagram.com/devsecops.kr/)
 - 이 문서의 사실 확인은 위 두 보도와 NHN클라우드 공지(보도 내 인용)까지만 근거로 합니다.
-- [이데일리 · NHN클라우드 광주리전 해킹…피해 범위 조사 (뉴스픽)](http://m.newspic.kr/view.html?nid=2026120707360491488&pn=179&lcp=u2mad25b&cp=H0cKa48w&utm_medium=affiliate&utm_campaign=2026120707360491488&utm_source=np250124u2mad25b&sharedFrom=S-NO-D)
+- [이데일리 · NHN클라우드 광주리전 해킹…피해 범위 조사 (뉴스픽)](https://im.newspic.kr/5vhP1iK) — *[안내] 뉴스픽 파트너스 활동으로 링크 클릭 시 일정액의 수수료를 제공받을 수 있습니다.*

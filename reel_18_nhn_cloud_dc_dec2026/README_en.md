@@ -77,4 +77,4 @@ What it looks at:
 
 - Reel 18 (`NHNCLOUD` comment keyword): [@devsecops.kr on Instagram](https://www.instagram.com/devsecops.kr/)
 - All facts here are limited to the two reports above and the NHN Cloud notice quoted in them.
-- [Edaily · NHN Cloud Gwangju Region Hacking — Investigating Damage Scope (Newspic)](http://m.newspic.kr/view.html?nid=2026120707360491488&pn=179&lcp=u2mad25b&cp=H0cKa48w&utm_medium=affiliate&utm_campaign=2026120707360491488&utm_source=np250124u2mad25b&sharedFrom=S-NO-D)
+- [Edaily · NHN Cloud Gwangju Region Hacking — Investigating Damage Scope (Newspic)](https://im.newspic.kr/5vhP1iK) — *[Notice] Newspic Partners affiliate link; clicking may earn a commission.*
