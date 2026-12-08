@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-09 | [국내 대형 침해 3건 — NHN페이코 606만 · 현대카드 80만 · 병·의원 136곳 NightSpire](kr_mega_breaches_dec2026/README.md) — 12-08 하루에 확인된 세 건. **NHN페이코**는 11-29 NHN클라우드 광주 AI데이터센터 GPU 드라이버 취약점으로 관리자 권한을 잡고 12-05 14~18시 판교 서버에서 빼갔다 — 개인회원 570만+가맹점 36만, 생년월일·성별·국적·CI는 평문, 일부 주민번호·신분증 사본, 로그인·결제 비밀번호·카드정보·암호화 키는 미유출. **현대카드**는 로그인이 필요 없는 '가맹점별 적립률 조회'에서 대량 조회가 찍혀 가맹점주 80여만 건(주민번호·카드 결제정보 미유출, 유출 항목은 조사 중). **병·의원 136곳**은 EMR·PACS 유지보수 업체 원격접속을 타고 들어온 NightSpire 이중 갈취 — 연매출 10% 상당 비트코인 요구, 경찰이 5곳의 암호화 파일 627만여 개 복구. 세 사건의 침입 지점은 클라우드 관리계층·비로그인 조회 API·유지보수 원격접속, 관리계층 패치와 콘솔 IP 제한·응답 필드 및 호출량 제한·원격접속 승인제/MFA/세션 로그 읽기 전용 점검 스크립트 | `KRBREACH2` | [KR](kr_mega_breaches_dec2026/README.md) · [EN](kr_mega_breaches_dec2026/README_en.md) |
 | 12-09 | [Kubernetes 컨트롤 플레인 CVE 2건 — GC 서비스어카운트 토큰 탈취 · kube-apiserver RCE](k8s-control-plane-cve-2026-126533-124275/README.md) — 12-08 같은 시각 공개, 둘 다 client-go에서 시작. **CVE-2026-126533 (CVSS 8.8)** 은 오브젝트 하나 만들 수 있는 사용자가 `ownerReferences[].name`에 `/`·`%`를 넣어 GC의 owner 조회를 `pods/services/nodes` proxy 하위리소스로 돌리고, 프록시 요청에 붙은 **GC 서비스어카운트 토큰**이 공격자 엔드포인트로 넘어간다 — 그 토큰으로 전 네임스페이스 Secrets 조회, kubeadm 기본 설정이 해당. 예외는 GC 비활성 · `--use-service-account-credentials=false`+클라이언트 인증서 · KCM 이그레스 API 서버 한정. **CVE-2026-124275 (CVSS 8.0)** 는 CRD `additionalPrinterColumns[].jsonPath`의 `range`를 여러 요청이 동시에 평가하며 공유 파서가 깨지는 문제로, kube-apiserver RCE(빌드·아키텍처 의존) 또는 크래시(모든 빌드). 영향 1.37.0-1.37.3 · 1.36.0-1.36.7 · <=1.35.11, 수정 1.37.4 · 1.36.8 · 1.35.12(**커밋 머지 완료, 릴리스 태그는 아직**). VAP 완화 3종·탐지 쿼리·읽기 전용 점검 스크립트 | `K8SCTRL` | [KR](k8s-control-plane-cve-2026-126533-124275/README.md) · [EN](k8s-control-plane-cve-2026-126533-124275/README_en.md) |
 | 12-08 | [GitHub 신규 앱 토큰 8시간 만료 강제(2027-01-05) & Copilot 서버 간 인증(S2S) GA](github-expiring-tokens-copilot-s2s-2026-12/README.md) — 2027-01-05부터 `GitHub.com`·`GHE.com`에 새로 등록하는 GitHub App·OAuth App은 '만료 없는 사용자 토큰' 선택(opt-out)이 영구 폐지돼 8시간 자동 만료 + 일회용 리프레시 토큰(6개월) 구현이 강제됨(기존 앱·기발급 토큰 미영향). 12/3 GA된 Copilot SDK S2S 인증으로 사람 계정 없이 1시간 단기 설치 토큰(`ghs_`) 사용·조직 과금·즉시 차단 가능. K8s 멀티 파드 동시 갱신 경합 주의 및 읽기 전용 토큰·앱 점검 스크립트(`check_github_token_hygiene.sh`) | `GHTOKEN` |
 | 12-08 | [TeamViewer 무인증 원격 코드 실행(RCE) `CVE-2026-125690` (CVSS 10.0 · `TV-2026-1017`)](teamviewer-cve-2026-125690/README.md) — 12/7 TeamViewer 공식 권고·NVD 공개. Windows·macOS·Linux·ARM·Android·iOS 전 플랫폼 TeamViewer Remote·Tensor·ONE(Full Client·Host·QuickSupport·Portable 및 레거시 v15.64·v14.7·v13.2) 대상 CVSS 10.0(`AV:N/AC:L/PR:N/UI:N/S:C`) 무인증 RCE 취약점 체인(DEX·Frontline·Engage 제외). 공개 시점 실전 악용·PoC 미확인, 서버 측 신규 파트너 연결 차단은 패치 대체 불가. 데스크톱 `15.84.7+` 패치 컷오프표 및 Linux/macOS/Windows 읽기 전용 점검 스크립트(`check_teamviewer_cve_2026_125690.sh`/`.ps1`) | `TEAMVIEWER` |
@@ -68,7 +69,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 16편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 18편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 20편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
@@ -81,6 +82,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 국내 대형 침해 3건 — NHN페이코·현대카드·병·의원 136곳 (2026-12-08) | NHN페이코 606만(개인회원 570만+가맹점 36만) — 11-29 NHN클라우드 광주 AI데이터센터 GPU 드라이버 취약점으로 관리자 권한 확보 후 12-05 판교 서버에서 유출, 생년월일·성별·국적·CI 평문·일부 주민번호·신분증 사본, 로그인·결제 비밀번호·카드·암호화 키 미유출 · 현대카드 가맹점주 80여만 건 — 로그인 없는 '가맹점별 적립률 조회' 대량 조회, 주민번호·카드 결제정보 미유출 · 병·의원 136곳 NightSpire 이중 갈취 — EMR·PACS 유지보수 업체 원격접속 경유, 연매출 10% 비트코인 요구, 경찰 5곳 627만여 개 복구. 침입 지점은 관리계층·비로그인 조회·유지보수 접속, 필드·호출량·원격접속 통제 점검 | `KRBREACH2` | [KR](kr_mega_breaches_dec2026/README.md) · [EN](kr_mega_breaches_dec2026/README_en.md) |
 | LG에너지솔루션 글로벌 IT 전원 차단 (2026-12-06) | 12-06 오전 사내 온라인망 랜섬웨어 추정 외부 공격 감지 → 국내외 글로벌 IT 전원 선제 차단 및 KISA 신고, 11-27 VARS 임직원 이메일 유출과의 연관성 조사 중(공격 주체·암호화/유출 범위·생산라인 OT 영향 미확인). 유출 직후 14일 SSO/VPN 감시·전원 차단 전 VLAN 격리/포렌식 보존·IT/OT 경계 및 S3 Object Lock 읽기 전용 점검 | `LGENSOL` | [KR](lgensol-global-it-shutdown-2026-12/README.md) · [EN](lgensol-global-it-shutdown-2026-12/README_en.md) |
 | NHN클라우드 데이터센터 침해 (2026-12-06) | 12-06 공지 — 외부인 비인가 접근·악성코드 설치, KISA 신고. 최초 침입 시도 11-29, **엔비디아 GPU 드라이버 취약점** 경유, 전남광주 DC 일부 서버. 기업 고객 클라우드와 해커 외부 서버 통신 흔적, 고객 개인정보 유출은 미확인. 외부 IP 차단·유출 의심 관리자 권한 삭제. CVE·피해 고객사·서버 대수 미공개. GPU 스택·이그레스·권한 회전 점검 | `NHNCLOUD` | [KR](reel_18_nhn_cloud_dc_dec2026/README.md) · [EN](reel_18_nhn_cloud_dc_dec2026/README_en.md) |
 | 국내 유출 3건 — 공소청·이나인페이·골프존카운티 (2026-12-06) | 공소청 복지 예약 사이트 13,927명(이름·소속·직급, KICS와 분리, 검사 사칭 보이스피싱) · 이나인페이 258명·407건(25억 탈취 추가 조사, 주민번호·계좌번호, 12-09 상장 일정 보류) · 골프존카운티 예약정보 8종 유출 가능성(12-01 차단·12-03 공지, 비밀번호·결제정보 제외). 세 건 모두 침입 경로 미공개, 외부 접점 분리·MFA·응답 필드·사칭 채널 점검 | `KR3BREACH` | [KR](reel_17_kr_breach_trio_dec2026/README.md) · [EN](reel_17_kr_breach_trio_dec2026/README_en.md) |
