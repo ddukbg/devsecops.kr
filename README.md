@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-09 | [Kubernetes 컨트롤 플레인 CVE 2건 — GC 서비스어카운트 토큰 탈취 · kube-apiserver RCE](k8s-control-plane-cve-2026-126533-124275/README.md) — 12-08 같은 시각 공개, 둘 다 client-go에서 시작. **CVE-2026-126533 (CVSS 8.8)** 은 오브젝트 하나 만들 수 있는 사용자가 `ownerReferences[].name`에 `/`·`%`를 넣어 GC의 owner 조회를 `pods/services/nodes` proxy 하위리소스로 돌리고, 프록시 요청에 붙은 **GC 서비스어카운트 토큰**이 공격자 엔드포인트로 넘어간다 — 그 토큰으로 전 네임스페이스 Secrets 조회, kubeadm 기본 설정이 해당. 예외는 GC 비활성 · `--use-service-account-credentials=false`+클라이언트 인증서 · KCM 이그레스 API 서버 한정. **CVE-2026-124275 (CVSS 8.0)** 는 CRD `additionalPrinterColumns[].jsonPath`의 `range`를 여러 요청이 동시에 평가하며 공유 파서가 깨지는 문제로, kube-apiserver RCE(빌드·아키텍처 의존) 또는 크래시(모든 빌드). 영향 1.37.0-1.37.3 · 1.36.0-1.36.7 · <=1.35.11, 수정 1.37.4 · 1.36.8 · 1.35.12(**커밋 머지 완료, 릴리스 태그는 아직**). VAP 완화 3종·탐지 쿼리·읽기 전용 점검 스크립트 | `K8SCTRL` | [KR](k8s-control-plane-cve-2026-126533-124275/README.md) · [EN](k8s-control-plane-cve-2026-126533-124275/README_en.md) |
 | 12-08 | [GitHub 신규 앱 토큰 8시간 만료 강제(2027-01-05) & Copilot 서버 간 인증(S2S) GA](github-expiring-tokens-copilot-s2s-2026-12/README.md) — 2027-01-05부터 `GitHub.com`·`GHE.com`에 새로 등록하는 GitHub App·OAuth App은 '만료 없는 사용자 토큰' 선택(opt-out)이 영구 폐지돼 8시간 자동 만료 + 일회용 리프레시 토큰(6개월) 구현이 강제됨(기존 앱·기발급 토큰 미영향). 12/3 GA된 Copilot SDK S2S 인증으로 사람 계정 없이 1시간 단기 설치 토큰(`ghs_`) 사용·조직 과금·즉시 차단 가능. K8s 멀티 파드 동시 갱신 경합 주의 및 읽기 전용 토큰·앱 점검 스크립트(`check_github_token_hygiene.sh`) | `GHTOKEN` |
 | 12-08 | [TeamViewer 무인증 원격 코드 실행(RCE) `CVE-2026-125690` (CVSS 10.0 · `TV-2026-1017`)](teamviewer-cve-2026-125690/README.md) — 12/7 TeamViewer 공식 권고·NVD 공개. Windows·macOS·Linux·ARM·Android·iOS 전 플랫폼 TeamViewer Remote·Tensor·ONE(Full Client·Host·QuickSupport·Portable 및 레거시 v15.64·v14.7·v13.2) 대상 CVSS 10.0(`AV:N/AC:L/PR:N/UI:N/S:C`) 무인증 RCE 취약점 체인(DEX·Frontline·Engage 제외). 공개 시점 실전 악용·PoC 미확인, 서버 측 신규 파트너 연결 차단은 패치 대체 불가. 데스크톱 `15.84.7+` 패치 컷오프표 및 Linux/macOS/Windows 읽기 전용 점검 스크립트(`check_teamviewer_cve_2026_125690.sh`/`.ps1`) | `TEAMVIEWER` |
 | 12-08 | [HashiCorp CI 침해 — 릴리스 서명 키 유출, 새 릴리스 제한 (HCSEC-2026-64)](hashicorp-ci-signing-key-breach-hcsec-2026-64/README.md) — 12-05 13:59 UTC부터 봇 계정 2개(`hc-github-team-secure-vault-core`·`hashibot-web`)가 **12개 hashicorp 저장소**에 `docs-check` 같은 이름의 악성 워크플로·Go 테스트를 푸시했고, **6개 이상 저장소**(Vault·Packer·dev-portal·terraform-provider-aws/google/azurerm + hcp 가능성)에서 시크릿이 CI 밖으로 나갔다. 유출 항목에 **`HC_RELEASES_KEY_PROD`·Signore 서명 자격증명**·Artifactory·Terraform Registry 동기화 토큰·Vercel 토큰이 포함돼 **새 릴리스를 만들고 서명해 배포할 수 있는 경로 전체**가 열렸다. 기본 브랜치·릴리스·게시된 배포본에는 악성 코드 없음(12-07 기준), 그러나 **서명 키가 유출돼 서명이 검증돼도 새 릴리스는 신뢰 근거가 못 된다**. HashiCorp는 12-07 18:51 UTC 공지로 **신규 릴리스 제한**, 키 회전 진행 중. 고정 기준: aws `v6.75.0`·azurerm `v5.16.0`·google `v8.12.0`·hcp `v0.115.0`·Consul `v2.1.1`·Vault `v2.2.2`, `.terraform.lock.hcl` 커밋·자동 업그레이드 중지, IOC 5종·커밋 이메일 로그 점검. 읽기 전용 점검 스크립트 | `HASHI` |
@@ -68,7 +69,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 16편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 19편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 20편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -105,6 +106,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Kubernetes 컨트롤 플레인 CVE 2건 (CVE-2026-126533 · CVE-2026-124275, 2026-12-08) | 이름 검증이 빠진 client-go metadata 클라이언트가 ownerReferences를 프록시 경로로 해석해 GC 토큰을 넘기고(8.8), jsonpath `range`가 공유 파서를 동시에 건드려 apiserver RCE·크래시(8.0). kubeadm 기본 해당, 영향 1.35 이하까지, 수정 1.37.4·1.36.8·1.35.12는 아직 태그 전 — VAP 3종으로 프록시·owner 이름·range 컬럼을 막고 KCM 이그레스를 API 서버로 제한 | `K8SCTRL` | [KR](k8s-control-plane-cve-2026-126533-124275/README.md) · [EN](k8s-control-plane-cve-2026-126533-124275/README_en.md) |
 | Prometheus v3.17.0-rc.0 (Remote Write 2.0 · 메타데이터) | Remote Write 2.0 `mode: stateless`/`stateless-st`가 배치를 자체 완결로 만든다 — 대신 타입 미지정 시리즈·클래식 히스토그램 float·짝 없는 exemplar(stateless-st는 시작 타임스탬프 없는 누적)를 버리므로 켜기 전에 개수를 세야 한다. 메타데이터는 `__type__`/`__unit__`/`__help__`로 relabel 단계에 노출(PR 20101), Recording Rule `metadata` 블록(PR 20243). PromQL은 점(.)·UTF-8 이름 따옴표 없이 허용, 출력은 그대로 | `PROM317` | [KR](51_prometheus_v317_rc/README.md) · [EN](51_prometheus_v317_rc/README_en.md) |
 | OpenTelemetry OBI v1.0 (eBPF 계측) | 코드 수정·재시작 없이 HTTP·gRPC를 커널에서 계측 — 실측 요청당 CPU 41.6 → 51.8µs(+25%, 2/3는 기본 비활성 traceparent), 샘플링해도 프로브는 매 요청 실행. 커널 큐 대기 누락으로 10초 타임아웃을 0.125ms 200 OK로 기록, 쿼리스트링 전체 캡처(세션 토큰 스트립), Java 가상 스레드 로그 상관 미지원, Config v1 동결·receiver는 collector/v0.15.2 | `OBI10` | [KR](48_opentelemetry_obi_v1/README.md) · [EN](48_opentelemetry_obi_v1/README_en.md) |
 | Calico FlexVolume 컨테이너 탈출 (CVE-2026-129109) | 예약 키의 대소문자만 바꾸면 API 서버 검사를 통과하고 드라이버는 같은 필드로 받아들여, `../`가 든 pod UID가 호스트 루트 경로가 된다 — kubelet이 root로 실행하므로 노드 장악, 컨트롤 플레인 노드면 CA 개인키까지. restricted가 없는 네임스페이스 + 파드 생성 권한, 3.32.4·3.33.1 수정, 3.31.x는 수정 빌드 없음 | `CALICO` | [KR](calico-flexvolume-cve-2026-129109/README.md) · [EN](calico-flexvolume-cve-2026-129109/README_en.md) |
