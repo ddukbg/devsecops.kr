@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-10 | [GitHub `gh secure` — 보안 설정 5개 일괄 · Actions 워크플로 로그 시크릿 스캐닝 GA (2026-12-08)](github-gh-secure-actions-log-scanning-2026-12/README.md) — 같은 날 나온 두 발표. `gh secure`는 **공개 저장소 + admin 권한**에서 `gh extension install GitHubSecurityLab/gh-secure` → `gh secure --yes` 두 줄로 **브랜치 보호·비공개 취약점 제보(PVR)·시크릿 스캐닝+push 보호·Dependabot·CodeQL** 5개를 켠다(설정만 변경, 코드 미변경, `SECURITY.md`는 직접). Actions 로그 시크릿 스캐닝은 **실행 완료 후** 로그를 읽어 마스킹이 놓친 지원 프로바이더 패턴을 `location:actions-logs` 알림으로 만든다. 제약: **GitHub Enterprise Cloud + Secret Protection/GHAS 전용, 기본값 OFF(Policies > Advanced Security), 켠 뒤 완료된 실행만, 범용·커스텀·AI 패턴 제외, 비공개·내부 리포 유형별 10건 상한, 자동 삭제 없음**. rulesets 경고·admin:org 스코프·이미 유출된 키 로테이션·읽기 전용 점검 스크립트(`check_gh_secure_readiness.sh`, `--self-test` 5/5) | `GHSECURE` | [KR](github-gh-secure-actions-log-scanning-2026-12/README.md) · [EN](github-gh-secure-actions-log-scanning-2026-12/README_en.md) |
 | 12-09 | [한국과학영재학교 재학생 교내 서버 해킹 — 교사 계정 3개 이상, 관리자·세션 전환까지 (2026-12)](kosa-student-hack-20261209/README.md) — 8월 교내 메신저 침입에서 시작해 **약 4개월간** 이어진 접근을 학교가 12-05 학생 제보로 알았다. 학교가 학생들에게 공지한 경로는 **학사 시스템 SQL 인젝션 → 초기 비밀번호(아이디=비번) 그대로인 교사 계정 최소 3개 → 관리자 계정 확보 → 조직도 기능 취약점에 개발자 도구로 요청 조작, 다른 교사 세션 전환**이다. 확인된 유출은 시험 없는 과목(음악 등 예체능) 성적 일부(학생 10여 명), 확인된 조작은 기숙사 외출·외박 기록이며 교사 편지·메신저 열람도 파악됐다. **중간고사 시험지·2028학년도 입시요강 유출은 의혹 단계로 조사 중**(학교: 해당 서버에 시험지 없음·문항 전면 재출제, 입시요강은 승인 전). 교사 계정 정상 로그인이라 4개월간 탐지되지 않았고, 초기 비밀번호·세션/객체 인가·로그인 이후 이벤트 탐지·읽기 전용 점검 스크립트(`check_default_creds_and_session.sh`, `--self-test` 7/7) | `KSAHACK` | [KR](kosa-student-hack-20261209/README.md) · [EN](kosa-student-hack-20261209/README_en.md) |
 | 12-09 | [국내 대형 침해 3건 — NHN페이코 606만 · 현대카드 80만 · 병·의원 136곳 NightSpire](kr_mega_breaches_dec2026/README.md) — 12-08 하루에 확인된 세 건. **NHN페이코**는 11-29 NHN클라우드 광주 AI데이터센터 GPU 드라이버 취약점으로 관리자 권한을 잡고 12-05 14~18시 판교 서버에서 빼갔다 — 개인회원 570만+가맹점 36만, 생년월일·성별·국적·CI는 평문, 일부 주민번호·신분증 사본, 로그인·결제 비밀번호·카드정보·암호화 키는 미유출. **현대카드**는 로그인이 필요 없는 '가맹점별 적립률 조회'에서 대량 조회가 찍혀 가맹점주 80여만 건(주민번호·카드 결제정보 미유출, 유출 항목은 조사 중). **병·의원 136곳**은 EMR·PACS 유지보수 업체 원격접속을 타고 들어온 NightSpire 이중 갈취 — 연매출 10% 상당 비트코인 요구, 경찰이 5곳의 암호화 파일 627만여 개 복구. 세 사건의 침입 지점은 클라우드 관리계층·비로그인 조회 API·유지보수 원격접속, 관리계층 패치와 콘솔 IP 제한·응답 필드 및 호출량 제한·원격접속 승인제/MFA/세션 로그 읽기 전용 점검 스크립트 | `KRBREACH2` | [KR](kr_mega_breaches_dec2026/README.md) · [EN](kr_mega_breaches_dec2026/README_en.md) |
 | 12-09 | [Kubernetes 컨트롤 플레인 CVE 2건 — GC 서비스어카운트 토큰 탈취 · kube-apiserver RCE](k8s-control-plane-cve-2026-126533-124275/README.md) — 12-08 같은 시각 공개, 둘 다 client-go에서 시작. **CVE-2026-126533 (CVSS 8.8)** 은 오브젝트 하나 만들 수 있는 사용자가 `ownerReferences[].name`에 `/`·`%`를 넣어 GC의 owner 조회를 `pods/services/nodes` proxy 하위리소스로 돌리고, 프록시 요청에 붙은 **GC 서비스어카운트 토큰**이 공격자 엔드포인트로 넘어간다 — 그 토큰으로 전 네임스페이스 Secrets 조회, kubeadm 기본 설정이 해당. 예외는 GC 비활성 · `--use-service-account-credentials=false`+클라이언트 인증서 · KCM 이그레스 API 서버 한정. **CVE-2026-124275 (CVSS 8.0)** 는 CRD `additionalPrinterColumns[].jsonPath`의 `range`를 여러 요청이 동시에 평가하며 공유 파서가 깨지는 문제로, kube-apiserver RCE(빌드·아키텍처 의존) 또는 크래시(모든 빌드). 영향 1.37.0-1.37.3 · 1.36.0-1.36.7 · <=1.35.11, 수정 1.37.4 · 1.36.8 · 1.35.12(**커밋 머지 완료, 릴리스 태그는 아직**). VAP 완화 3종·탐지 쿼리·읽기 전용 점검 스크립트 | `K8SCTRL` | [KR](k8s-control-plane-cve-2026-126533-124275/README.md) · [EN](k8s-control-plane-cve-2026-126533-124275/README_en.md) |
@@ -139,6 +140,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| GitHub `gh secure` — 리포 보안 설정 5개 일괄 · Actions 로그 시크릿 스캐닝 GA (2026-12-08) | 공개 리포 + admin이면 `gh secure --yes` 두 줄로 브랜치 보호·PVR·시크릿 스캐닝+push 보호·Dependabot·CodeQL 활성화(설정만 변경). Actions 로그 스캐닝은 **실행 완료 후** `location:actions-logs` 알림 — Enterprise Cloud + SP/GHAS 전용, 기본 OFF, 과거 로그·범용 패턴 제외, 유형별 10건 상한 | `GHSECURE` | [KR](github-gh-secure-actions-log-scanning-2026-12/README.md) · [EN](github-gh-secure-actions-log-scanning-2026-12/README_en.md) |
 | HashiCorp CI 침해 — 릴리스 서명 키 유출 (HCSEC-2026-64, 2026-12-07) | 봇 계정 2개가 12개 저장소에 악성 워크플로·Go 테스트를 푸시, 6개 이상 저장소에서 `HC_RELEASES_KEY_PROD`·Signore 서명 자격증명·레지스트리 동기화 토큰·Vercel 토큰 유출. 게시된 릴리스 변조는 없으나 **서명 키 회전 전까지 새 릴리스는 서명으로 신뢰 판단 불가** — 12-05 이전 버전 고정·자동 업그레이드 중지 | `HASHI` | [KR](hashicorp-ci-signing-key-breach-hcsec-2026-64/README.md) · [EN](hashicorp-ci-signing-key-breach-hcsec-2026-64/README_en.md) |
 | GitHub Dependabot 1년 비활성 저장소 알림 자동 중단 (2026-12-08) | 12/8부터 365일 미활동 저장소 Dependabot 알림 자동 중단(기존 알림 archived). Actions·PR·이슈는 활동 미인정, git push·생성·알림 재활성화만 리셋. GHES·Enforced Security Configuration 예외, 읽기 전용 조직 점검 스크립트 | `DEPALERT` | [KR](github-dependabot-inactive-pause-2026-12/README.md) · [EN](github-dependabot-inactive-pause-2026-12/README_en.md) |
 | Node.js undici · RabbitMQ OAuth2 · MCP 서버 3종 (2026-12-04~05) | undici 리다이렉트가 첫 요청의 `servername`을 유지해 두 번째 호스트를 첫 이름으로 검증(`CVE-2026-141996` 7.4, `fetch()` 미영향) · HTTP/2 `stream()` 업로드 중 세션 종료로 프로세스 종료(`CVE-2026-139829` 7.5) · RabbitMQ management 토큰 프록시가 무인증으로 브로커 시크릿을 붙여 임의 scope JWT 발급(`CVE-2026-144233` 9.1) · git MCP 서버 `.git/config` 필터 실행(2026.11.18/11.27) · AWS API MCP audience 미검증(`CVE-2026-115413` 7.3 → 1.6.0 + `AUTH_AUDIENCE`) · ruflo SSRF(3.71.4) | `NODEPATCH` | [KR](49_nodejs_rabbitmq_mcp_patches/README.md) · [EN](49_nodejs_rabbitmq_mcp_patches/README_en.md) |
@@ -264,6 +266,13 @@ bash check_calico_flexvol.sh --csv
 # 커널 IPv6 conntrack 우회(CVE-2026-139281) 노출 점검 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/linux-netfilter-cve-2026-139281/check_netfilter_ipv6.sh
 bash check_netfilter_ipv6.sh --csv
+```
+
+```bash
+# gh secure · Actions 로그 시크릿 스캐닝 준비 상태 점검 (읽기 전용, GET/status만)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/github-gh-secure-actions-log-scanning-2026-12/check_gh_secure_readiness.sh
+bash check_gh_secure_readiness.sh --self-test      # 판정 로직 5건
+bash check_gh_secure_readiness.sh --repo owner/repo
 ```
 
 ```bash
