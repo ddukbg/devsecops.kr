@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-11 | [Microsoft IIS 연쇄 제로데이 — `CVE-2026-105519` + NemesIIS `CVE-2026-142748` (CVSS 8.1·9.8)](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README.md) — 12-10 IIS 비정기(OOB) 패치와 12-08 NemesIIS가 **서로 다른 취약점**인데 둘 다 실제 악용 중이고 둘 다 CISA KEV(마감 12-12·12-13). NemesIIS는 ASP.NET이 페이지를 VB로 컴파일하며 **요청 경로의 파일명을 주석에 그대로** 넣는 점을 노려 굽은 따옴표로 주석을 닫고 U+2028로 새 줄을 열어 코드를 심는다(259자 초과 경로는 검사 생략, WinSxS 캐리어 aspx는 VB로 컴파일, 타입 초기화자에서 500 응답 전 실행). 105519는 **Forms 인증 + 구성 기반 접근 제한**을 쓰는 서버에서 경로 동등성 해석이 어긋나 인증 없이 접근 제한을 우회한다. Huntress 12-10 17:00 UTC **3,157대·2,863개 조직**(12-09 532대 → 10분에 100대 추가), 공격자는 whoami 정찰 → `_vti_XXXXXX.aspx` 웹셸 → **machineKey**·연결 문자열 검색 → XMRig. **함정 3**: ① KB5143579 명시대로 Windows OOB와 .NET Framework 12-08을 **둘 다** 설치하고 재부팅 완료(재부팅 전 미보호) ② .NET 업데이트는 **기존 machineKey를 바꾸지 않아** 키 탈취 시 패치 후에도 ViewState·쿠키 위조 ③ 웹셸은 IIS 재시작에도 남고 http.sys 키 유출(iis2bleed)도 12월 누적에 포함. PowerShell 읽기 전용 점검 스크립트(`check_iis_zeroday_2026_12.ps1`, `-SelfTest`) | `IISZERO` | [KR](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README.md) · [EN](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README_en.md) |
 | 12-11 | [구글 나노바나나 3 — 이미지 한 장을 레이어로 쪼개 글자만·물체만·배경만 따로 고치기](nano-banana-3/README.md) — 2026-12-08 공개. 탭·낙서·프롬프트로 대상의 픽셀 경계를 잡아 그 부분만 수정하고, 평면 이미지를 배경·사물·글자 레이어로 나누면서 가려져 있던 부분을 주변 질감으로 채운다. HEX 코드로 색을, 폰트 이름으로 서체를 지정하고 투명 배경 PNG(`background="transparent"`)와 텍스트 수정이 되는 레이어 SVG를 뽑는다. 모델 ID `gemini-nano-banana-3`, `image_size` 프리셋으로 1K·2K 네이티브·8K 업스케일, `thinking_level` 3단계, 입력은 다중 참조 이미지와 YouTube·Cloud Storage 영상. 생성·편집물에는 **SynthID + C2PA가 자동 삽입**. Gemini 앱은 18세 이상 무료(한도는 요금제별), 8K 업스케일·Flow 고급 도구는 유료 요금제 기준이며 무료 사용자에게 8K가 열린다는 근거는 확인되지 않음. 프롬프트 예시 3종과 API 파라미터 표 | `NANOBANANA` | [KR](nano-banana-3/README.md) · [EN](nano-banana-3/README_en.md) |
 | 12-10 | [Google Chrome `CVE-2026-134401` — Variations 입력 검증 결함, 샌드박스 밖 코드 실행 (CVSS 9.6)](59_chrome_cve_2026_134401_dec2026/README.md) — 11-23 구글이 **보안 수정 1건만** 담아 배포한 Stable `158.0.8127.88/.89` 업데이트. `Variations` 입력 검증(`CWE-20`) 결함으로 **조작된 HTML 페이지를 여는 것만으로 샌드박스 밖** 임의 코드 실행이 가능하다는 CVE 설명, CISA-ADP **CVSS v3.1 9.6**(`AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H`). **실제 악용 미확인**·CISA KEV 미등재(12-10 카탈로그 1,821건 직접 조회), SSVC `Exploitation: none`. 공개된 것은 **평문 HTTP 폴백 재현 랩**(11-24, `VariationsService::MaybeRetryOverHTTP()`가 HTTPS 실패 시 HTTP로 재시도 → 브라우저 프로세스가 seed로 채택, 패치 빌드는 `kVariationsHttpFallback` 기본 off)까지이고 코드 실행은 미증명. 패치 `158.0.8127.88/.89`(Win/Mac)·`158.0.8127.88`(Linux)·Extended Stable `156.0.8078.114`·Android `158.0.8127.92`, **업데이트 후 재시작 필수**, 기업 `RelaunchNotification` 정책 예시, 읽기 전용 점검 스크립트(`check_chrome_version.sh`, `--self-test` 12/12) | `CHROME96` | [KR](59_chrome_cve_2026_134401_dec2026/README.md) · [EN](59_chrome_cve_2026_134401_dec2026/README_en.md) |
 | 12-11 | [국내 유출·침해 4건 — 롯데온 714만 · 코웨이 7만 8천 · LG 3사 합동조사 · 이수시스템 3,000건](58_isusystem_hr_breach_lgensol_restart_dec2026/README.md) — 11-27~12-10에 확인된 네 건. **롯데온**은 12-05 10:00 비정상 시스템 호출로 불법 로그인이 발생해 12-07 인지·KISA·개보위 신고, **714만 명**(CI만 336만·전체 정보 378만)의 이름·연락처·배송지·**공동현관 비밀번호**·환불계좌가 유출 가능 항목에 올랐다. **코웨이**는 판매인(코디) 앱 인증 취약점으로 12-08 02:13~12-09 00:44 **7만 8천 명**(900명은 카드사·유효기간, 주민번호 미유출). **LG CNS·LG엔솔·LG전자**는 정부가 3사 관련성을 확인하고 '중대한 사고'로 판단해 **12-11 민관합동조사단**이 착수했고, LG엔솔은 15개 공장을 **87시간** 만에 재가동했다. **이수시스템**은 위탁 운영한 에코프로 채용시스템 입사지원서 **파일명 3,000건**(이름·전화번호)이 유출돼 11-27 00:46 발생·07:00 발견·19:11 KISA 신고, HMM·현대코퍼레이션 등 채용 중단. 조회 권한 범위·대량 조회 알림·파일명 개인정보 점검 읽기 전용 스크립트(`check_vendor_upload_hygiene.sh`, `--self-test` 9/9) | `ISUHACK` | [KR](58_isusystem_hr_breach_lgensol_restart_dec2026/README.md) · [EN](58_isusystem_hr_breach_lgensol_restart_dec2026/README_en.md) |
@@ -76,7 +77,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 20편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 20편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 21편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 19편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -116,6 +117,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Microsoft IIS 연쇄 제로데이 (CVE-2026-105519 · NemesIIS, 2026-12-10) | 12-08 NemesIIS와 12-10 IIS OOB는 별개다 — 전자는 ASP.NET 컴파일 소스 주석에 요청 경로가 그대로 들어가 요청 한 번으로 코드가 실행되고, 후자는 Forms 인증·구성 기반 접근 제한을 쓰는 서버에서 경로 동등성 판정이 어긋나 인증 없이 우회된다. 둘 다 KEV, 3,157대 침해. Windows OOB + .NET Framework를 모두 설치하고 재부팅을 끝낸 뒤 machineKey 로테이션·웹셸(`_vti_*.aspx`) 점검까지 | `IISZERO` | [KR](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README.md) · [EN](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README_en.md) |
 | Kubernetes 컨트롤 플레인 CVE 2건 (CVE-2026-126533 · CVE-2026-124275, 2026-12-08) | 이름 검증이 빠진 client-go metadata 클라이언트가 ownerReferences를 프록시 경로로 해석해 GC 토큰을 넘기고(8.8), jsonpath `range`가 공유 파서를 동시에 건드려 apiserver RCE·크래시(8.0). kubeadm 기본 해당, 영향 1.35 이하까지, 수정 1.37.4·1.36.8·1.35.12는 아직 태그 전 — VAP 3종으로 프록시·owner 이름·range 컬럼을 막고 KCM 이그레스를 API 서버로 제한 | `K8SCTRL` | [KR](k8s-control-plane-cve-2026-126533-124275/README.md) · [EN](k8s-control-plane-cve-2026-126533-124275/README_en.md) |
 | Prometheus v3.17.0-rc.0 (Remote Write 2.0 · 메타데이터) | Remote Write 2.0 `mode: stateless`/`stateless-st`가 배치를 자체 완결로 만든다 — 대신 타입 미지정 시리즈·클래식 히스토그램 float·짝 없는 exemplar(stateless-st는 시작 타임스탬프 없는 누적)를 버리므로 켜기 전에 개수를 세야 한다. 메타데이터는 `__type__`/`__unit__`/`__help__`로 relabel 단계에 노출(PR 20101), Recording Rule `metadata` 블록(PR 20243). PromQL은 점(.)·UTF-8 이름 따옴표 없이 허용, 출력은 그대로 | `PROM317` | [KR](51_prometheus_v317_rc/README.md) · [EN](51_prometheus_v317_rc/README_en.md) |
 | OpenTelemetry OBI v1.0 (eBPF 계측) | 코드 수정·재시작 없이 HTTP·gRPC를 커널에서 계측 — 실측 요청당 CPU 41.6 → 51.8µs(+25%, 2/3는 기본 비활성 traceparent), 샘플링해도 프로브는 매 요청 실행. 커널 큐 대기 누락으로 10초 타임아웃을 0.125ms 200 OK로 기록, 쿼리스트링 전체 캡처(세션 토큰 스트립), Java 가상 스레드 로그 상관 미지원, Config v1 동결·receiver는 collector/v0.15.2 | `OBI10` | [KR](48_opentelemetry_obi_v1/README.md) · [EN](48_opentelemetry_obi_v1/README_en.md) |
@@ -205,6 +207,13 @@
 
 <a id="quick" name="quick"></a>
 ## 바로 쓰는 점검
+
+```powershell
+# IIS 제로데이 2건 — .NET Release·System.Web 버전, OOB/.NET KB, 재부팅 대기, machineKey, 웹셸, 로그 (읽기 전용)
+Invoke-WebRequest https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/60_ms_iis_cve_2026_105519_nemesiis_dec2026/check_iis_zeroday_2026_12.ps1 -OutFile check_iis_zeroday_2026_12.ps1
+powershell -ExecutionPolicy Bypass -File .\check_iis_zeroday_2026_12.ps1 -SelfTest   # 판정 로직 11건
+powershell -ExecutionPolicy Bypass -File .\check_iis_zeroday_2026_12.ps1 -Json
+```
 
 모든 스크립트는 읽기 전용이며 시스템을 변경하지 않습니다.
 
