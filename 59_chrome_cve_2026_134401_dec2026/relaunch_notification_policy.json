@@ -1,0 +1,18 @@
+{
+  "_comment": "Chrome Enterprise 정책 예시 — CVE-2026-134401 대응, 업데이트 적용을 위해 재시작을 강제한다. Linux: /etc/opt/chrome/policies/managed/*.json, Windows: HKLM\\Software\\Policies\\Google\\Chrome, macOS: com.google.Chrome.plist",
+  "_docs": [
+    "https://chromeenterprise.google/policies/relaunch-notification/",
+    "https://chromeenterprise.google/policies/relaunch-notification-period/",
+    "https://chromeenterprise.google/policies/relaunch-window/"
+  ],
+  "RelaunchNotification": 2,
+  "RelaunchNotificationPeriod": 86400000,
+  "RelaunchWindow": {
+    "entries": [
+      {
+        "start": { "hour": 23, "minute": 30 },
+        "duration_mins": 240
+      }
+    ]
+  }
+}
