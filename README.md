@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-11 | [구글 나노바나나 3 — 이미지 한 장을 레이어로 쪼개 글자만·물체만·배경만 따로 고치기](nano-banana-3/README.md) — 2026-12-08 공개. 탭·낙서·프롬프트로 대상의 픽셀 경계를 잡아 그 부분만 수정하고, 평면 이미지를 배경·사물·글자 레이어로 나누면서 가려져 있던 부분을 주변 질감으로 채운다. HEX 코드로 색을, 폰트 이름으로 서체를 지정하고 투명 배경 PNG(`background="transparent"`)와 텍스트 수정이 되는 레이어 SVG를 뽑는다. 모델 ID `gemini-nano-banana-3`, `image_size` 프리셋으로 1K·2K 네이티브·8K 업스케일, `thinking_level` 3단계, 입력은 다중 참조 이미지와 YouTube·Cloud Storage 영상. 생성·편집물에는 **SynthID + C2PA가 자동 삽입**. Gemini 앱은 18세 이상 무료(한도는 요금제별), 8K 업스케일·Flow 고급 도구는 유료 요금제 기준이며 무료 사용자에게 8K가 열린다는 근거는 확인되지 않음. 프롬프트 예시 3종과 API 파라미터 표 | `NANOBANANA` | [KR](nano-banana-3/README.md) · [EN](nano-banana-3/README_en.md) |
 | 12-10 | [Google Chrome `CVE-2026-134401` — Variations 입력 검증 결함, 샌드박스 밖 코드 실행 (CVSS 9.6)](59_chrome_cve_2026_134401_dec2026/README.md) — 11-23 구글이 **보안 수정 1건만** 담아 배포한 Stable `158.0.8127.88/.89` 업데이트. `Variations` 입력 검증(`CWE-20`) 결함으로 **조작된 HTML 페이지를 여는 것만으로 샌드박스 밖** 임의 코드 실행이 가능하다는 CVE 설명, CISA-ADP **CVSS v3.1 9.6**(`AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H`). **실제 악용 미확인**·CISA KEV 미등재(12-10 카탈로그 1,821건 직접 조회), SSVC `Exploitation: none`. 공개된 것은 **평문 HTTP 폴백 재현 랩**(11-24, `VariationsService::MaybeRetryOverHTTP()`가 HTTPS 실패 시 HTTP로 재시도 → 브라우저 프로세스가 seed로 채택, 패치 빌드는 `kVariationsHttpFallback` 기본 off)까지이고 코드 실행은 미증명. 패치 `158.0.8127.88/.89`(Win/Mac)·`158.0.8127.88`(Linux)·Extended Stable `156.0.8078.114`·Android `158.0.8127.92`, **업데이트 후 재시작 필수**, 기업 `RelaunchNotification` 정책 예시, 읽기 전용 점검 스크립트(`check_chrome_version.sh`, `--self-test` 12/12) | `CHROME96` | [KR](59_chrome_cve_2026_134401_dec2026/README.md) · [EN](59_chrome_cve_2026_134401_dec2026/README_en.md) |
 | 12-10 | [이수시스템 채용 솔루션 해킹 & LG엔솔 15개 공장 87시간 만에 재가동](58_isusystem_hr_breach_lgensol_restart_dec2026/README.md) — 같은 주 두 사고, 피해가 넓어진 지점은 같았다. **이수시스템** 채용 솔루션이 **11-27 05:51** 공격을 받아 지원자 첨부파일 **'파일명'**의 성명·생년월일·주민번호·전화번호가 유출된 정황이고, HMM·현대코퍼레이션·현대네비스·에코프로 채용 사이트가 **11-28 19:00**부터 멈췄는데 운영사 인지는 **12-01 17:20**(나흘). HMM은 신입·경력·계약직 0건·재개일 미정, 현대코퍼레이션·현대네비스는 사람인 재접수·마감 연장, 에코프로는 문의처 별도 접수, 개보위·KISA 신고. **LG에너지솔루션**은 12-06 04:30 오창 악성코드 설치 시도 뒤 **2시간 30분** 만에 6개국 15개 공장 네트워크를 끊고 **12-09 22:00 난징 2공장까지 87시간** 만에 전원 재가동(자체 조사 직접 피해 미확인, 12-08 경찰 정식 수사, 국수본 "클라우드 서비스와 관계"). 업로드 파일명 개인정보·업로드 폴더 실행 확장자·world-writable·웹루트 하위 업로드 점검 읽기 전용 스크립트(`check_vendor_upload_hygiene.sh`, `--self-test` 9/9). **이수시스템 건은 CEO스코어데일리 12-10 07:00 단독 보도 1건 기준, 유출 규모·경로 미공개** | `ISUHACK` | [KR](58_isusystem_hr_breach_lgensol_restart_dec2026/README.md) · [EN](58_isusystem_hr_breach_lgensol_restart_dec2026/README_en.md) |
 | 12-10 | [국내 유출 3건 — KG모바일 문의 3만6000건 · SOOP 숲토어 668명 · LG CNS 클라우드PC](57_kr_leaks_soop_kgmobile_lgcns_dec2026/README.md) — 사흘 사이 확인된 세 건 모두 **로그인 뒤 조회·관리 화면**이 침입 지점이었다. **KG모바일**은 비공개 1대1 문의 게시판의 '문의 내용 확인하기'(이름+비밀번호)에 **무차별 대입**을 맞아 이름·전화·이메일·**문의 내용** 3만6000건이 나갔고, 11-03 침입을 **12-04** 홈페이지 점검에서야 인지했다(12-05 KISA·12-07 개보위). 본문에 생년월일·유심 배송지·환불 계좌를 적었다면 그 내용도 포함된다. **SOOP 숲토어**는 제휴사 관리 기능 **SQL 인젝션**으로 DB까지 접근해 중복 제외 **668명**의 ID·주문·결제금액·**외부 연동 OAuth 토큰**이 유출됐고, 토큰은 당일 무효화·제휴 앱 비밀키 교체(실명·연락처·비밀번호는 미포함). **LG CNS**는 12-06 새벽 내부망에 **'Read me' 메모장(한국어 "현재 사내 네트워크에서 기술 작업이 진행 중")** 이 남은 랜섬노트 정황으로 계열사 **클라우드PC(VDI)** 가 사흘째 차단됐고, LG엔솔 공장 15곳 중 14곳만 재가동(12-09 20시), 암호화·반출·최초 침투 경로·두 사건 연관성은 **미확인**. 조회 API 시도 제한·파라미터 바인딩(제휴/관리 포함)·토큰 폐기 경로와 VDI 권한 분리, 읽기 전용 점검 스크립트(`check_board_api_hygiene.sh`, `--self-test` 8/8) | `KRLEAK` | [KR](57_kr_leaks_soop_kgmobile_lgcns_dec2026/README.md) · [EN](57_kr_leaks_soop_kgmobile_lgcns_dec2026/README_en.md) |
@@ -77,7 +78,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 20편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 20편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 18편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 19편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -192,6 +193,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 구글 나노바나나 3 (Nano Banana 3) | 레이어 분리·객체 단위 편집·투명 배경 PNG·편집 가능한 SVG — `gemini-nano-banana-3` API 값과 함정(SynthID·C2PA 자동 삽입, 8K는 API 업스케일, 제품별 제공 범위) | `NANOBANANA` | [KR](nano-banana-3/README.md) · [EN](nano-banana-3/README_en.md) |
 | PDF 비식별화 | 검은 네모는 삭제가 아니다 — 판결문 10건 230명분 개인정보가 복원된 이유, 메타데이터 제거와 CI 추출 게이트 | `PDF` | [KR](pdf-redaction-ci/README.md) · [EN](pdf-redaction-ci/README_en.md) |
 
 ### 행사 가이드
