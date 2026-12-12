@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-13 | [Docker Engine 29.10.2 · BuildKit v0.35.2 — BuildKit CVE 9건, 빌드 캐시 오염과 상태 디렉터리 탈출](66_docker_buildkit_v0_35_2_dec2026/README.md) — 2026-12-10 릴리스. **BuildKit 0.35.1 이하**가 대상이고 **Docker Engine 29.10.1 이하**가 이를 내장한다. 악성 Git 서버가 태그와 다른 커밋을 보고하면 **그 커밋 키로 다른 소스가 캐시**되고(6.7), 이후 같은 데몬의 신뢰 빌드가 그 캐시를 재사용하며 서명·체크섬도 보고된 커밋 기준으로 통과한다. 악성 클라이언트는 상태 디렉터리 밖에 **데몬 권한으로 쓰고**(8.5, `docker`·`buildctl`로는 불가, rootless는 권한 축소), 외부 프런트엔드와 빌드 스텝은 크래시 4건(각 6.7)으로 **데몬의 모든 빌드**를 멈춘다. 같은 릴리스에 Windows 정션 `CVE-2026-115540`, x/net `97044`·`97047`, **CLI 하이브리드 PQC 키 교환 기본 활성화**. KEV 미등재·악용 보고 없음. 엔진 29.10.2·독립 buildkitd v0.35.2로 올리고 API 노출 축소·캐시 정리, 읽기 전용 점검 스크립트(`check_docker_buildkit_2026_12.sh`, `--self-test` 10/10) | `BUILDKIT` | [KR](66_docker_buildkit_v0_35_2_dec2026/README.md) · [EN](66_docker_buildkit_v0_35_2_dec2026/README_en.md) |
 | 12-12 | [풀무원 57만 · 나이스정보통신 머니플러스 · 삼성화재/LG 클라우드PC(VDI) — 같은 주에 뚫린 관리 계층 3곳](pulmuone-nice-vdi-dec2026/README.md) — **샵풀무원** 고객 **57만 명**(회원 16.2만·선물하기 1.4만·휴면 39.3만) 정보 유출. 아이디·암호화 비번·이름·연락처·주소에 **배송용 공동현관 비밀번호 5,800여 명** 포함(12-09 20:32 침해, 12-12 공지). 같은 날 **나이스정보통신 머니플러스**는 12-10 가맹점 정보 유출 확인·12-11 2차 유출 정황, 머니플러스·API·단말기 출고관리·병원 매입정산 외부 접속 임시 차단, **규모 미공개**(전자신문 단독). **삼성화재**는 12-08 업무용 VDI 비정상 접근 포착 → 9일 금융당국 신고, 정밀조사 결과 **개인정보 유출 없음**(회사 발표). **LG CNS 클라우드PC(VDI) 관리 서버** 침해 의심은 12-11 **민관합동조사단** 착수(LG엔솔 15개 생산거점 87시간 중단 후 재개). 셋 다 침입 지점이 **관리 계층** — 공동현관·같은 비번 변경, PG API 키·출고관리 권한, VDI 관리자망 MFA·세션 로그 점검 3항 | `DOOR` | [KR](pulmuone-nice-vdi-dec2026/README.md) · [EN](pulmuone-nice-vdi-dec2026/README_en.md) |
 | 12-12 | [클로드 듀엣(Claude Duet) — 대기자 명단 해제, 한국 포함 153개국 정식 출시](claude-duet/README.md) — 앤트로픽이 2026-12-10 리서치 프리뷰를 끝내고 **Pro·Max·Ultra·Team에 바로 개방**했다. 요청을 기다리는 챗봇이 아니라 커넥터 15,000+와 원격 브라우저로 **먼저 일을 찾아 처리**하는 에이전트이고, 기본 모델은 **Opus 5.5**, 앱을 닫아도 클라우드 컴퓨터에서 계속 돈다. 실무에서 볼 부분은 승인 구조다 — 이메일·일정·문서 작업의 승인 요청은 리서치 프리뷰 대비 **약 1/3** 줄었지만 **결제·삭제는 그대로 사람이 승인**하고, 실행 직전 모델 밖 classifier가 의도와 맞는지 따로 판정한다. **승인해도 열리지 않는 동작**(증권 거래·계좌 이체·타인 계정), 자격증명 경로(단일 사용 키 → 브라우저 머신, 1Password 연동), 일회용 카드 결제, 민감정보 2단계 반출 통제, 팀 관리자 체크리스트와 제한 사항 정리 | `DUET` | [KR](claude-duet/README.md) · [EN](claude-duet/README_en.md) |
 | 12-12 | [기아샵 90만 명 · NHN클라우드 연쇄 유출 — 위탁 커머스와 클라우드 운영 설비 경유](65_kiashop_nhncloud_chain_breach_dec2026/README.md) — 기아 공식 온라인몰 **기아샵** 고객 약 **90만 명**(보도 기준, NHN커머스는 규모 미공개)의 개인정보가 유출됐다. 기아 자체 전산망이 아니라 **기아샵 시스템 운영을 맡은 NHN커머스가 쓰는 클라우드 사업자의 서버 운영 설비**를 통해 들어왔다. 침해 **12-04 18:54~12-05 19:36**, DB 추출 **19:16~19:17 1분**, 외부 반출 **23:29~다음 날 07:31**, 클라우드 사업자 통보 **12-06 22:09**, KISA 신고 12-07, 유출 확인 **12-09 09:15**, 개인정보보호위원회 12-10, 고객 안내 12-11. 유출 항목은 회원(아이디·로그인ID·이름·CI·샵바이 회원번호·닉네임 수정이력)·차량(차대번호·차량번호·모델코드·계약번호·출고일시)·기타(사업자번호·임직원 인증 이메일·구분), 비밀번호·주민번호·계좌·카드·휴대전화·주소는 회사가 언론에 "미포함"으로 설명했고 **공지 본문에는 그 목록이 없다**. NHN클라우드는 원인을 "일부 GPU 드라이버 취약점을 통한 광주리전 컨테이너 침해"로 적고 CVE·드라이버 버전·악성코드·경유 경로는 공개하지 않았다. 수탁사 DB 접근 경로·사고 통보 시간·인증정보 교체 증적 점검, IoC IP(`84.32.70.155`·`66.165.226.43`) 아웃바운드 확인, 읽기 전용 점검 스크립트(`check_ecommerce_saas_hygiene.sh`, `--self-test` 11/11) | `KIASHOP` | [KR](65_kiashop_nhncloud_chain_breach_dec2026/README.md) · [EN](65_kiashop_nhncloud_chain_breach_dec2026/README_en.md) |
@@ -85,7 +86,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 23편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 21편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 10편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 11편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -158,6 +159,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Docker Engine 29.10.2 · BuildKit v0.35.2 (2026-12-10) | BuildKit 0.35.1 이하가 대상 — 캐시 키가 커밋 해시뿐이라 악성 Git 서버가 태그와 다른 커밋을 보고하면 다른 소스가 그 커밋 키로 캐시되고(6.7), 악성 클라이언트는 상태 디렉터리 밖에 데몬 권한으로 쓰며(8.5), 프런트엔드·빌드 스텝이 데몬을 죽이는 4건(각 6.7). `docker`·`buildctl` 일반 사용은 147368 불가, `--output` 비해당, rootless는 권한 축소. 엔진 29.10.2·독립 buildkitd v0.35.2, API 노출 축소, 캐시 정리 | `BUILDKIT` | [KR](66_docker_buildkit_v0_35_2_dec2026/README.md) · [EN](66_docker_buildkit_v0_35_2_dec2026/README_en.md) |
 | HashiCorp HCP Terraform 비인가 접근 · 전면 중단 (HCSEC-2026-64, 2026-12-09) | 12-05 CI 침해 공지 나흘 뒤 같은 공지에 HCP Terraform 침해가 추가되고 서비스가 멈췄다 — 12-11 08:00 KST까지 31시간째 전면 장애, 업데이트 1건. 셀프호스팅 제품은 범위 밖이지만 state·변수·토큰이 모인 SaaS가 멈추면 인프라 변경 권한도 함께 멈춘다. 복구 전에 state·변수·variable set 자격증명 목록과 토큰 소유자, DPC IAM 역할·신뢰 정책, 클라우드 감사 로그를 확인하고 lock 파일 고정·자동 업그레이드 중지 | `HCPTF` | [KR](61_hcp_terraform_breach_suspension_dec2026/README.md) · [EN](61_hcp_terraform_breach_suspension_dec2026/README_en.md) |
 | GitHub `gh secure` — 리포 보안 설정 5개 일괄 · Actions 로그 시크릿 스캐닝 GA (2026-12-08) | 공개 리포 + admin이면 `gh secure --yes` 두 줄로 브랜치 보호·PVR·시크릿 스캐닝+push 보호·Dependabot·CodeQL 활성화(설정만 변경). Actions 로그 스캐닝은 **실행 완료 후** `location:actions-logs` 알림 — Enterprise Cloud + SP/GHAS 전용, 기본 OFF, 과거 로그·범용 패턴 제외, 유형별 10건 상한 | `GHSECURE` | [KR](github-gh-secure-actions-log-scanning-2026-12/README.md) · [EN](github-gh-secure-actions-log-scanning-2026-12/README_en.md) |
 | HashiCorp CI 침해 — 릴리스 서명 키 유출 (HCSEC-2026-64, 2026-12-07) | 봇 계정 2개가 12개 저장소에 악성 워크플로·Go 테스트를 푸시, 6개 이상 저장소에서 `HC_RELEASES_KEY_PROD`·Signore 서명 자격증명·레지스트리 동기화 토큰·Vercel 토큰 유출. 게시된 릴리스 변조는 없으나 **서명 키 회전 전까지 새 릴리스는 서명으로 신뢰 판단 불가** — 12-05 이전 버전 고정·자동 업그레이드 중지 | `HASHI` | [KR](hashicorp-ci-signing-key-breach-hcsec-2026-64/README.md) · [EN](hashicorp-ci-signing-key-breach-hcsec-2026-64/README_en.md) |
@@ -220,6 +222,13 @@
 | 2026년 12월 행사 모음 (7곳) | 12월 국내외 보안·클라우드 행사 — 국내 4곳은 서울 오프라인, 해외 3곳은 온라인·현장. 참가비가 공지되지 않은 행사는 '금액 공지 없음'으로 구분, 사전등록 마감일과 공식 링크 | `DEC2026` | [KR](december-2026-events/README.md) · [EN](december-2026-events/README_en.md) |
 
 <a id="quick" name="quick"></a>
+```bash
+# Docker Engine 29.10.2 · BuildKit v0.35.2 — 데몬·buildx 빌더·독립 buildkitd 버전, BuildKit API 노출, rootless (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/66_docker_buildkit_v0_35_2_dec2026/check_docker_buildkit_2026_12.sh
+bash check_docker_buildkit_2026_12.sh --self-test   # 버전 판정 10건
+bash check_docker_buildkit_2026_12.sh
+```
+
 ## 바로 쓰는 점검
 
 ```powershell
