@@ -1,0 +1,13 @@
+K8s 시크릿 동기화에 쓰는 external-secrets, Red Hat OpenShift용 빌드에 CVSS 3.1 기준 9.9 결함이 나왔습니다. CVE-2026-130877입니다.
+
+Vault kubernetes 인증에서 secretRef와 serviceAccountRef를 비워 두면, 컨트롤러가 자기 ServiceAccount 토큰을 provider server 주소로 그대로 보냅니다. server는 검증 없는 문자열이고 caBundle도 테넌트가 넣을 수 있습니다.
+
+그 토큰에는 클러스터 전체 Secret 권한과 serviceaccounts/token 발급 권한이 붙어 있습니다.
+
+고정 버전은 아직 없습니다. store에 serviceAccountRef를 명시하고, ValidatingAdmissionPolicy를 Audit로 켜고, OLMv0 roleAggregation을 끄는 순서로 막습니다.
+
+기존 클러스터는 업그레이드만으로 해결되지 않습니다. OLMConfig를 직접 적용해야 합니다.
+
+정리본과 점검 스크립트는 댓글에 EXTSECRET 남겨주시면 DM으로 보내드립니다.
+
+#devsecops #devsecopskr #kubernetes #k8s #보안취약점

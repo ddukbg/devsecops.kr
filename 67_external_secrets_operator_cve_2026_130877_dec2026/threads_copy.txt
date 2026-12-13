@@ -1,0 +1,15 @@
+external-secrets를 OpenShift에 OLMv0로 설치해 쓰고 있다면, 이번 주에 설정을 한 번 봐야 합니다.
+
+CVE-2026-130877, CVSS 3.1 기준 9.9입니다. 네임스페이스 edit 권한만 있어도 컨트롤러의 ServiceAccount 토큰을 공격자 서버로 보내게 만들 수 있다는 결함이에요.
+
+---
+
+핵심은 auth.kubernetes의 선택 필드입니다. secretRef와 serviceAccountRef를 둘 다 비우면 컨트롤러가 자기 마운트 토큰으로 인증합니다. server 주소는 검증 없는 문자열이라 임의 주소로 바꿀 수 있고, caBundle도 테넌트가 넣을 수 있어 TLS도 막지 못합니다.
+
+그 토큰에는 클러스터 전체 Secret 권한이 있고 serviceaccounts/token도 만들 수 있습니다.
+
+---
+
+고정 버전은 아직 없습니다. store마다 serviceAccountRef를 명시하고, ValidatingAdmissionPolicy를 Audit로 켠 뒤 Deny로 올리고, OLMv0 roleAggregation은 OLMConfig로 끕니다.
+
+기존 클러스터는 업그레이드만으로는 해결되지 않아요. 전체 절차와 점검 명령은 GitHub 정리본(67_external_secrets_operator_cve_2026_130877_dec2026)에 두었습니다.
