@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-14 | [텔레그램 '채팅방 이전' 가짜 미니앱 피싱 — 진짜 5자리 로그인 코드를 가짜 화면에 입력](69_telegram_miniapp_phishing_dec2026/README.md) — 업무 단톡방의 "채팅방이 이전됩니다" 메시지와 미니앱 초대를 누르면 가짜 인증 화면이 열린다. **전화번호를 넣는 순간 공격자가 실제 로그인을 걸어** 피해자 폰에 **진짜 5자리 코드**가 오고, 그 코드를 가짜 화면에 넣으면 공격자 세션이 열린다. 탈취된 계정(동료 명의)이 같은 메시지를 다른 방에 다시 뿌린다. 2026-12-12 **KISA 보호나라 권고**에 이어 **경찰청·행정안전부·국가안보실**이 내부 공지를 냈고, 일부 실무진 단톡방은 **선제 폭파 후 재개설**됐다(실제 계정 탈취 피해 신고는 **미확인**). KISA 대응조치 4단계, 2단계 인증·패스키·기기 세션, 공개 IOC `@psychoplus_bot`, 초대 링크 판별 읽기 전용 스크립트(`check_telegram_invite_links.sh`, `--self-test` 12/12) | `TGMINI` | [KR](69_telegram_miniapp_phishing_dec2026/README.md) · [EN](69_telegram_miniapp_phishing_dec2026/README_en.md) |
 | 12-14 | [Runpod GPU 컨테이너 탈출 — 파드에서 호스트 VM, 테넌트 볼륨 164TB까지](68_runpod_gpu_container_escape_dec2026/README.md) — H100 파드(Docker in QEMU/KVM, OpenStack Nova)에서 호스트 VM의 **메타데이터 서비스가 인증 없이** 응답했고, `cloud-init`에 든 **`ubuntu` 평문 비밀번호·NOPASSWD sudo·`ssh_pwauth: true`** 로 **호스트 VM root**를 얻었다. 호스트에서 공유 **MooseFS** 루트가 보였고 **378TB 중 164TB 사용·테넌트 볼륨 826개**가 목록으로 노출됐다(연구팀은 `.env` 등 **파일명만** 확인, 내용 미열람). 같은 호스트에서 **인접 GPU 노드·DC 관리망**, **Nebula VPN 키·AWS 키·Datadog 키·VictoriaMetrics 자격증명**, **잔여 이미지 86개(451GB)·overlay2 1,792개(1.4TB)** 도 확인됐다. **CVE 아님**(배포 설정·머신 단위 스토리지 인가 결함). Runpod은 9-19 제보 **1시간 내 차단**·9-28 추가 통제, 12-13 공지로 **EUR-IS-3 한 곳·플릿 0.4%**·90일 로그 연구팀 외 사용 없음, 상세는 12-23 예정. IMDS 차단·`.env` 금지·클라이언트 측 암호화·볼륨 수명 점검, 읽기 전용 스크립트(`check_gpu_pod_isolation.sh`, `--self-test` 11/11) | `RUNPOD` | [KR](68_runpod_gpu_container_escape_dec2026/README.md) · [EN](68_runpod_gpu_container_escape_dec2026/README_en.md) |
 | 12-13 | [나이스정보통신 '머니플러스' 1·2차 해킹 & 국내 PG 4사 연쇄 침해 (2026-12)](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) — 11월 웰컴페이먼츠(가맹점 관리자 웹 1,326명·빌링키 포함, 카드번호·CVC 미유출)·NHN KCP(대고객 조회서비스 매출전표 160건)·KIS정보통신(VAN 업무지원 웹 UBMS·셈플러스 862건)에 이어, 12-10 대형 PG사 **나이스정보통신** '머니플러스' 가맹점 정보 유출 및 12-11 추가 방어 중 2차 유출 정황 포착(머니플러스·API·단말기 출고·병원 매입정산 외부 접속 임시 차단, 금융위·금감원 신고, 구체적 유출 항목·건수 및 4개 사 연관성은 조사 중 미확인). 외부 가맹점 포털·정산 API IP 화이트리스트·MFA, PG API 키/웹훅 HMAC·발신 IP 검증, WAF 다중 IP 봇 Rate-Limit 및 킬스위치 읽기 전용 점검 스크립트(`check_pg_portal_api_hygiene.sh`) | `PG보안` | [KR](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) · [EN](reel_21_kr_nice_pg_chain_breach_dec2026/README_en.md) |
 | 12-13 | [external-secrets-operator CVE-2026-130877 — 네임스페이스 edit 권한이 클러스터 admin으로](67_external_secrets_operator_cve_2026_130877_dec2026/README.md) — Red Hat **RHSB-2026-022**(12-12 공개, OLMv0 역할 집계 `CVE-2026-133354`)의 ESO 경로. CVSS 3.1 **9.9**(`PR:L`·`S:C`), Red Hat Important. Vault·Akeyless `auth.kubernetes`에서 **secretRef·serviceAccountRef를 둘 다 비우면** 컨트롤러가 자기 SA 토큰을 provider `server`로 POST하고(주소는 검증 없는 문자열, `caBundle`도 테넌트가 설정), 그 토큰은 **전 클러스터 Secret + serviceaccounts/token** 권한으로 `node-kubeconfigs`의 `localhost-recovery`(system:admin)까지 이어진다(재현 4.20.46·4.21.10, ESO 1.2.1). **고정 버전 미발표** — store에 serviceAccountRef 명시, ValidatingAdmissionPolicy Audit→Deny, OLMConfig roleAggregation 중지, 읽기 전용 점검 스크립트(`check_eso_cve_2026_130877.sh`, `--self-test` 8/8) | `EXTSECRET` | [KR](67_external_secrets_operator_cve_2026_130877_dec2026/README.md) · [EN](67_external_secrets_operator_cve_2026_130877_dec2026/README_en.md) |
@@ -88,7 +89,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 23편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 24편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 22편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 11편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
@@ -101,6 +102,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 텔레그램 '채팅방 이전' 피싱 주의보 (2026-12-12) | 사고가 아니라 **정부 권고** — 업무 단톡방 미니앱 초대 → 가짜 인증 화면 → **진짜 5자리 코드**를 가짜 화면에 입력 → 세션 탈취 → 탈취 계정이 다른 방에 연쇄 유포. KISA·경찰청·행정안전부·국가안보실이 같은 날 공지했고 일부 실무진 방은 폭파·재개설, **계정 탈취 피해 신고는 미확인**. 4단계 대응·2단계 인증·패스키·기기 세션·IOC `@psychoplus_bot` | `TGMINI` | [KR](69_telegram_miniapp_phishing_dec2026/README.md) · [EN](69_telegram_miniapp_phishing_dec2026/README_en.md) |
 | 2026-12-12 | [풀무원 57만 · 나이스정보통신 · 삼성화재/LG VDI — 같은 주 관리 계층 3건](pulmuone-nice-vdi-dec2026/README.md) — 공동현관 비번 5,800여 명 포함 57만 명 유출, 머니플러스 가맹점 정보 유출·2차 정황·규모 미공개, 삼성화재 VDI 접근 확인(유출 없음)·LG CNS VDI 관리 서버 합조단. 침입 지점이 모두 데이터·계정이 모이는 관리 계층, 확인/미확인 구분과 점검 3항 | `DOOR` | [KR](pulmuone-nice-vdi-dec2026/README.md) · [EN](pulmuone-nice-vdi-dec2026/README_en.md) |
 | 12-11 | [기아샵 90만 명 · NHN클라우드 연쇄 유출 — 위탁 SaaS와 클라우드 운영 설비](65_kiashop_nhncloud_chain_breach_dec2026/README.md) — 기아샵 고객 약 **90만 명**(보도 기준) 유출. 자사몰이 아니라 **위탁 운영사 NHN커머스가 빌린 NHN클라우드의 서버 운영 설비**로 들어왔고, DB 추출은 **1분**(12-04 19:16~19:17), 클라우드 사업자 통보는 **12-06 22:09**, 유출 확인은 **12-09 09:15**. 차대번호·CI 포함, 비밀번호·주민번호·카드·휴대전화 미포함(회사 설명). 수탁사 DB 접근 경로·통보 시간·인증정보 교체 증적과 IoC IP 아웃바운드 점검 | `KIASHOP` | [KR](65_kiashop_nhncloud_chain_breach_dec2026/README.md) · [EN](65_kiashop_nhncloud_chain_breach_dec2026/README_en.md) |
 | 12-11 | [강남언니 7월 추가 유출 — 172만 명 · 상담 조회 API](63_gangnamunni_breach_dec2026/README.md) — 힐링페이퍼가 12-11 고객 안내문으로 **7월 2일~7월 6일 상담신청 정보를 조회하는 연동 기능(API)** 에 비정상 외부 접근이 있었고 **약 172만 명(국내 125만·해외 47만)** 이 유출됐다고 밝혔다. 9월 4일 사고(219,665명)의 약 7.8배이고, 두 사고의 침입 지점이 같은 종류의 상담 조회 연동 기능이다. 유출 항목은 이름·연락처·시술/수술 여부·상담 메모·**상담 시 등록한 사진**·결제 정보 등이며 로그인·결제 비밀번호와 카드번호는 미포함, 사진 항목은 해외 고객 제외. 9월 사고는 당일 포착해 3일 만에 공지했지만 7월 사고는 **개인정보위 조사에서 5개월 뒤에 확인**됐다. 원인·공격자·7월 보상안은 미공개. 객체 단위 인가(BOLA/IDOR)·대량 조회 임계값·민감 이미지 Presigned URL·감사 로그 점검 스크립트(`check_api_idor_audit.sh`, `--self-test` 10/10) | `GANGNAM` | [KR](63_gangnamunni_breach_dec2026/README.md) · [EN](63_gangnamunni_breach_dec2026/README_en.md) |
@@ -250,6 +252,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 텔레그램 '채팅방 이전' 피싱 — 방에 올라온 링크가 공식 도메인인지·미니앱 파라미터·유사 도메인·단축 URL 판정 (읽기 전용, 네트워크 요청 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/69_telegram_miniapp_phishing_dec2026/check_telegram_invite_links.sh
+bash check_telegram_invite_links.sh --self-test      # 판정 로직 12건
+bash check_telegram_invite_links.sh --file links.txt
+```
 
 ```powershell
 # IIS 제로데이 2건 — .NET Release·System.Web 버전, OOB/.NET KB, 재부팅 대기, machineKey, 웹셸, 로그 (읽기 전용)
