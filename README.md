@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-14 | [Runpod GPU 컨테이너 탈출 — 파드에서 호스트 VM, 테넌트 볼륨 164TB까지](68_runpod_gpu_container_escape_dec2026/README.md) — H100 파드(Docker in QEMU/KVM, OpenStack Nova)에서 호스트 VM의 **메타데이터 서비스가 인증 없이** 응답했고, `cloud-init`에 든 **`ubuntu` 평문 비밀번호·NOPASSWD sudo·`ssh_pwauth: true`** 로 **호스트 VM root**를 얻었다. 호스트에서 공유 **MooseFS** 루트가 보였고 **378TB 중 164TB 사용·테넌트 볼륨 826개**가 목록으로 노출됐다(연구팀은 `.env` 등 **파일명만** 확인, 내용 미열람). 같은 호스트에서 **인접 GPU 노드·DC 관리망**, **Nebula VPN 키·AWS 키·Datadog 키·VictoriaMetrics 자격증명**, **잔여 이미지 86개(451GB)·overlay2 1,792개(1.4TB)** 도 확인됐다. **CVE 아님**(배포 설정·머신 단위 스토리지 인가 결함). Runpod은 9-19 제보 **1시간 내 차단**·9-28 추가 통제, 12-13 공지로 **EUR-IS-3 한 곳·플릿 0.4%**·90일 로그 연구팀 외 사용 없음, 상세는 12-23 예정. IMDS 차단·`.env` 금지·클라이언트 측 암호화·볼륨 수명 점검, 읽기 전용 스크립트(`check_gpu_pod_isolation.sh`, `--self-test` 11/11) | `RUNPOD` | [KR](68_runpod_gpu_container_escape_dec2026/README.md) · [EN](68_runpod_gpu_container_escape_dec2026/README_en.md) |
 | 12-13 | [나이스정보통신 '머니플러스' 1·2차 해킹 & 국내 PG 4사 연쇄 침해 (2026-12)](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) — 11월 웰컴페이먼츠(가맹점 관리자 웹 1,326명·빌링키 포함, 카드번호·CVC 미유출)·NHN KCP(대고객 조회서비스 매출전표 160건)·KIS정보통신(VAN 업무지원 웹 UBMS·셈플러스 862건)에 이어, 12-10 대형 PG사 **나이스정보통신** '머니플러스' 가맹점 정보 유출 및 12-11 추가 방어 중 2차 유출 정황 포착(머니플러스·API·단말기 출고·병원 매입정산 외부 접속 임시 차단, 금융위·금감원 신고, 구체적 유출 항목·건수 및 4개 사 연관성은 조사 중 미확인). 외부 가맹점 포털·정산 API IP 화이트리스트·MFA, PG API 키/웹훅 HMAC·발신 IP 검증, WAF 다중 IP 봇 Rate-Limit 및 킬스위치 읽기 전용 점검 스크립트(`check_pg_portal_api_hygiene.sh`) | `PG보안` | [KR](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) · [EN](reel_21_kr_nice_pg_chain_breach_dec2026/README_en.md) |
 | 12-13 | [external-secrets-operator CVE-2026-130877 — 네임스페이스 edit 권한이 클러스터 admin으로](67_external_secrets_operator_cve_2026_130877_dec2026/README.md) — Red Hat **RHSB-2026-022**(12-12 공개, OLMv0 역할 집계 `CVE-2026-133354`)의 ESO 경로. CVSS 3.1 **9.9**(`PR:L`·`S:C`), Red Hat Important. Vault·Akeyless `auth.kubernetes`에서 **secretRef·serviceAccountRef를 둘 다 비우면** 컨트롤러가 자기 SA 토큰을 provider `server`로 POST하고(주소는 검증 없는 문자열, `caBundle`도 테넌트가 설정), 그 토큰은 **전 클러스터 Secret + serviceaccounts/token** 권한으로 `node-kubeconfigs`의 `localhost-recovery`(system:admin)까지 이어진다(재현 4.20.46·4.21.10, ESO 1.2.1). **고정 버전 미발표** — store에 serviceAccountRef 명시, ValidatingAdmissionPolicy Audit→Deny, OLMConfig roleAggregation 중지, 읽기 전용 점검 스크립트(`check_eso_cve_2026_130877.sh`, `--self-test` 8/8) | `EXTSECRET` | [KR](67_external_secrets_operator_cve_2026_130877_dec2026/README.md) · [EN](67_external_secrets_operator_cve_2026_130877_dec2026/README_en.md) |
 | 12-13 | [GPT-6.3 Astra — 24시간 지속 작업 모드 · 소리·영상 직접 이해 · 3D→2D 도면](gpt-63-astra-persistent-mode/README.md) — 2026-12-11 공개. Codex `∞` 버튼과 Responses API 베타에서 **한 요청에 최대 24시간**을 주는 persistent mode가 핵심이고, API deadline은 `24h` 하나만 지원하며 reasoning effort를 비워 둔다. 내부 평가는 오픈 수학 67.3→78.5%·KernelGen 1P 60.8→76.5%지만, Artificial Analysis 실측으로는 태스크당 출력 토큰이 **44.6k→83.5k**로 늘고 Intelligence Index는 **63(persistent) vs 64(max effort)** — 짧은 작업에는 손해다. 오디오는 전사 없이 토큰으로, 영상은 프레임을 묶어 처리하며 공식 데모는 테니스 영상의 **라켓 타격 18회·바운스 17회**를 소리로 잡아 3D 궤적을 재구성하고 3D Rear Bracket을 **2D 기술 도면**으로 뽑았다. 실무에서 먼저 볼 숫자는 성능이 아니라 승인으로, 시스템 카드 Respecting Warnings(STOP) 미준수가 **17.41→29.28%**, AgentReplay **12.30→30.25%**, 사이버 등급 **Critical**(Chrome 렌더러 임의코드 실행 90%)이다. 가격은 6.2와 동일(입력 $8·캐시 $0.40·출력 $40/1M), Plus·Pro·Business 사용량 3배. 승인 게이트·토큰 예산·샌드박스 점검 읽기 전용 스크립트(`check_astra_agent_guardrails.sh`, `--self-test` 9/9) | `ASTRA` | [KR](gpt-63-astra-persistent-mode/README.md) · [EN](gpt-63-astra-persistent-mode/README_en.md) |
@@ -88,7 +89,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 23편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 21편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 22편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 11편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -131,6 +132,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Runpod GPU 컨테이너 탈출 (2026-12-10) | 컨테이너 안에서 호스트 VM 메타데이터가 인증 없이 열려 `cloud-init` 평문 비밀번호·NOPASSWD sudo가 나왔고, 그 root로 공유 MooseFS의 **826개 테넌트 볼륨(164TB)** 이 목록으로 보였다. VM 안의 Pod 격리와 스토리지 **머신 단위 인가**가 같이 무너진 사례 — CVE 아님, IMDS 토큰 강제·`.env` 금지·클라이언트 측 암호화·볼륨 수명, 하부 공급사 격리 모델 확인 | `RUNPOD` | [KR](68_runpod_gpu_container_escape_dec2026/README.md) · [EN](68_runpod_gpu_container_escape_dec2026/README_en.md) |
 | External Secrets Operator CVE-2026-130877 (2026-12-12) | OLMv0 역할 집계(`CVE-2026-133354`)의 ESO 경로 — 네임스페이스 `edit`이 SecretStore를 만들 수 있고, `auth.kubernetes`의 두 참조를 비우면 컨트롤러 SA 토큰이 공격자 `server`로 나간다. 토큰은 전 클러스터 Secret·`serviceaccounts/token` 권한으로 cluster-admin까지. 고정 버전 없음, serviceAccountRef 명시 + VAP Audit→Deny + OLMConfig | `EXTSECRET` | [KR](67_external_secrets_operator_cve_2026_130877_dec2026/README.md) · [EN](67_external_secrets_operator_cve_2026_130877_dec2026/README_en.md) |
 | Fortinet·Palo Alto 방화벽 관리장비 동시 KEV (CVE-2026-147577 · CVE-2026-0342, 2026-12-10) | 같은 날 두 권고, 다음 날 KEV 동시 등재. FortiManager·FortiAnalyzer 7.6.8·8.0.1~8.0.2는 인증 없이 관리자 명령이 실행되고(9.6, 가상 패치 없음, 7.6.9·8.0.3) 흔적은 `/tmp/a_auth_keys.bak`. PAN-OS는 SAML 프로필이 활성 서비스에 붙은 PA·VM·Panorama만 대상(8.3)으로 조작된 SAML 응답이 방화벽을 재부팅·유지보수 모드로 보내고 내부 서비스로 요청을 보내게 한다. Cloud NGFW 비영향, 일부 고정 빌드는 12-16 예정 — Threat ID 510056·510059·510060(Captive Portal 제외)과 SAML 교체로 임시 차단 | `FWKEV` | [KR](62_fortinet_panos_kev_dec2026/README.md) · [EN](62_fortinet_panos_kev_dec2026/README_en.md) |
 | Microsoft IIS 연쇄 제로데이 (CVE-2026-105519 · NemesIIS, 2026-12-10) | 12-08 NemesIIS와 12-10 IIS OOB는 별개다 — 전자는 ASP.NET 컴파일 소스 주석에 요청 경로가 그대로 들어가 요청 한 번으로 코드가 실행되고, 후자는 Forms 인증·구성 기반 접근 제한을 쓰는 서버에서 경로 동등성 판정이 어긋나 인증 없이 우회된다. 둘 다 KEV, 3,157대 침해. Windows OOB + .NET Framework를 모두 설치하고 재부팅을 끝낸 뒤 machineKey 로테이션·웹셸(`_vti_*.aspx`) 점검까지 | `IISZERO` | [KR](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README.md) · [EN](60_ms_iis_cve_2026_105519_nemesiis_dec2026/README_en.md) |
@@ -226,6 +228,13 @@
 | 2026년 12월 행사 모음 (7곳) | 12월 국내외 보안·클라우드 행사 — 국내 4곳은 서울 오프라인, 해외 3곳은 온라인·현장. 참가비가 공지되지 않은 행사는 '금액 공지 없음'으로 구분, 사전등록 마감일과 공식 링크 | `DEC2026` | [KR](december-2026-events/README.md) · [EN](december-2026-events/README_en.md) |
 
 <a id="quick" name="quick"></a>
+```bash
+# Runpod GPU 컨테이너 탈출 — 파드 IMDS 응답, 공유 볼륨 .env·장기 키, 공유 마운트·LUKS (읽기 전용, 파일 내용 미출력)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/68_runpod_gpu_container_escape_dec2026/check_gpu_pod_isolation.sh
+bash check_gpu_pod_isolation.sh --self-test   # 판정 로직 11건
+bash check_gpu_pod_isolation.sh --dir /workspace
+```
+
 ```bash
 # external-secrets-operator CVE-2026-130877 — ESO CSV·OLMv0 roleAggregation·ambient store·컨트롤러 권한 (읽기 전용)
 curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/67_external_secrets_operator_cve_2026_130877_dec2026/check_eso_cve_2026_130877.sh
