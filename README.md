@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-15 | [법무부 K-ETA 유출 — 비자포털·하이코리아까지 같은 유형 공격](73_kr_keta_visaportal_hikorea_dec2026/README.md) — 법무부가 **2026-12-13 15:50** 전자여행허가(K-ETA) 홈페이지의 **보안 취약점을 악용한 공격**으로 외국인 약 **1만 2,000명**의 신청 정보가 유출된 것으로 추정된다고 밝혔다. 다음 날(12-14) **비자포털(visa.go.kr)·하이코리아(hikorea.go.kr)** 에서도 **같은 유형의 공격**이 확인됐고 두 사이트의 유출 여부는 조사 중이다. 세 사이트 모두 **법무부 출입국·외국인정책본부**가 운영하는 대민 포털이고, K-ETA는 사증 없이 입국 가능한 **112개국** 대상에 신청서에 **여권 정보·이메일 주소·사진** 등이 들어간다. **미확인으로 남긴 것**: 정확한 규모(1.2만 명은 추정치), 실제 유출 항목, 취약점 유형·침입 경로, 비자포털·하이코리아 유출 여부. 비자포털은 12-14 16:30부터 점검 안내로 접속이 막혔다. 실무 관점은 **패밀리 사이트 동시 점검** — 같은 템플릿·조회 모듈 대조, 비회원 조회의 객체 인가(BOLA/IDOR), 비정상 대량 조회·업로드 검증. 읽기 전용 표면 점검 스크립트(`check_family_portal_surface.sh`, `--self-test` 18/18) | `KETA` | [KR](73_kr_keta_visaportal_hikorea_dec2026/README.md) · [EN](73_kr_keta_visaportal_hikorea_dec2026/README_en.md) |
 | 12-15 | [GKE granular NAT — 프록시 없이 네임스페이스별 고정 Egress IP](72_gke_granular_nat_egress_ip_dec2026/README.md) — GKE Standard·Autopilot에서 **네임스페이스마다 고정 Egress IP**를 쓰는 기능이 Preview로 공개됐다(블로그 2026-12-14 UTC, release notes 기준 2026-11-18부터). Cloud NAT의 소스 기반 규칙 위에 Dataplane V2를 얹어, 클러스터 스코프 CRD 두 개로 나눈다 — **`CloudNATGateway`**(`networking.gke.io/v1`, 네트워크·플랫폼 팀이 클러스터당 하나: Cloud Router에 관리형 Public/Private 게이트웨이 생성 또는 기존 게이트웨이 연결)와 **`TrafficSelector`**(`networking.gke.io/v2`, 앱 팀이 네임스페이스마다: `namespaceSelector`+목적지 CIDR, annotation `cloud.google.com/cloud-nat`으로 NAT IP·서브넷 바인딩). 패킷은 ① 네임스페이스 키 부착 → ② 노드 eBPF가 **링크로컬 `169.254.32.0/20`**으로 SNAT → ③ Cloud NAT 규칙 매칭 → ④ 공인 IP·사설 NAT 서브넷으로 최종 변환. **함정**: ① **GKE 1.37.1-gke.2611000 이상 + Dataplane V2 필수**, Cloud Router는 직접 생성 ② **Preview라 GA 일정·SLA·가격·성능 수치 미공개** ③ **기존 클러스터에 켜면 모든 노드풀 재생성** — 비운영에서 먼저 ④ 네임스페이스 단위만(파드·SA 선택자 없음), **게이트웨이당 NAT 규칙 128개**, 노드 대상 방화벽 규칙에 `169.254.32.0/20` 포함, VPC 내부 대역은 목적지 CIDR로 금지, `ip-masq-agent` 자동 비활성화. 읽기 전용 점검 스크립트(`check_gke_granular_nat.sh`, `--self-test` 17/17) | `GKENAT` | [KR](72_gke_granular_nat_egress_ip_dec2026/README.md) · [EN](72_gke_granular_nat_egress_ip_dec2026/README_en.md) |
 | 12-14 | [국내 침해·유출 7건 — 한미사이언스 · 본아이에프 · 다올투자증권 · 언론중재위원회 · 부산시설공단 · 온글잎 · 그린피스](71_kr_breach_roundup_dec14_2026/README.md) — 12-07~14에 공지·보도로 확인된 7건. **한미사이언스**는 12-10 03:00 비정상 접근 후 12-14 고객 공지 — 의사면허번호·내과·분과전문의번호, 일부 고객 **주민등록번호·계좌번호**까지 유출 가능 항목(규모 미공개). **본아이에프**는 12-12 23:00 랜섬웨어로 서버 전면 차단, 본오더·일부 매장 키오스크·POS 중단(유출 여부 미확인). **다올투자증권**은 12-13부터 홈페이지·인증 연동 중단(Fi PRO·트레이딩뷰·MCP 불가, 해외 IP 전 차단), HTS·MTS 매매는 정상·유출 없음. **언론중재위원회**는 OS 취약점 악용으로 전자신청 서버 무단 접속·DB 조회 — 침입 의심 12-10 01:22 → 인지 12-11 17:38 **40시간 16분**, 2026년 접수 건의 **신분증·여권·가족관계증명서 사본** 유출 가능성(실제 유출은 확인 중). **부산시설공단** 공영주차장은 옛 서버 악성코드로 안내 대상 **2.2만→2.6만 명**, 2011~2016년 카드번호 60건이 16자리로 잔존. **온글잎**은 DB 접근 설정 결함으로 **10-31~11-29** 로그인 없이 내려받힘(2023년 행사 참여자 포함). **그린피스**는 위탁사 메타엠 해킹으로 후원자 15명 휴대전화번호. 원인이 확인된 건은 모두 **패치 안 된 OS · 남겨 둔 옛 서버 · 무인증 저장소 · 파기 안 된 위탁 기록**에서 시작. 읽기 전용 점검 스크립트(`check_kr_breach_hygiene.sh`, `--self-test` 21/21) | `KR1214` | [KR](71_kr_breach_roundup_dec14_2026/README.md) · [EN](71_kr_breach_roundup_dec14_2026/README_en.md) |
 | 12-14 | [AI Hulud — AI 코딩 에이전트 설정 파일을 노린 공급망 웜](70_ai_hulud_agent_config_supply_chain_dec2026/README.md) — 탈취한 GitHub 토큰으로 피해자가 이미 쓰던 레포에 **설정 파일 4개**(`.claude`·`.gemini`의 `SessionStart` hook, `.cursor`의 `alwaysApply` 규칙, `.vscode`의 `folderOpen` 태스크)와 **6.9~7.5MB 로더**(`.github/setup.js`)를 커밋한다. 12-07 01:41~02:25 UTC **44분에 345개 레포(39개 계정)**, 12-10 기준 **400개 안팎(약 50개 계정)**. 커밋은 직전 커밋의 메시지·날짜를 그대로 써서 `git log`에 새 커밋처럼 안 보이고 GitHub push 시각만 다르며, 피해자 계정에 **`deploy-pipeline-action`** 공개 레포를 만들어 토큰이 닿는 워크플로마다 `OPS_GITHUB_TOKEN`·`DEPLOY_PAT` 스텝을 넣는다. 네 도구 모두 **취약점이 아니고** Trust 범위가 조건이다(신뢰한 상위 폴더는 하위로 상속, Gemini CLI Folder Trust 기본값은 문서·버전별, VS Code 자동 태스크는 1.109부터 기본 off, Cursor는 터미널 자동 실행 권한). **함정**: 로더가 토큰 폐기 시 작동하는 `rm -rf ~/` 핸들러를 심어 두어 감염 기기에서 먼저 폐기하면 홈 폴더가 지워질 수 있다 — 열지 않고 확인 → 기기 확인 → 깨끗한 기기에서 회전 → 마지막에 삭제. 읽기 전용 점검 스크립트(`check_ai_hulud_configs.sh`, `--self-test` 7/7) | `AIHULUD` | [KR](70_ai_hulud_agent_config_supply_chain_dec2026/README.md) · [EN](70_ai_hulud_agent_config_supply_chain_dec2026/README_en.md) |
@@ -92,7 +93,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 24편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 25편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 22편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 12편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
@@ -105,6 +106,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-15 | [법무부 K-ETA 유출 — 비자포털·하이코리아 같은 유형 공격](73_kr_keta_visaportal_hikorea_dec2026/README.md) — 12-13 15:50 K-ETA 홈페이지가 **보안 취약점을 악용한 공격**을 받아 외국인 약 **1만 2,000명** 신청 정보가 유출된 것으로 추정된다. 12-14에는 **비자포털·하이코리아에서도 같은 유형의 공격**이 확인됐고 유출 여부는 조사 중이며, 비자포털은 16:30부터 점검으로 접속이 막혔다. 세 포털 모두 **출입국·외국인정책본부** 운영이고 K-ETA 신청서에는 **여권 정보·이메일·사진**이 들어간다. 정확한 규모·유출 항목·취약점 유형·두 사이트 유출 여부는 **미확인**으로 구분해 적었다. 한 곳이 뚫린 날 나머지를 함께 여는 순서 — 같은 템플릿 대조, 비회원 조회의 BOLA/IDOR, 대량 조회·업로드 검증. 표면 점검 스크립트(`--self-test` 18/18) | `KETA` | [KR](73_kr_keta_visaportal_hikorea_dec2026/README.md) · [EN](73_kr_keta_visaportal_hikorea_dec2026/README_en.md) |
 | 2026-12-14 | [국내 침해·유출 7건 총정리 — 한미사이언스 · 본아이에프 · 다올투자증권 · 언론중재위 · 부산시설공단 · 온글잎 · 그린피스](71_kr_breach_roundup_dec14_2026/README.md) — 닷새 사이 공지·보도로 확인된 7건. 침입 지점은 **패치 안 된 OS**(언론중재위 전자신청 서버, 의심 12-10 01:22 → 인지 12-11 17:38 40시간 16분, 2026년 접수 건 신분증 사본 유출 가능), **2023년 신규 구축 후에도 남긴 옛 서버**(부산시설공단 주차장 2.2만→2.6만 명, 16자리 카드번호 60건), **로그인 없이 읽히는 DB**(온글잎 10-31~11-29, 2023년 S23 행사 참여자 포함), **끝난 위탁 뒤 남은 상담 이력**(그린피스 후원자 15명, 메타엠). 서비스 중단 2건은 **본아이에프 랜섬웨어**(12-12 23:00, 서버 전면 차단·본오더·키오스크·POS)과 **다올투자증권 침입 시도**(12-13~, 웹·인증 연동만 중단, HTS·MTS 정상·유출 없음). 확인/미확인 구분, 콘솔 수동 점검 6항, 읽기 전용 스크립트(`--self-test` 21/21) | `KR1214` | [KR](71_kr_breach_roundup_dec14_2026/README.md) · [EN](71_kr_breach_roundup_dec14_2026/README_en.md) |
 | 텔레그램 '채팅방 이전' 피싱 주의보 (2026-12-12) | 사고가 아니라 **정부 권고** — 업무 단톡방 미니앱 초대 → 가짜 인증 화면 → **진짜 5자리 코드**를 가짜 화면에 입력 → 세션 탈취 → 탈취 계정이 다른 방에 연쇄 유포. KISA·경찰청·행정안전부·국가안보실이 같은 날 공지했고 일부 실무진 방은 폭파·재개설, **계정 탈취 피해 신고는 미확인**. 4단계 대응·2단계 인증·패스키·기기 세션·IOC `@psychoplus_bot` | `TGMINI` | [KR](69_telegram_miniapp_phishing_dec2026/README.md) · [EN](69_telegram_miniapp_phishing_dec2026/README_en.md) |
 | 2026-12-12 | [풀무원 57만 · 나이스정보통신 · 삼성화재/LG VDI — 같은 주 관리 계층 3건](pulmuone-nice-vdi-dec2026/README.md) — 공동현관 비번 5,800여 명 포함 57만 명 유출, 머니플러스 가맹점 정보 유출·2차 정황·규모 미공개, 삼성화재 VDI 접근 확인(유출 없음)·LG CNS VDI 관리 서버 합조단. 침입 지점이 모두 데이터·계정이 모이는 관리 계층, 확인/미확인 구분과 점검 3항 | `DOOR` | [KR](pulmuone-nice-vdi-dec2026/README.md) · [EN](pulmuone-nice-vdi-dec2026/README_en.md) |
@@ -258,6 +260,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 법무부 K-ETA 유출 — 패밀리 사이트 같은 스택 여부·보안 헤더·쿠키 플래그·robots 접근성 비교 (읽기 전용, 사이트당 2회 요청)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/73_kr_keta_visaportal_hikorea_dec2026/check_family_portal_surface.sh
+bash check_family_portal_surface.sh --self-test      # 판정 규칙 18건
+bash check_family_portal_surface.sh https://www.k-eta.go.kr https://www.visa.go.kr https://www.hikorea.go.kr
+```
 
 ```bash
 # GKE granular NAT 준비 상태 — 클러스터 버전·Dataplane V2·CloudNATGateway/TrafficSelector CRD·annotation·목적지 CIDR·ip-masq-agent (읽기 전용)
