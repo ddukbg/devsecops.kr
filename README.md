@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-14 | [AI Hulud — AI 코딩 에이전트 설정 파일을 노린 공급망 웜](70_ai_hulud_agent_config_supply_chain_dec2026/README.md) — 탈취한 GitHub 토큰으로 피해자가 이미 쓰던 레포에 **설정 파일 4개**(`.claude`·`.gemini`의 `SessionStart` hook, `.cursor`의 `alwaysApply` 규칙, `.vscode`의 `folderOpen` 태스크)와 **6.9~7.5MB 로더**(`.github/setup.js`)를 커밋한다. 12-07 01:41~02:25 UTC **44분에 345개 레포(39개 계정)**, 12-10 기준 **400개 안팎(약 50개 계정)**. 커밋은 직전 커밋의 메시지·날짜를 그대로 써서 `git log`에 새 커밋처럼 안 보이고 GitHub push 시각만 다르며, 피해자 계정에 **`deploy-pipeline-action`** 공개 레포를 만들어 토큰이 닿는 워크플로마다 `OPS_GITHUB_TOKEN`·`DEPLOY_PAT` 스텝을 넣는다. 네 도구 모두 **취약점이 아니고** Trust 범위가 조건이다(신뢰한 상위 폴더는 하위로 상속, Gemini CLI Folder Trust 기본값은 문서·버전별, VS Code 자동 태스크는 1.109부터 기본 off, Cursor는 터미널 자동 실행 권한). **함정**: 로더가 토큰 폐기 시 작동하는 `rm -rf ~/` 핸들러를 심어 두어 감염 기기에서 먼저 폐기하면 홈 폴더가 지워질 수 있다 — 열지 않고 확인 → 기기 확인 → 깨끗한 기기에서 회전 → 마지막에 삭제. 읽기 전용 점검 스크립트(`check_ai_hulud_configs.sh`, `--self-test` 7/7) | `AIHULUD` | [KR](70_ai_hulud_agent_config_supply_chain_dec2026/README.md) · [EN](70_ai_hulud_agent_config_supply_chain_dec2026/README_en.md) |
 | 12-14 | [텔레그램 '채팅방 이전' 가짜 미니앱 피싱 — 진짜 5자리 로그인 코드를 가짜 화면에 입력](69_telegram_miniapp_phishing_dec2026/README.md) — 업무 단톡방의 "채팅방이 이전됩니다" 메시지와 미니앱 초대를 누르면 가짜 인증 화면이 열린다. **전화번호를 넣는 순간 공격자가 실제 로그인을 걸어** 피해자 폰에 **진짜 5자리 코드**가 오고, 그 코드를 가짜 화면에 넣으면 공격자 세션이 열린다. 탈취된 계정(동료 명의)이 같은 메시지를 다른 방에 다시 뿌린다. 2026-12-12 **KISA 보호나라 권고**에 이어 **경찰청·행정안전부·국가안보실**이 내부 공지를 냈고, 일부 실무진 단톡방은 **선제 폭파 후 재개설**됐다(실제 계정 탈취 피해 신고는 **미확인**). KISA 대응조치 4단계, 2단계 인증·패스키·기기 세션, 공개 IOC `@psychoplus_bot`, 초대 링크 판별 읽기 전용 스크립트(`check_telegram_invite_links.sh`, `--self-test` 12/12) | `TGMINI` | [KR](69_telegram_miniapp_phishing_dec2026/README.md) · [EN](69_telegram_miniapp_phishing_dec2026/README_en.md) |
 | 12-14 | [Runpod GPU 컨테이너 탈출 — 파드에서 호스트 VM, 테넌트 볼륨 164TB까지](68_runpod_gpu_container_escape_dec2026/README.md) — H100 파드(Docker in QEMU/KVM, OpenStack Nova)에서 호스트 VM의 **메타데이터 서비스가 인증 없이** 응답했고, `cloud-init`에 든 **`ubuntu` 평문 비밀번호·NOPASSWD sudo·`ssh_pwauth: true`** 로 **호스트 VM root**를 얻었다. 호스트에서 공유 **MooseFS** 루트가 보였고 **378TB 중 164TB 사용·테넌트 볼륨 826개**가 목록으로 노출됐다(연구팀은 `.env` 등 **파일명만** 확인, 내용 미열람). 같은 호스트에서 **인접 GPU 노드·DC 관리망**, **Nebula VPN 키·AWS 키·Datadog 키·VictoriaMetrics 자격증명**, **잔여 이미지 86개(451GB)·overlay2 1,792개(1.4TB)** 도 확인됐다. **CVE 아님**(배포 설정·머신 단위 스토리지 인가 결함). Runpod은 9-19 제보 **1시간 내 차단**·9-28 추가 통제, 12-13 공지로 **EUR-IS-3 한 곳·플릿 0.4%**·90일 로그 연구팀 외 사용 없음, 상세는 12-23 예정. IMDS 차단·`.env` 금지·클라이언트 측 암호화·볼륨 수명 점검, 읽기 전용 스크립트(`check_gpu_pod_isolation.sh`, `--self-test` 11/11) | `RUNPOD` | [KR](68_runpod_gpu_container_escape_dec2026/README.md) · [EN](68_runpod_gpu_container_escape_dec2026/README_en.md) |
 | 12-13 | [나이스정보통신 '머니플러스' 1·2차 해킹 & 국내 PG 4사 연쇄 침해 (2026-12)](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) — 11월 웰컴페이먼츠(가맹점 관리자 웹 1,326명·빌링키 포함, 카드번호·CVC 미유출)·NHN KCP(대고객 조회서비스 매출전표 160건)·KIS정보통신(VAN 업무지원 웹 UBMS·셈플러스 862건)에 이어, 12-10 대형 PG사 **나이스정보통신** '머니플러스' 가맹점 정보 유출 및 12-11 추가 방어 중 2차 유출 정황 포착(머니플러스·API·단말기 출고·병원 매입정산 외부 접속 임시 차단, 금융위·금감원 신고, 구체적 유출 항목·건수 및 4개 사 연관성은 조사 중 미확인). 외부 가맹점 포털·정산 API IP 화이트리스트·MFA, PG API 키/웹훅 HMAC·발신 IP 검증, WAF 다중 IP 봇 Rate-Limit 및 킬스위치 읽기 전용 점검 스크립트(`check_pg_portal_api_hygiene.sh`) | `PG보안` | [KR](reel_21_kr_nice_pg_chain_breach_dec2026/README.md) · [EN](reel_21_kr_nice_pg_chain_breach_dec2026/README_en.md) |
@@ -91,7 +92,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 24편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 22편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 11편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 12편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -167,6 +168,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| AI Hulud — AI 에이전트 설정 파일 공급망 웜 (AIR Research Lab, 2026-12-10) | 코드 패키지가 아니라 **에이전트 설정 파일**을 오염시킨다 — 탈취 토큰으로 피해자 레포에 `.claude`·`.gemini` `SessionStart` hook, `.cursor` `alwaysApply` 규칙, `.vscode/tasks.json`과 6.9~7.5MB `.github/setup.js`를 커밋하고, 커밋 메시지·날짜를 직전 것과 같게 위장한다. 12-07 44분에 345개 레포(39개 계정), 12-10 400개 안팎(약 50개 계정). 계정마다 `deploy-pipeline-action`(424B)을 만들어 토큰이 닿는 워크플로에 `OPS_GITHUB_TOKEN`·`DEPLOY_PAT` 스텝을 넣고, `Trigger CI` 커밋으로 push를 만들어 **클릭 없이** 실행시킨다. 로더는 Bun을 `~/.cheopis/bun`에 받아 GitHub·클라우드·npm·Docker·SSH·브라우저·지갑·Claude Code 파일을 모으고, 토큰 폐기 시 `rm -rf ~/`가 작동하는 감시 장치를 심는다 — 열지 않고 확인 → `~/.cheopis` 확인 → 깨끗한 기기에서 회전 → 마지막에 삭제 | `AIHULUD` | [KR](70_ai_hulud_agent_config_supply_chain_dec2026/README.md) · [EN](70_ai_hulud_agent_config_supply_chain_dec2026/README_en.md) |
 | Docker Engine 29.10.2 · BuildKit v0.35.2 (2026-12-10) | BuildKit 0.35.1 이하가 대상 — 캐시 키가 커밋 해시뿐이라 악성 Git 서버가 태그와 다른 커밋을 보고하면 다른 소스가 그 커밋 키로 캐시되고(6.7), 악성 클라이언트는 상태 디렉터리 밖에 데몬 권한으로 쓰며(8.5), 프런트엔드·빌드 스텝이 데몬을 죽이는 4건(각 6.7). `docker`·`buildctl` 일반 사용은 147368 불가, `--output` 비해당, rootless는 권한 축소. 엔진 29.10.2·독립 buildkitd v0.35.2, API 노출 축소, 캐시 정리 | `BUILDKIT` | [KR](66_docker_buildkit_v0_35_2_dec2026/README.md) · [EN](66_docker_buildkit_v0_35_2_dec2026/README_en.md) |
 | HashiCorp HCP Terraform 비인가 접근 · 전면 중단 (HCSEC-2026-64, 2026-12-09) | 12-05 CI 침해 공지 나흘 뒤 같은 공지에 HCP Terraform 침해가 추가되고 서비스가 멈췄다 — 12-11 08:00 KST까지 31시간째 전면 장애, 업데이트 1건. 셀프호스팅 제품은 범위 밖이지만 state·변수·토큰이 모인 SaaS가 멈추면 인프라 변경 권한도 함께 멈춘다. 복구 전에 state·변수·variable set 자격증명 목록과 토큰 소유자, DPC IAM 역할·신뢰 정책, 클라우드 감사 로그를 확인하고 lock 파일 고정·자동 업그레이드 중지 | `HCPTF` | [KR](61_hcp_terraform_breach_suspension_dec2026/README.md) · [EN](61_hcp_terraform_breach_suspension_dec2026/README_en.md) |
 | GitHub `gh secure` — 리포 보안 설정 5개 일괄 · Actions 로그 시크릿 스캐닝 GA (2026-12-08) | 공개 리포 + admin이면 `gh secure --yes` 두 줄로 브랜치 보호·PVR·시크릿 스캐닝+push 보호·Dependabot·CodeQL 활성화(설정만 변경). Actions 로그 스캐닝은 **실행 완료 후** `location:actions-logs` 알림 — Enterprise Cloud + SP/GHAS 전용, 기본 OFF, 과거 로그·범용 패턴 제외, 유형별 10건 상한 | `GHSECURE` | [KR](github-gh-secure-actions-log-scanning-2026-12/README.md) · [EN](github-gh-secure-actions-log-scanning-2026-12/README_en.md) |
@@ -252,6 +254,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# AI Hulud 에이전트 설정 파일 공급망 웜 — 설정 파일이 로더를 부르는지·1MB 넘는 setup.js·deploy-pipeline-action·IoC 해시·~/.cheopis (읽기 전용, 대상 저장소에 쓰지 않음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/70_ai_hulud_agent_config_supply_chain_dec2026/check_ai_hulud_configs.sh
+bash check_ai_hulud_configs.sh --self-test      # 탐지 규칙 7건
+bash check_ai_hulud_configs.sh --path /path/to/repo --host
+```
 
 ```bash
 # 텔레그램 '채팅방 이전' 피싱 — 방에 올라온 링크가 공식 도메인인지·미니앱 파라미터·유사 도메인·단축 URL 판정 (읽기 전용, 네트워크 요청 없음)
