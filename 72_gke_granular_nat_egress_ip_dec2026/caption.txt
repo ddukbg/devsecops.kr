@@ -1,0 +1,9 @@
+GKE granular NAT가 Preview로 나왔습니다. 네임스페이스마다 고정 Egress IP를 줄 수 있어, PG·파트너 방화벽 allowlist용 프록시 함대가 필요 없어집니다.
+
+CRD 두 개로 역할을 나눕니다. CloudNATGateway는 네트워크 팀이 클러스터당 하나, TrafficSelector는 앱 팀이 네임스페이스마다 만듭니다. annotation에 NAT IP나 사설 서브넷을 묶으면 Dataplane V2가 파드 트래픽을 그 게이트웨이로 보냅니다.
+
+조건은 GKE 1.37.1 이상에 Dataplane V2입니다. Preview라 GA 일정·SLA·가격은 미공개이고, 기존 클러스터에 켜면 모든 노드풀이 다시 만들어져 워크로드가 끊길 수 있습니다. 비운영 클러스터에서 먼저 확인해 보세요.
+
+정리본과 점검 스크립트는 댓글에 GKENAT 남겨주시면 DM으로 보내드립니다.
+
+#devsecops #devsecopskr #GKE #Kubernetes #CloudNAT
