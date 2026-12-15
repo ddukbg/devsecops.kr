@@ -155,7 +155,7 @@ Practically: **patching and eviction are different incidents**. After 12-08, che
 
 ## 6. Three checks for today
 
-1. **Third-party accounts and API keys** — list every external system that can query your customer data (payment provider, cloud, HQ membership) and its credentials, and know what stops when you cut it. Three of the four Korean cases ran through this path (APEXX, uCloud, GMP).
+1. **Third-party accounts and API keys** — list every external system that can query your customer data (payment provider, cloud, HQ membership) and its credentials, and know what stops when you cut it. Three of the cases in this note ran through this path (APEXX, uCloud, GMP); among the four Korean ones it was Jeju City Gas (outsourced server operator) and Snow Peak (Japanese headquarters).
 2. **Edge-filter bypass traces** — look in WAF, proxy and API-gateway logs for abnormal bulk queries and for **requests that were not blocked**. If search conditions are not logged, scoping after an incident is impossible (Snow Peak).
 3. **Access that survives the patch** — on IIS, handle shell files, **machineKey and session-key rotation**, and application-pool least privilege together. With ASP.NET flaws, existing shells and stolen keys keep working after the patch.
 
