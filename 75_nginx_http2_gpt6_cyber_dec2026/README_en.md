@@ -93,6 +93,11 @@ bash check_nginx_http2_backport.sh --self-test  # exercise the decision logic
 - **Privilege scope** — execution is with the `nginx` **worker** privileges; master/root escalation has not been established.
 - **Confirmed vs not** — confirmed: OpenAI's every-run result in its controlled environment, Rapid7's PoC against 1.31.8 (about 2.5 minutes), F5's statement that in-the-wild reports exist but are unsubstantiated. Not confirmed: independent third-party reproduction, real samples in the wild, CISA KEV listing.
 
+## Related coverage
+
+- E-Daily, "A hidden nginx web-server hole missed for 11 years, found by a Korean AI" (2026-11-19) — https://im.newspic.kr/vc3ARKj
+  - [Notice] Newspic Partners affiliate link; clicking may earn a commission.
+
 ## Links
 
 - OpenAI, "Dynamic Weird Machine Programming" (Dave Aitel, 2026-12-15) — https://openai.com/index/dynamic-weird-machine-programming/

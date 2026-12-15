@@ -93,6 +93,11 @@ bash check_nginx_http2_backport.sh --self-test # 판정 로직 자체 시험
 - **권한 범위** — 실행은 `nginx` **워커 프로세스 권한**입니다. master·root 권한 상승은 확인되지 않았습니다.
 - **확인/미확인** — 확인: OpenAI 통제 환경 매 실행 성공, Rapid7 PoC(1.31.8, 약 2분 30초), F5의 "야생 악용 보도 인지" 성명. 미확인: 제3자 독립 검증, 실제 야생 악용 표본, CISA KEV 등재.
 
+## 관련 기사
+
+- 이데일리, 「11년간 숨은 웹서버 'nginx' 보안 구멍…韓 AI가 찾았다」 (2026-11-19) — https://im.newspic.kr/vc3ARKj
+  - [안내] 뉴스픽 파트너스 활동으로 링크 클릭 시 일정액의 수수료를 제공받을 수 있습니다.
+
 ## 참고 링크
 
 - OpenAI, 「Dynamic Weird Machine Programming」 (Dave Aitel, 2026-12-15) — https://openai.com/index/dynamic-weird-machine-programming/
