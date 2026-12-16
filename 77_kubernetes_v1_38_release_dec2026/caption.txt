@@ -1,0 +1,9 @@
+쿠버네티스 v1.38이 12월 16일(UTC) 릴리스 예정입니다. 최신 태그는 v1.38.0-rc.1이라 rc.1 기준으로 정리했습니다. 개선 69개 중 Stable 12개입니다.
+
+실무에 바로 닿는 건 넷입니다. Pod 단위 자원 예산과 재시작 없는 리사이즈, GPU를 파티션으로 나누는 DRA, informer 첫 목록을 스트림으로 받는 WatchList, kubectl WebSocket과 kuberc v1이 Stable입니다.
+
+올리기 전에 볼 것도 있습니다. kubelet의 cgroupDriver 필드는 거부되고 cgroup driver는 런타임이 CRI RuntimeConfig로 보고해야 합니다. cgroup v1 노드는 failCgroupV1: false 없이는 뜨지 않습니다.
+
+댓글에 K8S138 남겨 주시면 점검 스크립트와 정리본을 DM으로 보내드립니다.
+
+#devsecops #devsecopskr #Kubernetes #K8s138 #DevOps

@@ -1,0 +1,5 @@
+쿠버네티스 v1.38 정식 릴리스가 오늘(12월 16일 UTC) 예정입니다. 다만 지금 올라와 있는 최신 태그는 v1.38.0-rc.1이에요. 그래서 이번 정리는 rc.1과 릴리스 공지 원고를 기준으로 했습니다. 규모는 개선 69개, 그중 Stable 12개입니다.
+---
+실무에서 바로 닿는 Stable부터 보면요. 컨테이너마다 적던 자원을 Pod 단위 예산 하나로 바꾸고 재시작 없이 조정할 수 있어요. GPU는 한 장을 통째로 잡지 않고 파티션 단위로 나눠 쓰는 DRA가 Stable이 됩니다. informer 첫 목록을 LIST 대신 watch 스트림으로 받는 WatchList, kubectl exec·attach·cp·port-forward의 WebSocket 고정, kuberc v1도 함께 올라옵니다.
+---
+업그레이드할 때 걸리는 지점은 세 가지예요. kubelet이 이제 cgroupDriver 필드를 받지 않고, cgroup driver는 컨테이너 런타임이 CRI RuntimeConfig로 보고해야 합니다. 그래서 런타임이 kubelet보다 먼저 떠 있어야 하고요. cgroup v1 노드는 failCgroupV1: false 없이는 kubelet이 뜨지 않습니다. TokenReview·SubjectAccessReview 요청이 웹훅에 전달되지 않는 점도 같이 보세요. 점검 스크립트와 국·영문 정리본은 프로필 GitHub의 77_kubernetes_v1_38_release_dec2026 폴더에 있습니다.
