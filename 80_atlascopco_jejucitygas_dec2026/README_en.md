@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-Two incidents from the same week in December 2026. Swedish industrial equipment maker **Atlas Copco Group** said on **14 December** that it had detected an ongoing cyber security incident and was **temporarily disconnecting internet-facing applications**. The same week, **Jeju City Gas** in Korea found that a **server it outsourced to an external operator** had been hit by ransomware on the night of **10 December**, with customer names, dates of birth and direct-debit bank account numbers among the records that may have been exposed. What the two have in common is where they started: not the core plant or internal network, but the systems left connected to the outside.
+Two incidents from the same week in December 2026. Swedish industrial equipment maker **Atlas Copco Group** said on **14 December** that it had detected an ongoing cyber security incident and was **temporarily disconnecting internet-facing applications**. The same week, **Jeju City Gas** in Korea found that a **server it outsourced to an external operator** had been hit by ransomware on the night of **10 December**, with customer names, dates of birth and direct-debit bank account numbers among the records that may have been exposed. In both cases the first thing the company touched was not the core plant or internal network but the systems left connected to the outside.
 
 Companion write-up for Instagram cardnews No. 80. Comment `ATLASJEJU` on the post and we DM you this document and the check script.
 
