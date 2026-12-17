@@ -152,4 +152,10 @@ bash check_bank_edge_auth_hygiene.sh --dir . --quiet    # FAIL/WARN 만
 - iinfo 금융권 유출 일지(2026-12-14 갱신) — https://blog.iinfo.kr/finance/financial-sector-data-breach-2026/
 - 털리미 금융 업종 사건 목록(2026-12-17 기준) — https://teollimi.com/industry/finance
 
+## 10. 참고 기사 (뉴스픽 파트너스)
+
+- 연합뉴스, 「우리은행도 AI 해킹피해…개인정보 1만4천건 유출(종합)」, 2026-12-17 13:05 — https://im.newspic.kr/cnY1mje
+
+[안내] 뉴스픽 파트너스 활동으로 링크 클릭 시 일정액의 수수료를 제공받을 수 있습니다.
+
 보도·공지 기준 정리이며, 소속 조직의 판단은 해당 기관의 보안 정책을 따르세요.

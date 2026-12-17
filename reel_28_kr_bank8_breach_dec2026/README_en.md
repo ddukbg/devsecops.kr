@@ -141,4 +141,10 @@ Self-test result: `self-test: 26 passed, 0 failed` (run 2026-12-17).
 - iinfo financial-sector breach log (updated 2026-12-14) — https://blog.iinfo.kr/finance/financial-sector-data-breach-2026/
 - Teollimi finance incident list (data as of 2026-12-17) — https://teollimi.com/industry/finance
 
+## 10. Related article (Newspic Partners)
+
+- Yonhap News, "Woori Bank hit by AI-driven breach; 14,175 records leaked", 2026-12-17 13:05 KST — https://im.newspic.kr/cnY1mje
+
+[Notice] Newspic Partners affiliate link; clicking may earn a commission.
+
 Compiled from press reporting and company notices. Operational decisions should follow your own organisation's security policy.
