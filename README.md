@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-17 | [2026 랜섬웨어 트렌드 — AI 에이전트 · 57초 · 이중 갈취](79_ransomware_trend_agentic_dec2026/README.md) — 2026년 11월 전 세계 랜섬웨어 공격 주장이 **1,123건**(전년 동월 대비 +54%, 역대 최대)이고, 9월 등장한 AI 조직 **n0n** 이 두 달 만에 점유율 **10.5%** 로 1위다(Check Point Research). n0n은 150+ LLM에 걸친 코딩 에이전트로 스크립트 829개를 만들었고 API 비용 7,216달러로 93개 기업에 2억 8,370만 달러를 요구했다(SOCRadar). **NemesIIS(CVE-2026-142748)** 패치 다음 날 대량 악용이 시작돼 연결 **57초** 만에 Weaxor가 232개 파일을 `.ROX`로 암호화하고 11초 뒤 441개로 늘었다(ThreatDown EDR). 첫 악용 4시간 25분 뒤 ARTEX 스타일 배포 66개 조직(Bitdefender). 안랩은 최근 1년 DLS 게시 **9,471건**(+43.8%), 제조·산업 1,396건 4년 연속 1위, 2027 키워드 **AGENT**를 제시했다. 국내는 KISA 상반기 신고 **145건**(+76.8%), 한국 표적 조직 11→24개이며 12월 LG에너지솔루션·병·의원 136곳(NightSpire, EMR 유지보수 업체 경유)·제주도시가스·본그룹·인천공항보안 위탁 ERP가 같은 경로로 뚫렸다. 실무 4축: 시간 단위 패치, 위탁·외주 계정 분리·MFA, 운영망 분리 불변 백업, 암호화 전 대량 조회·반출·AI 세션 로그 탐지. 읽기 전용 점검 스크립트 `check_ransomware_readiness.sh`(`--self-test` 28/28) | `RANSOM26` | [KR](79_ransomware_trend_agentic_dec2026/README.md) · [EN](79_ransomware_trend_agentic_dec2026/README_en.md) |
 | 12-17 | [아트라스콥코 사이버 사고 · 제주도시가스 랜섬웨어 — 본체가 아니라 외부 연동 접점이 뚫린 두 사고](80_atlascopco_jejucitygas_dec2026/README.md) — 스웨덴 산업장비 기업 **아트라스콥코**가 **12-14 07:00 CET** 그룹 안의 진행 중인 사이버 사고를 감지하고 **인터넷에서 접근되는 애플리케이션 연결을 일시 차단**한 뒤 관계 당국에 통보했다(원인·공격자·유출 여부·복구 일정 미공개). 반도체 진공펌프·가스처리장치의 **에드워드**와 **CSK** 를 산하에 두고, 에드워드는 천안·아산에서 생산해 삼성전자·SK하이닉스·인텔·마이크론·TSMC에 공급하며 **장비 데이터를 24시간 모니터링**하고 고객 운영시스템·공정관리 SW와 연동한다(SMARTLINK). 12-09에는 부산 **노바센**(직원 약 40명) 인수를 완료했다. 같은 주 **제주도시가스**는 **12-10 22시경 외부 인프라 연동 정보시스템**이 랜섬웨어로 뚫려 **위탁 서버 운영업체가 먼저 발견**했고, 회사는 12-11 비정상 접근을 확인해 공격 IP 차단·감염 시스템 격리, 개인정보보호위원회·KISA 신고, 12-14 고객 문자를 마쳤다. 유출 **가능** 항목은 성명·생년월일·연락처·주소·이메일·고객번호, 자동이체 은행명·계좌번호·예금주, 사용량·결제기록이며 **규모는 미공개**(기술적 한계로 고객별 특정 불가). 팹 설비가 내부망에 있어도 **외부 노출 앱·위탁 서버·해외 관계사 공유 데이터**가 공격 표면으로 남는다는 점이 두 사고의 공통점이다. 실무 3항: 외부 노출 앱·원격 유지보수 접점 목록, 협력사·해외 관계사 공유 범위·권한 최소화, 감지 시 차단·무결성 검증·재개 런북. 읽기 전용 점검 스크립트 `check_supplychain_ransomware_hygiene.sh`(`--self-test` 19/19) | `ATLASJEJU` | [KR](80_atlascopco_jejucitygas_dec2026/README.md) · [EN](80_atlascopco_jejucitygas_dec2026/README_en.md) |
 | 12-16 | [Oracle24Shell (CVE-2026-127507) — Oracle Database XML DB 인증 전 RCE, 24년 만에 패치](78_oracle24shell_cve_2026_127507_dec2026/README.md) — Oracle Database **기본 설정**에서 DB 계정·비밀번호 없이 원격 명령 실행이 가능한 취약점(**CVSS 3.1 9.8**, CWE-191)이다. 한국 티오리의 자율형 AI 보안 플랫폼 **Xint** 연구팀(윤태식)이 발견해 ZDI(`ZDI-26-1268`)로 제보했고, Oracle이 **2026-12-15(UTC)** 12월 CSPU로 패치했다. 2002년 **9.2.0.1**부터 **23.26.3.0.0**(Free 포함)까지 약 24년간 존재했다. XDB 워커가 HTTP `Authorization` 헤더를 자격증명 검증 **전에** `qmhParseAuth`로 파싱하고, `Authorization: aws ":credential`처럼 여는 따옴표 뒤 콜론이 바로 오면 username 길이 `-1` → 16비트 **`0xffff`** 언더플로 → `username[0xffff]`에 NUL 1바이트 OOB 쓰기(약 64KiB) → 요청 객체 stream 포인터 → `qmh_error` 콜백 → `system()`으로 **`oracle` 계정 권한** 명령 실행. 별도 웹 포트 없이 기본 **TCP/1521** 리스너에 `(PRESENTATION=HTTP)(SERVICE_NAME=<DB이름>XDB)`(Free 기본 `FREEXDB`)로 도달하며 **DB 이름만** 있으면 된다(9.2·10.2는 TCP/8080 XDB HTTP/WebDAV 기본 노출). 영향 `19.3–19.32`·`21.3–21.24`·`23.4.0–23.26.3`, 고정 `19.33+`·`23.26.4+`·21c 12월 CSPU(MOS Doc ID `CPU465`). 같은 CSPU에 `CVE-2026-127506`(9.9)·`CVE-2026-127508`(7.1). 2026-12-16 기준 **야생 악용 미확인**·CISA KEV 미등재·익스플로잇 코드 미공개(write-up·데모만). 취약 코드가 로그인 전에 실행돼 DB 로그인 기록에 남지 않으므로 TCP/1521 연결·호스트 프로세스 로그를 보고, 즉시 불가 시 TCP/1521 신뢰 클라이언트 제한 + 미사용 `(PRESENTATION=HTTP)` XDB 경로 차단(WAF는 1521 트래픽을 못 볼 수 있음). 읽기 전용 점검 스크립트(`check_oracle24shell.sh`, `--self-test` 18/18) | `ORACLE24` | [KR](78_oracle24shell_cve_2026_127507_dec2026/README.md) · [EN](78_oracle24shell_cve_2026_127507_dec2026/README_en.md) |
 | 12-16 | [국내 침해·유출 3건 — 온통대전 카드정보 12,259건 · 스마일게이트 6,953건 · 본그룹·인천공항 자회사 랜섬웨어](reel_27_kr_breach_trio_dec16_2026/README.md) — **나이스정보통신** 지역사랑상품권은 12-12 22:00경 **AI 활용 공격으로 추정되는 비정상 접근**으로 해당 계정·경로를 차단했고, 디지털 포렌식 결과 **내부 서버에 카드정보 압축파일이 잔존**했다. 7개 지자체 **13,516건** 중 온통대전 **12,259건**(카드번호만 11,931 · 번호+유효기간 286 · CVC 42), 번호+유효기간·CVC 328명 카드 재발급 권고, 12-16 10시부터 앱 조회, 희망자 보상보험 1년. 김제사랑상품권 18건은 카드 일시정지. 외부 전송 흔적·금융피해는 미확인. **스마일게이트**는 12-13 외부인 비인가 내부 시스템 접근으로 이메일·회원번호 **6,953건** 유출(입점사·회원 계정·고객센터 이용자 이메일, 결제정보·주민등록번호 제외), 공격 IP 차단·해외 로그인 차단·비밀번호 변경 권고. **본그룹**(본죽·본도시락)은 12-12 23:01 랜섬웨어 → **24분 뒤** 관제업체 통보로 인지해 접속 차단, 고객 성명·생년월일·ID·휴대전화·이메일·주소와 임직원 암호화 주민번호 유출 가능성, 본오더·일부 매장 키오스크·POS 장애. **인천공항보안**은 12-10 22:00 더존비즈온 위탁 **ERP AP 서버** 랜섬웨어(DB 미감염, 논리 연동으로 유출 가능성 선제 안내), **인천공항시설관리**는 11-20 **백업서버** 침해로 암호화 데이터 반출 정황 — 두 사고 연관성 미확인, 공항 운영·여객 정보와 무관 입장. 실무 3항: 대행사·위탁 ERP·결제망 분리와 **압축·대량 조회 탐지**, 계정 최소권한·MFA, 격리·카드 정지·조회 창구 오픈 런북. 읽기 전용 점검 스크립트 `check_thirdparty_erp_hygiene.sh`(`--self-test` 18/18) | `KR1216` | [KR](reel_27_kr_breach_trio_dec16_2026/README.md) · [EN](reel_27_kr_breach_trio_dec16_2026/README_en.md) |
@@ -104,7 +105,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 26편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 23편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 12편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 21편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -241,6 +242,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026 랜섬웨어 트렌드 — AI 에이전트 · 57초 · 이중 갈취 (2026-12-17) | 2026-11 공격 주장 **1,123건**(+54%, 역대 최대), AI 조직 **n0n** 10.5% 1위 — **NemesIIS(CVE-2026-142748)** 연결 57초 만에 Weaxor가 232개 파일 암호화(11초 뒤 441개), 첫 악용 4시간 25분 뒤 ARTEX 스타일 배포 66개 조직. 안랩 DLS 9,471건(+43.8%)·제조 1,396건 4년 연속 1위·2027 키워드 AGENT, 국내 상반기 145건(+76.8%)·병·의원 136곳 NightSpire. 방어 4축(시간 단위 패치·위탁 계정·불변 백업·암호화 전 탐지), 읽기 전용 점검 스크립트(`--self-test` 28/28) | `RANSOM26` | [KR](79_ransomware_trend_agentic_dec2026/README.md) · [EN](79_ransomware_trend_agentic_dec2026/README_en.md) |
 | 구글 나노바나나 3 (Nano Banana 3) | 레이어 분리·객체 단위 편집·투명 배경 PNG·편집 가능한 SVG — `gemini-nano-banana-3` API 값과 함정(SynthID·C2PA 자동 삽입, 8K는 API 업스케일, 제품별 제공 범위) | `NANOBANANA` | [KR](nano-banana-3/README.md) · [EN](nano-banana-3/README_en.md) |
 | PDF 비식별화 | 검은 네모는 삭제가 아니다 — 판결문 10건 230명분 개인정보가 복원된 이유, 메타데이터 제거와 CI 추출 게이트 | `PDF` | [KR](pdf-redaction-ci/README.md) · [EN](pdf-redaction-ci/README_en.md) |
 
@@ -274,6 +276,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 2026 랜섬웨어 대비 4축 — 자동 업데이트·SSH/MFA·NOPASSWD sudo·노출 포트·원격지원 도구·백업·EDR·auditd execve (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/79_ransomware_trend_agentic_dec2026/check_ransomware_readiness.sh
+bash check_ransomware_readiness.sh --self-test      # 판정 규칙 28건
+bash check_ransomware_readiness.sh                   # 이 호스트 점검 (--json, --root, --ss-file, --ps-file)
+```
 
 ```bash
 # 아트라스콥코·제주도시가스 유형(외부 연동·위탁·원격 유지보수) — 원격 관리 포트·원격 지원 도구·sshd 기본값·외부 전송 cron·전체 공개 NFS·백업 흔적 (읽기 전용)
