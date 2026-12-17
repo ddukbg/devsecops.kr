@@ -1,0 +1,7 @@
+PHP가 12월 17일에 지원 중인 5개 브랜치를 한 번에 패치했어요. 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1이고 CRITICAL 4건은 모두 CVSS 9.2예요.
+
+조건은 기본 설정이 아니에요. Apache mod_php로 돌릴 때 두 건, 레거시 멀티바이트 로캘에서 한 건, opcache.jit를 켠 서버에서 한 건이에요. PHP-FPM만 쓰고 JIT를 꺼 둔 구성은 이 네 건에 들어가지 않아요.
+
+한국어 서버라면 문자셋을 먼저 보세요. Windows 더블바이트 코드페이지 949(CP949)에서 mail() 5번째 인자나 escapeshellcmd()로 명령이 실행될 수 있어요. PHP와 셸을 C나 UTF-8로 맞추고 mail.force_extra_parameters를 고정하면 이 경로는 막혀요.
+
+PHP 8.2는 12월 31일로 보안 지원이 끝나요. 이번이 마지막 업스트림 보안 릴리즈예요. 상세 정리본과 점검 스크립트는 프로필의 GitHub 링크, 81_php_critical_security_release_dec2026 폴더에 올려 뒀어요.
