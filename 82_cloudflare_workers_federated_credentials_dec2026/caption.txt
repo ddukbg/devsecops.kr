@@ -1,0 +1,9 @@
+Cloudflare Workers가 12월 16일 오픈 베타로 내놓은 federated_credentials 바인딩입니다. AWS·Google Cloud·Anthropic·OpenAI 호출에 API 키를 넣지 않고, OIDC JWT와 교환된 단기 토큰도 Worker 메모리 밖에서 다룹니다.
+
+기존 OIDC는 정적 키를 없앴지만 JWT와 단기 자격증명이 메모리에 남아 로그·SSRF·의존성 탈취에 노출됩니다. 새 바인딩은 env.<BINDING>.fetch()만 노출하고 서명·교환·캐싱은 런타임이 맡습니다.
+
+신뢰 정책은 /federated issuer만 허용하고 sub는 worker:<WORKER_ID> 정확 일치로 걸어야 합니다. 배포 권한자가 oidc_tokens로 토큰을 꺼내는 우회를 막습니다.
+
+댓글에 CFOIDC 남겨 주시면 신뢰 정책 예시·점검 스크립트·정리본을 DM으로 보내드립니다.
+
+#devsecops #devsecopskr #Cloudflare #OIDC #클라우드보안

@@ -1,0 +1,5 @@
+Cloudflare Workers가 12월 16일 오픈 베타로 OIDC 바인딩 두 개를 내놨어요. federated_credentials와 oidc_tokens입니다. AWS·Google Cloud·Anthropic·OpenAI를 호출할 때 API 키를 Worker 시크릿에 넣지 않아도 돼요.
+---
+핵심은 OIDC JWT도, 교환된 프로바이더 자격증명도 Worker 메모리에 들어오지 않는다는 점이에요. env.<바인딩>.fetch()만 노출하고 5분짜리 OIDC JWT 서명, 자격증명 교환, 캐싱, AWS SigV4 요청 서명은 Worker 밖 런타임이 맡아요. 302 리다이렉트는 manual로 막고, 호출자가 넣은 Authorization 헤더도 지워요.
+---
+신뢰 정책은 /federated issuer만 허용해야 해요. oidc_tokens의 getToken()은 계정 루트 issuer를 쓰기 때문에, 루트까지 신뢰하면 배포 권한자가 바인딩을 추가해 JWT를 꺼낼 수 있어요. sub는 worker:<WORKER_ID>로 정확히 일치시키고 와일드카드는 쓰지 마세요. 베타에서 로컬 서명기는 없어서 Preview에 별도 신뢰 정책을 두고 테스트합니다. 국문·영문 정리본과 신뢰 정책 예시, 읽기 전용 점검 스크립트는 프로필 GitHub의 82_cloudflare_workers_federated_credentials_dec2026 폴더에 있어요.
