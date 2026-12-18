@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-19 | [Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) — 리눅스 커널 kTLS의 `sk_msg` 링 버퍼에서 `splice()` 후 `send()` 복사 커서가 빈 슬롯에 남아 한 바퀴 돌면 읽기 전용 파일의 페이지 캐시를 덮어쓴다. 커널 **4.20(2018)~7.3.8**·RHEL 8 4.18 백포트, CVSS 3.1 **7.8**, 공개 PoC로 `/bin/su` 34바이트 덮어쓰기 → root(6.5+ 1초 결정론, 구커널 레이스). Ubuntu 22.04·24.04 기본 Docker → 호스트 root 확인, SELinux enforcing도 미차단. 업스트림 12-14(`6.1.195`·`6.6.165`·`6.12.122`·`6.18.68`·`7.3.9`)·Debian·AlmaLinux 패치, **Ubuntu·RHEL 미패치(12-19)**. 임시 완화는 `install tls /bin/false`+모듈 제거, **NIC 본딩 서버는 네트워크 단절 주의**. `check_dirty_wrap.sh`(`--self-test` 37/37) | `DIRTYWRAP` |
 | 12-18 | [GPT-6.3 Astra 실전 사용 사례 & 공식 데모 영상 5종 (2026-12-11 공개)](83_gpt63_astra_use_cases_dec2026/README.md) — 영상 픽셀을 뽑는 Sora류 모델이 아니라, 소리(전사 없이 토큰)·영상(프레임 묶음 인코딩)을 네이티브로 읽고 코드로 렌더링하는 모델이다. 공식 데모: AI 생성 테니스 랠리에서 소리로 **타격 18회·바운스 17회**를 잡아 3D 궤적 복원, 3D Rear Bracket→**2D 기술 도면**(치수·공차, 단면 D-D), **8층 PCB**(프로세서+LPDDR4) 배치·라우팅, 플렉시블 회로 CAD(`F248.idx`·`F248.brd`), OpenAI **60초 런칭 영상(Sutro Baths)**. 공개 재현 프롬프트 4종(테니스 3D 궤적·3D→2D 도면·멜로디 뮤직비디오 컷·인터뷰 음성·표정 스트레스 신호)과 읽기 전용 가드레일 점검 스크립트 `check_astra_prompt_guardrails.sh`(`--self-test` 34/34). 지속 모드 토큰 **44.6k→83.5k**(약 1.9배), 경고 미준수 **17.4%→29.3%**, 사이버 Critical(Chrome 렌더러 ACE 90%) | `ASTRAUSE` | [KR](83_gpt63_astra_use_cases_dec2026/README.md) · [EN](83_gpt63_astra_use_cases_dec2026/README_en.md) |
 | 12-18 | [상상인플러스저축은행 — 통장 비밀번호 4자리 유출 (2026-12-18)](reel_30_kr_sangsangin_plus_pin_dec2026/README.md) — 2026-12-18 상상인플러스저축은행이 고객에게 성명·사용자 ID·계좌번호·**통장 비밀번호(4자리)** 가 외부로 유출됐거나 유출됐을 가능성을 확인했다고 개별 안내했다. 11-30 그룹웨어 모바일 전자결재시스템 해킹 공지 때는 "뱅킹과 분리돼 금융거래 인증정보는 유출되지 않았다"고 했지만, **금융보안원 검증 과정에서 12-16 추가 유출이 확인**되며 뒤집혔다. 유출 규모·인원·최초 침투 경로는 미공개이고 공격 대상 보도도 갈린다(자체 앱 '크크크' — 연합·SBS·MBC / 11-30 전자결재 검증 과정 — ZDNet·뉴시스). 쟁점은 4자리 PIN이 유출 대상에 포함된 것: **전자금융감독규정 제34조의3 제1항**은 이용자 비밀번호를 암호화 저장하고 조회할 수 없도록 규정한다. 평문·복호화 가능 저장 또는 0000~9999의 약한 강도 가능성이 거론되고(추정), 금감원·개인정보위가 암호화 적정성을 점검할 전망이다. 4자리 PIN은 고유 솔트 + 서버·KMS/HSM 페퍼, 로그·전자결재·이관 DB 평문 잔존 차단, 초기 공지 전 포렌식 완결이 실무 3원칙. 고객은 SB톡톡에서 통장 비밀번호 변경(크크크 앱 일시 중단), 홈페이지 고객센터 '개인(신용)정보 유출 조회'. 저축은행권 7번째. 읽기 전용 점검 스크립트 `check_pin_storage_hygiene.sh`(`--self-test` 14/14) | `PIN4` | [KR](reel_30_kr_sangsangin_plus_pin_dec2026/README.md) · [EN](reel_30_kr_sangsangin_plus_pin_dec2026/README_en.md) |
 | 12-18 | [Cloudflare Workers OIDC 바인딩 — `federated_credentials`로 Worker 메모리에서 토큰 빼기 (2026-12-16 오픈 베타)](82_cloudflare_workers_federated_credentials_dec2026/README.md) — Cloudflare가 2026-12-16 오픈 베타로 내놓은 Workers용 OIDC 바인딩 두 개다. `federated_credentials`는 `env.<BINDING>.fetch()`만 노출하고 OIDC JWT 서명(5분·ES256)·프로바이더 자격증명 교환·캐싱·요청 서명(AWS SigV4, GCP·Anthropic·OpenAI `Authorization`)을 Worker 격리 메모리 밖 런타임에서 처리한다. 내장 프로바이더는 **AWS·Google Cloud·Anthropic·OpenAI** 4곳. 정적 키만 지우는 표준 OIDC는 서명된 JWT와 교환된 단기 자격증명이 앱 메모리에 남아 로그 실수·SSRF·302 재전송·오염된 npm 의존성으로 새며, 새 바인딩은 요청 전 대상 검증(비-HTTPS·커스텀 포트·userinfo·허용목록 밖·STS 같은 발급 엔드포인트 거부), `redirect: "manual"` 고정, 호출자 인증 헤더 제거, Worker 버전별 격리 캐시(401·60초 후 폐기)를 강제한다. **신뢰 정책은 `/federated` issuer만** 신뢰하고 `sub`를 `worker:<WORKER_ID>` `StringEquals`로 정확히 고정해야 한다 — 계정 루트 issuer까지 신뢰하면 배포 권한자가 `oidc_tokens` 바인딩을 붙여 `getToken()`으로 토큰을 꺼낼 수 있다. 베타 제약: AWS Presigned URL·SigV4a·China/GovCloud·역할 체이닝 불가(STS 세션 15분), 로컬 서명기 없음(Wrangler 4.173.1 원격 바인딩 미지원), Version URL·Workers for Platforms dispatch namespace 미지원. 가격·플랜 한도는 문서에 없음(미확인). 읽기 전용 점검 스크립트 `check_cf_oidc_trust.sh`(`--self-test` 38/38) | `CFOIDC` | [KR](82_cloudflare_workers_federated_credentials_dec2026/README.md) · [EN](82_cloudflare_workers_federated_credentials_dec2026/README_en.md) |
@@ -109,7 +110,7 @@
 ## 컬렉션 바로가기
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 26편
-- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 24편
+- [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 12편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
@@ -121,6 +122,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출 (2026-12-16 공개) | `splice()`는 파일 페이지 캐시를 참조만 하고, 다음 `send()` 복사 커서가 빈 슬롯에서 `sk_msg` 링을 한 바퀴 돌아 읽기 전용 파일 메모리를 덮어쓴다 — 4.20~7.3.8·6.5+ 1초 결정론, Ubuntu 22.04/24.04는 기본 Docker→호스트 root, SELinux 미차단 | `DIRTYWRAP` | [KR](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) · [EN](84_linux_dirty_wrap_cve_2026_145930_dec2026/README_en.md) |
 | 12-17 | [아트라스콥코 사이버 사고 · 제주도시가스 랜섬웨어 — 본체가 아니라 외부 연동 접점이 뚫린 두 사고](80_atlascopco_jejucitygas_dec2026/README.md) — 스웨덴 산업장비 기업 **아트라스콥코**가 **12-14 07:00 CET** 그룹 안의 진행 중인 사이버 사고를 감지하고 **인터넷에서 접근되는 애플리케이션 연결을 일시 차단**한 뒤 관계 당국에 통보했다(원인·공격자·유출 여부·복구 일정 미공개). 반도체 진공펌프·가스처리장치의 **에드워드**와 **CSK** 를 산하에 두고, 에드워드는 천안·아산에서 생산해 삼성전자·SK하이닉스·인텔·마이크론·TSMC에 공급하며 **장비 데이터를 24시간 모니터링**하고 고객 운영시스템·공정관리 SW와 연동한다(SMARTLINK). 12-09에는 부산 **노바센**(직원 약 40명) 인수를 완료했다. 같은 주 **제주도시가스**는 **12-10 22시경 외부 인프라 연동 정보시스템**이 랜섬웨어로 뚫려 **위탁 서버 운영업체가 먼저 발견**했고, 회사는 12-11 비정상 접근을 확인해 공격 IP 차단·감염 시스템 격리, 개인정보보호위원회·KISA 신고, 12-14 고객 문자를 마쳤다. 유출 **가능** 항목은 성명·생년월일·연락처·주소·이메일·고객번호, 자동이체 은행명·계좌번호·예금주, 사용량·결제기록이며 **규모는 미공개**(기술적 한계로 고객별 특정 불가). 팹 설비가 내부망에 있어도 **외부 노출 앱·위탁 서버·해외 관계사 공유 데이터**가 공격 표면으로 남는다는 점이 두 사고의 공통점이다. 실무 3항: 외부 노출 앱·원격 유지보수 접점 목록, 협력사·해외 관계사 공유 범위·권한 최소화, 감지 시 차단·무결성 검증·재개 런북. 읽기 전용 점검 스크립트 `check_supplychain_ransomware_hygiene.sh`(`--self-test` 19/19) | `ATLASJEJU` | [KR](80_atlascopco_jejucitygas_dec2026/README.md) · [EN](80_atlascopco_jejucitygas_dec2026/README_en.md) |
 | 2026-12-15 | [법무부 K-ETA 유출 — 비자포털·하이코리아 같은 유형 공격](73_kr_keta_visaportal_hikorea_dec2026/README.md) — 12-13 15:50 K-ETA 홈페이지가 **보안 취약점을 악용한 공격**을 받아 외국인 약 **1만 2,000명** 신청 정보가 유출된 것으로 추정된다. 12-14에는 **비자포털·하이코리아에서도 같은 유형의 공격**이 확인됐고 유출 여부는 조사 중이며, 비자포털은 16:30부터 점검으로 접속이 막혔다. 세 포털 모두 **출입국·외국인정책본부** 운영이고 K-ETA 신청서에는 **여권 정보·이메일·사진**이 들어간다. 정확한 규모·유출 항목·취약점 유형·두 사이트 유출 여부는 **미확인**으로 구분해 적었다. 한 곳이 뚫린 날 나머지를 함께 여는 순서 — 같은 템플릿 대조, 비회원 조회의 BOLA/IDOR, 대량 조회·업로드 검증. 표면 점검 스크립트(`--self-test` 18/18) | `KETA` | [KR](73_kr_keta_visaportal_hikorea_dec2026/README.md) · [EN](73_kr_keta_visaportal_hikorea_dec2026/README_en.md) |
 | 2026-12-14 | [국내 침해·유출 7건 총정리 — 한미사이언스 · 본아이에프 · 다올투자증권 · 언론중재위 · 부산시설공단 · 온글잎 · 그린피스](71_kr_breach_roundup_dec14_2026/README.md) — 닷새 사이 공지·보도로 확인된 7건. 침입 지점은 **패치 안 된 OS**(언론중재위 전자신청 서버, 의심 12-10 01:22 → 인지 12-11 17:38 40시간 16분, 2026년 접수 건 신분증 사본 유출 가능), **2023년 신규 구축 후에도 남긴 옛 서버**(부산시설공단 주차장 2.2만→2.6만 명, 16자리 카드번호 60건), **로그인 없이 읽히는 DB**(온글잎 10-31~11-29, 2023년 S23 행사 참여자 포함), **끝난 위탁 뒤 남은 상담 이력**(그린피스 후원자 15명, 메타엠). 서비스 중단 2건은 **본아이에프 랜섬웨어**(12-12 23:00, 서버 전면 차단·본오더·키오스크·POS)과 **다올투자증권 침입 시도**(12-13~, 웹·인증 연동만 중단, HTS·MTS 정상·유출 없음). 확인/미확인 구분, 콘솔 수동 점검 6항, 읽기 전용 스크립트(`--self-test` 21/21) | `KR1214` | [KR](71_kr_breach_roundup_dec14_2026/README.md) · [EN](71_kr_breach_roundup_dec14_2026/README_en.md) |
@@ -286,6 +288,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Linux Dirty Wrap (CVE-2026-145930) — 커널 판정·tls/bonding 로드·install tls /bin/false·본딩 NIC·CONFIG_TLS (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/84_linux_dirty_wrap_cve_2026_145930_dec2026/check_dirty_wrap.sh
+bash check_dirty_wrap.sh --self-test      # 판정 규칙 37건
+bash check_dirty_wrap.sh                   # 이 호스트 점검 (--json)
+```
 
 ```bash
 # GPT-6.3 Astra 프롬프트 가드레일 — 입력·출력·분석 우선·자기 검수·작업 경계 5항과 위험 지시 (읽기 전용)
