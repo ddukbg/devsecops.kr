@@ -224,6 +224,9 @@ bash check_astra_prompt_guardrails.sh --strict --json ./my_prompt.md
 - ANTM analysis (44.6k→83.5k tokens): `https://www.antm.ai/articles/gpt-6-3-astra-launch-benchmarks-cost-per-task-persistent-mode-system-card-read`
 - The New Stack: `https://thenewstack.io/astra-ignores-stop-warnings/`
 
+- Today Korea, "OpenAI releases GPT-6.3 — complex tasks run for up to 24 hours" (2026-12-13) — Newspic Partners: https://im.newspic.kr/3lf6Xk6
+  - [Notice] Newspic Partners affiliate link; clicking may earn a commission.
+
 ### Left unverified
 
 - Real-world latency/cost of video analysis, and Korea availability timing (audio/video understanding rolls out gradually across ChatGPT, Codex and the Responses API).

@@ -229,6 +229,9 @@ bash check_astra_prompt_guardrails.sh --strict --json ./my_prompt.md
 - ANTM 분석(토큰 44.6k→83.5k): `https://www.antm.ai/articles/gpt-6-3-astra-launch-benchmarks-cost-per-task-persistent-mode-system-card-read`
 - The New Stack: `https://thenewstack.io/astra-ignores-stop-warnings/`
 
+- 투데이코리아, 「오픈AI, GPT-6.3 공개···복잡한 작업 최대 24시간 수행」 (2026-12-13) — 뉴스픽 파트너스: https://im.newspic.kr/3lf6Xk6
+  - [안내] 뉴스픽 파트너스 활동으로 링크 클릭 시 일정액의 수수료를 제공받을 수 있습니다.
+
 ### 미확인·주의로 남긴 것
 
 - 영상 분석의 실제 지연·비용과 국내 이용 가능 시점(오디오·영상 이해는 ChatGPT·Codex·Responses API로 점진 개방)은 문서에 수치가 없습니다.
