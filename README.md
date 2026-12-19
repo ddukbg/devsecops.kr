@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-20 | [Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) — AI 코딩 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리다. 검색·목록·태그의 `Security metadata` 탭에서 서명·SBOM·provenance를 보여주지만 **Docker는 게시자가 붙인 값을 표시만 하고 유효성을 검증하지 않는다**(공식 문서 “doesn't verify that a signature is valid or check who signed it”). 이미지·태그·검색 페이지는 SSR로 전환. **Sandbox Kits**는 에이전트·도구·접근 정책을 OCI 이미지로 묶은 새 콘텐츠이고 11월 `Launch` 버튼으로 Docker Agentic Platform 클라우드 샌드박스를 즉시 실행(12-20 검색 867개, Cloud 134개), 커뮤니티 킷은 CVE-2026-136998(0.55.0 수정)처럼 업데이트 시 자격증명 주입 도메인이 바뀌는 위험이 있다. CI는 GitHub Actions **OIDC** 단기 토큰(Team/Business/DHI/DSOS, GitHub만, `docker/login-action` v4.5.0+), 조직은 `Disable public repositories`·`Namespace access control`(Business)로 통제. 읽기 전용 `check_docker_supply_chain.sh`(`--self-test` 29/29) | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
 | 12-19 | [가짜 면접 코딩 과제 — 1Password 24분 침해 · 바이낸스 CITA Lab 8.5조 탈취](85_fake_interview_coding_trap_dec2026/README.md) — 가짜 리크루터의 "라이브 코딩 과제" 저장소를 개발자 PC에서 실행한 두 사고다. 1Password는 11/14 개인 PC 악성코드가 열려 있던 SSH 연결로 사내 Linux 기기(보안 툴 일부 미설치)에 들어가 GitHub CLI OAuth 토큰을 빼갔고, 미보호 브랜치 `audit-*` 워크플로로 GitHub App 개인키 3개를 얻은 뒤 `release/2026.11.19.dump-git` 태그로 **PR 리뷰 없이 운영 백엔드에 배포해 24분 만에 롤백**했다. 미국(`1Password.com`) 일부 회원 레코드 유출(볼트 데이터·Secret Key·`.ca`/`.eu` 미유출). 바이낸스는 북한 TraderTraitor의 가짜 스타트업 **CITA Lab** 면접 과제 → 업무 PC 악성코드 → 사내 AI 코딩 도구 → 지갑팀 2명 → **10/29 1시간 안에 $6.3B(약 8.5조 원)**. 읽기 전용 `check_dev_release_isolation.sh`(`--self-test` 23/23) | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | 12-19 | [Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) — 리눅스 커널 kTLS의 `sk_msg` 링 버퍼에서 `splice()` 후 `send()` 복사 커서가 빈 슬롯에 남아 한 바퀴 돌면 읽기 전용 파일의 페이지 캐시를 덮어쓴다. 커널 **4.20(2018)~7.3.8**·RHEL 8 4.18 백포트, CVSS 3.1 **7.8**, 공개 PoC로 `/bin/su` 34바이트 덮어쓰기 → root(6.5+ 1초 결정론, 구커널 레이스). Ubuntu 22.04·24.04 기본 Docker → 호스트 root 확인, SELinux enforcing도 미차단. 업스트림 12-14(`6.1.195`·`6.6.165`·`6.12.122`·`6.18.68`·`7.3.9`)·Debian·AlmaLinux 패치, **Ubuntu·RHEL 미패치(12-19)**. 임시 완화는 `install tls /bin/false`+모듈 제거, **NIC 본딩 서버는 네트워크 단절 주의**. `check_dirty_wrap.sh`(`--self-test` 37/37) | `DIRTYWRAP` |
 | 12-18 | [GPT-6.3 Astra 실전 사용 사례 & 공식 데모 영상 5종 (2026-12-11 공개)](83_gpt63_astra_use_cases_dec2026/README.md) — 영상 픽셀을 뽑는 Sora류 모델이 아니라, 소리(전사 없이 토큰)·영상(프레임 묶음 인코딩)을 네이티브로 읽고 코드로 렌더링하는 모델이다. 공식 데모: AI 생성 테니스 랠리에서 소리로 **타격 18회·바운스 17회**를 잡아 3D 궤적 복원, 3D Rear Bracket→**2D 기술 도면**(치수·공차, 단면 D-D), **8층 PCB**(프로세서+LPDDR4) 배치·라우팅, 플렉시블 회로 CAD(`F248.idx`·`F248.brd`), OpenAI **60초 런칭 영상(Sutro Baths)**. 공개 재현 프롬프트 4종(테니스 3D 궤적·3D→2D 도면·멜로디 뮤직비디오 컷·인터뷰 음성·표정 스트레스 신호)과 읽기 전용 가드레일 점검 스크립트 `check_astra_prompt_guardrails.sh`(`--self-test` 34/34). 지속 모드 토큰 **44.6k→83.5k**(약 1.9배), 경고 미준수 **17.4%→29.3%**, 사이버 Critical(Chrome 렌더러 ACE 90%) | `ASTRAUSE` | [KR](83_gpt63_astra_use_cases_dec2026/README.md) · [EN](83_gpt63_astra_use_cases_dec2026/README_en.md) |
@@ -112,7 +113,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 26편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 13편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 14편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -196,6 +197,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC (2026-12-18 공개) | AI 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리. `Security metadata` 탭의 서명·SBOM·provenance는 **표시만 하고 Docker가 검증하지 않음** → `cosign verify`를 다이제스트로 강제. Sandbox Kits(867개, Cloud 134개)와 11월 `Launch` 버튼, 커뮤니티 킷 주의(CVE-2026-136998은 0.55.0에서 수정). GitHub Actions OIDC 단기 토큰(Team/Business/DHI/DSOS, GitHub만, login-action v4.5.0+), `Disable public repositories`·`Namespace access control` | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
 | 가짜 면접 코딩 과제 — 1Password 24분 · 바이낸스 CITA Lab 8.5조 (2026-12-17~19 공개) | 가짜 리크루터의 라이브 코딩 과제 저장소가 개인 PC를 감염 → SSH 연결·OAuth 토큰·GitHub App 개인키 3개·`release/...` 태그 자동 배포로 운영 24분 라이브(미국 회원 일부 레코드 유출), 바이낸스는 사내 AI 코딩 도구를 타고 지갑팀 2명 → 1시간 안에 $6.3B. 개인 PC↔사내 원격 연결 차단, 태그 Ruleset·PR 승인·Environment 시크릿, 외부 과제 일회용 환경 실행 | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | PHP 2026-12-17 보안 릴리즈 — CRITICAL 4건 (8.2.37~8.6.1) | 지원 5개 브랜치 동시 패치, CRITICAL 4건 모두 **CVSS 9.2** — 조건은 Apache mod_php(2건)·레거시 멀티바이트 로캘(1건)·`opcache.jit` 활성(1건). PHP-FPM·CGI는 mod_php 2건 비해당, **PHP 8.2는 12-31 지원 종료**(이번이 마지막 업스트림 보안 릴리즈) | `PHPSEC` | [KR](81_php_critical_security_release_dec2026/README.md) · [EN](81_php_critical_security_release_dec2026/README_en.md) |
 | bex-co/bex 공급망 침해 — 공개 Actions 빌드 로그 반출 (Socket·StepSecurity, 2026-12-15) | 서명·리뷰 없는 커밋 7개가 `main`에 직접 들어가 CI 스크립트 3곳에 시크릿 수집 훅을 심고, 저장소 자체 로그 필터에 허용 4줄을 추가해 **공개 빌드 로그를 반출 통로**로 썼다(외부 연결 0, gzip+Base64라 GitHub 시크릿 마스킹 무력화, 워크플로 4건 약 26만 자). 방어점은 PR 리뷰·커밋 서명 강제, OIDC 단기 토큰 + Environment 승인 게이트, `EXFILB64::`·장문 Base64 탐지와 로그 필터 수정 알림 | `BEXLOG` | [KR](76_bex_github_actions_log_exfil_dec2026/README.md) · [EN](76_bex_github_actions_log_exfil_dec2026/README_en.md) |
@@ -290,6 +292,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Docker Hub 2026 — 워크플로 Docker 로그인(PAT vs OIDC)·cosign verify·다이제스트 고정·:latest·sbx 바인딩 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/86_dockerhub_2026_supply_chain_oidc_dec2026/check_docker_supply_chain.sh
+bash check_docker_supply_chain.sh --self-test      # 자체 점검 29건
+bash check_docker_supply_chain.sh --dir .           # 이 저장소 점검 (--json)
+```
 
 ```bash
 # 가짜 면접 코딩 과제 — SSH 설정·개인키 노출, 워크플로 태그 배포·시크릿·pull_request_target (읽기 전용)

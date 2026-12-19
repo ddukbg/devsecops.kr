@@ -1,0 +1,5 @@
+Docker Hub 2026에서 눈에 띄는 변화는 AI 에이전트가 이미지를 고르는 시대에 맞춘 보안 메타데이터 표시와 샌드박스 킷이에요. 이제 검색 결과와 태그 페이지의 Security metadata 탭에서 서명·SBOM·빌드 provenance를 바로 볼 수 있는데, Docker는 게시자가 붙인 값을 그대로 표시할 뿐 서명이 유효한지 검증하지는 않아요. Hub 화면 배너에도 displayed as-is, not verified by Docker라고 적혀 있습니다.
+
+그래서 실제 검증은 cosign verify로 따로 해야 해요. CI에서는 GitHub Actions OIDC로 실행마다 발급되는 단기 토큰을 쓰고, 조직 설정에서 개인 네임스페이스 push와 public 리포 생성을 막을 수 있어요. Sandbox Kits는 에이전트·도구·접근 정책을 OCI 이미지 하나로 묶은 새 콘텐츠로, 11월에 붙은 Launch 버튼으로 Hub에서 바로 클라우드 샌드박스를 띄울 수 있어요. 오늘 검색 기준 867개, 클라우드 실행은 134개입니다.
+
+커뮤니티 킷은 Docker Verified 밖이라 업데이트 이력과 자격증명 주입 도메인, 네트워크 허용 목록을 직접 확인하는 게 좋아요. 지난달에는 승인된 서드파티 킷 업데이트가 API 키 목적지를 바꿔 유출하는 CVE-2026-136998(0.55.0에서 수정)도 있었습니다. 정리본과 점검 명령은 프로필 GitHub의 86_dockerhub_2026_supply_chain_oidc_dec2026 폴더에 올려 뒀어요.
