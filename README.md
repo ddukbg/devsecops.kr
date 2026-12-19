@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-19 | [가짜 면접 코딩 과제 — 1Password 24분 침해 · 바이낸스 CITA Lab 8.5조 탈취](85_fake_interview_coding_trap_dec2026/README.md) — 가짜 리크루터의 "라이브 코딩 과제" 저장소를 개발자 PC에서 실행한 두 사고다. 1Password는 11/14 개인 PC 악성코드가 열려 있던 SSH 연결로 사내 Linux 기기(보안 툴 일부 미설치)에 들어가 GitHub CLI OAuth 토큰을 빼갔고, 미보호 브랜치 `audit-*` 워크플로로 GitHub App 개인키 3개를 얻은 뒤 `release/2026.11.19.dump-git` 태그로 **PR 리뷰 없이 운영 백엔드에 배포해 24분 만에 롤백**했다. 미국(`1Password.com`) 일부 회원 레코드 유출(볼트 데이터·Secret Key·`.ca`/`.eu` 미유출). 바이낸스는 북한 TraderTraitor의 가짜 스타트업 **CITA Lab** 면접 과제 → 업무 PC 악성코드 → 사내 AI 코딩 도구 → 지갑팀 2명 → **10/29 1시간 안에 $6.3B(약 8.5조 원)**. 읽기 전용 `check_dev_release_isolation.sh`(`--self-test` 23/23) | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | 12-19 | [Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) — 리눅스 커널 kTLS의 `sk_msg` 링 버퍼에서 `splice()` 후 `send()` 복사 커서가 빈 슬롯에 남아 한 바퀴 돌면 읽기 전용 파일의 페이지 캐시를 덮어쓴다. 커널 **4.20(2018)~7.3.8**·RHEL 8 4.18 백포트, CVSS 3.1 **7.8**, 공개 PoC로 `/bin/su` 34바이트 덮어쓰기 → root(6.5+ 1초 결정론, 구커널 레이스). Ubuntu 22.04·24.04 기본 Docker → 호스트 root 확인, SELinux enforcing도 미차단. 업스트림 12-14(`6.1.195`·`6.6.165`·`6.12.122`·`6.18.68`·`7.3.9`)·Debian·AlmaLinux 패치, **Ubuntu·RHEL 미패치(12-19)**. 임시 완화는 `install tls /bin/false`+모듈 제거, **NIC 본딩 서버는 네트워크 단절 주의**. `check_dirty_wrap.sh`(`--self-test` 37/37) | `DIRTYWRAP` |
 | 12-18 | [GPT-6.3 Astra 실전 사용 사례 & 공식 데모 영상 5종 (2026-12-11 공개)](83_gpt63_astra_use_cases_dec2026/README.md) — 영상 픽셀을 뽑는 Sora류 모델이 아니라, 소리(전사 없이 토큰)·영상(프레임 묶음 인코딩)을 네이티브로 읽고 코드로 렌더링하는 모델이다. 공식 데모: AI 생성 테니스 랠리에서 소리로 **타격 18회·바운스 17회**를 잡아 3D 궤적 복원, 3D Rear Bracket→**2D 기술 도면**(치수·공차, 단면 D-D), **8층 PCB**(프로세서+LPDDR4) 배치·라우팅, 플렉시블 회로 CAD(`F248.idx`·`F248.brd`), OpenAI **60초 런칭 영상(Sutro Baths)**. 공개 재현 프롬프트 4종(테니스 3D 궤적·3D→2D 도면·멜로디 뮤직비디오 컷·인터뷰 음성·표정 스트레스 신호)과 읽기 전용 가드레일 점검 스크립트 `check_astra_prompt_guardrails.sh`(`--self-test` 34/34). 지속 모드 토큰 **44.6k→83.5k**(약 1.9배), 경고 미준수 **17.4%→29.3%**, 사이버 Critical(Chrome 렌더러 ACE 90%) | `ASTRAUSE` | [KR](83_gpt63_astra_use_cases_dec2026/README.md) · [EN](83_gpt63_astra_use_cases_dec2026/README_en.md) |
 | 12-18 | [상상인플러스저축은행 — 통장 비밀번호 4자리 유출 (2026-12-18)](reel_30_kr_sangsangin_plus_pin_dec2026/README.md) — 2026-12-18 상상인플러스저축은행이 고객에게 성명·사용자 ID·계좌번호·**통장 비밀번호(4자리)** 가 외부로 유출됐거나 유출됐을 가능성을 확인했다고 개별 안내했다. 11-30 그룹웨어 모바일 전자결재시스템 해킹 공지 때는 "뱅킹과 분리돼 금융거래 인증정보는 유출되지 않았다"고 했지만, **금융보안원 검증 과정에서 12-16 추가 유출이 확인**되며 뒤집혔다. 유출 규모·인원·최초 침투 경로는 미공개이고 공격 대상 보도도 갈린다(자체 앱 '크크크' — 연합·SBS·MBC / 11-30 전자결재 검증 과정 — ZDNet·뉴시스). 쟁점은 4자리 PIN이 유출 대상에 포함된 것: **전자금융감독규정 제34조의3 제1항**은 이용자 비밀번호를 암호화 저장하고 조회할 수 없도록 규정한다. 평문·복호화 가능 저장 또는 0000~9999의 약한 강도 가능성이 거론되고(추정), 금감원·개인정보위가 암호화 적정성을 점검할 전망이다. 4자리 PIN은 고유 솔트 + 서버·KMS/HSM 페퍼, 로그·전자결재·이관 DB 평문 잔존 차단, 초기 공지 전 포렌식 완결이 실무 3원칙. 고객은 SB톡톡에서 통장 비밀번호 변경(크크크 앱 일시 중단), 홈페이지 고객센터 '개인(신용)정보 유출 조회'. 저축은행권 7번째. 읽기 전용 점검 스크립트 `check_pin_storage_hygiene.sh`(`--self-test` 14/14) | `PIN4` | [KR](reel_30_kr_sangsangin_plus_pin_dec2026/README.md) · [EN](reel_30_kr_sangsangin_plus_pin_dec2026/README_en.md) |
@@ -111,7 +112,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 26편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 12편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 13편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -195,6 +196,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 가짜 면접 코딩 과제 — 1Password 24분 · 바이낸스 CITA Lab 8.5조 (2026-12-17~19 공개) | 가짜 리크루터의 라이브 코딩 과제 저장소가 개인 PC를 감염 → SSH 연결·OAuth 토큰·GitHub App 개인키 3개·`release/...` 태그 자동 배포로 운영 24분 라이브(미국 회원 일부 레코드 유출), 바이낸스는 사내 AI 코딩 도구를 타고 지갑팀 2명 → 1시간 안에 $6.3B. 개인 PC↔사내 원격 연결 차단, 태그 Ruleset·PR 승인·Environment 시크릿, 외부 과제 일회용 환경 실행 | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | PHP 2026-12-17 보안 릴리즈 — CRITICAL 4건 (8.2.37~8.6.1) | 지원 5개 브랜치 동시 패치, CRITICAL 4건 모두 **CVSS 9.2** — 조건은 Apache mod_php(2건)·레거시 멀티바이트 로캘(1건)·`opcache.jit` 활성(1건). PHP-FPM·CGI는 mod_php 2건 비해당, **PHP 8.2는 12-31 지원 종료**(이번이 마지막 업스트림 보안 릴리즈) | `PHPSEC` | [KR](81_php_critical_security_release_dec2026/README.md) · [EN](81_php_critical_security_release_dec2026/README_en.md) |
 | bex-co/bex 공급망 침해 — 공개 Actions 빌드 로그 반출 (Socket·StepSecurity, 2026-12-15) | 서명·리뷰 없는 커밋 7개가 `main`에 직접 들어가 CI 스크립트 3곳에 시크릿 수집 훅을 심고, 저장소 자체 로그 필터에 허용 4줄을 추가해 **공개 빌드 로그를 반출 통로**로 썼다(외부 연결 0, gzip+Base64라 GitHub 시크릿 마스킹 무력화, 워크플로 4건 약 26만 자). 방어점은 PR 리뷰·커밋 서명 강제, OIDC 단기 토큰 + Environment 승인 게이트, `EXFILB64::`·장문 Base64 탐지와 로그 필터 수정 알림 | `BEXLOG` | [KR](76_bex_github_actions_log_exfil_dec2026/README.md) · [EN](76_bex_github_actions_log_exfil_dec2026/README_en.md) |
 | NGINX HTTP/2 `CVE-2026-123007` · GPT-6 Cyber 실행 중 익스플로잇 (OpenAI, 2026-12-15) | 프록시·웹서버 앞단에서 흔한 **NGINX HTTP/2 흐름 제어 창 오버플로**(`CVE-2026-123007`, CVSS 4.0 9.2). 고부하 서버에서는 정적 익스플로잇이 매번 멈추는데, **GPT-6 Cyber를 실행 루프에 넣자 매 실행 코드 실행**에 성공했다(OS 미제공·AVX-512 무관 판별). 제약은 약 128GB 전송, 300Mbps 미만 실패, CDN HTTP/2 종단 시 재현 불가, 워커 권한까지. **배포판은 `nginx -v`가 아니라 패키지 버전으로 판단**하고 목표는 1.31.11 / 1.30.9 | `NGINXAI` | [KR](75_nginx_http2_gpt6_cyber_dec2026/README.md) · [EN](75_nginx_http2_gpt6_cyber_dec2026/README_en.md) |
@@ -288,6 +290,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 가짜 면접 코딩 과제 — SSH 설정·개인키 노출, 워크플로 태그 배포·시크릿·pull_request_target (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/85_fake_interview_coding_trap_dec2026/check_dev_release_isolation.sh
+bash check_dev_release_isolation.sh --self-test      # 자체 점검 23건
+bash check_dev_release_isolation.sh --dir .           # 이 저장소 점검 (--json)
+```
 
 ```bash
 # Linux Dirty Wrap (CVE-2026-145930) — 커널 판정·tls/bonding 로드·install tls /bin/false·본딩 NIC·CONFIG_TLS (읽기 전용)
