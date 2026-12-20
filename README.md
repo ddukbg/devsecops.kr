@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-21 | [Vite dev 서버 노출(CVE-2026-140097) 악용 백도어 — Claude Code·OpenAI Codex·클라우드 자격증명 탈취](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) — Vite 가상 모듈 `__vite-browser-external`·`__vite-optional-peer-dep` 이름을 이스케이프 없이 JS에 붙여 넣는 문제(**CVSS 4.0 9.1**, CWE-116). `--host`·`server.host`·리버스 프록시·터널로 열린 dev 서버가 표적이고 `vite build` 프로덕션·기본 localhost는 예외. Lupovis 센서가 **11-15**부터 악용을 봤고 12-12 `/_sw_rpc` 공격킷이 7시간 만에 3버전으로 바뀌며 **Claude Code(맥 키체인 포함)·Codex·Antigravity·Gemini CLI·AWS·GCP·SSH 키·.env**를 수집, Docker 소켓으로 sudoers·authorized_keys까지 남긴다. CISA KEV **12-11**(기한 12-14), Censys **40,176** 노출(443 54%). 고정 **6.4.6·7.3.8·8.1.7·8.2.6·8.3.7**(권고의 8.2.5는 npm 미배포). 읽기 전용 `check_vite_exposure.sh`(`--self-test` 56/56) | `VITEKEY` | [KR](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) · [EN](88_vite_dev_server_ai_key_backdoor_dec2026/README_en.md) |
 | 12-20 | [12월 보름 대기업 시스템 해킹 68건 — 디도스에서 '시스템 장악'으로](87_kr_enterprise_system_hacking_surge_dec2026/README.md) — KISA가 황정아 의원실에 제출한 '최근 3년간 12월 1~15일 대기업 침해사고 신고 내역'. **2024년 2건 → 2025년 7건 → 2026년 68건**(전년 9.7배·2024년 34배)이고 **63건(92.6%)이 시스템 해킹**(2024년 두 건은 모두 디도스, 시스템 해킹 5→63건 12.6배). **12월 6일 하루 9건**, 기업명 첫 글자 6종→**31종**(KISA가 신고서 원본 대신 첫 글자만 제출, 중복 신고 가능). LG에너지솔루션 국내외 생산시설 15곳 가동 중단→약 **87시간** 만에 재개, 과기정통부 **12/11 민관합동조사단**. 정부 12/18 종합대책 내년 상시 신고·조치·공개 제도, 시범사업 화이트해커 698명·15곳·1,343건→202건, 황정아 의원 'AI 화이트해커 제도화법' 발의 예정(현행 정보통신망법 5년·5,000만 원). 읽기 전용 `check_external_exposure_baseline.sh`(`--self-test` 48/48) | `SYSTEM68` | [KR](87_kr_enterprise_system_hacking_surge_dec2026/README.md) · [EN](87_kr_enterprise_system_hacking_surge_dec2026/README_en.md) |
 | 12-20 | [Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) — AI 코딩 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리다. 검색·목록·태그의 `Security metadata` 탭에서 서명·SBOM·provenance를 보여주지만 **Docker는 게시자가 붙인 값을 표시만 하고 유효성을 검증하지 않는다**(공식 문서 “doesn't verify that a signature is valid or check who signed it”). 이미지·태그·검색 페이지는 SSR로 전환. **Sandbox Kits**는 에이전트·도구·접근 정책을 OCI 이미지로 묶은 새 콘텐츠이고 11월 `Launch` 버튼으로 Docker Agentic Platform 클라우드 샌드박스를 즉시 실행(12-20 검색 867개, Cloud 134개), 커뮤니티 킷은 CVE-2026-136998(0.55.0 수정)처럼 업데이트 시 자격증명 주입 도메인이 바뀌는 위험이 있다. CI는 GitHub Actions **OIDC** 단기 토큰(Team/Business/DHI/DSOS, GitHub만, `docker/login-action` v4.5.0+), 조직은 `Disable public repositories`·`Namespace access control`(Business)로 통제. 읽기 전용 `check_docker_supply_chain.sh`(`--self-test` 29/29) | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
 | 12-19 | [가짜 면접 코딩 과제 — 1Password 24분 침해 · 바이낸스 CITA Lab 8.5조 탈취](85_fake_interview_coding_trap_dec2026/README.md) — 가짜 리크루터의 "라이브 코딩 과제" 저장소를 개발자 PC에서 실행한 두 사고다. 1Password는 11/14 개인 PC 악성코드가 열려 있던 SSH 연결로 사내 Linux 기기(보안 툴 일부 미설치)에 들어가 GitHub CLI OAuth 토큰을 빼갔고, 미보호 브랜치 `audit-*` 워크플로로 GitHub App 개인키 3개를 얻은 뒤 `release/2026.11.19.dump-git` 태그로 **PR 리뷰 없이 운영 백엔드에 배포해 24분 만에 롤백**했다. 미국(`1Password.com`) 일부 회원 레코드 유출(볼트 데이터·Secret Key·`.ca`/`.eu` 미유출). 바이낸스는 북한 TraderTraitor의 가짜 스타트업 **CITA Lab** 면접 과제 → 업무 PC 악성코드 → 사내 AI 코딩 도구 → 지갑팀 2명 → **10/29 1시간 안에 $6.3B(약 8.5조 원)**. 읽기 전용 `check_dev_release_isolation.sh`(`--self-test` 23/23) | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
@@ -114,7 +115,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 27편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 14편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 15편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -199,6 +200,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Vite dev 서버 노출 CVE-2026-140097 백도어 — Claude Code·Codex·클라우드 자격증명 (2026-11-09 패치 · 12-11 KEV) | `--host`·`server.host`로 열린 dev 서버에서 로그인 없이 코드 실행 → `/_sw_rpc` 인메모리 임플란트가 AI 코딩 로그인·`.env`·SSH 키 수집, SIGINT·SIGTERM 무시(`kill -9` 필요), Docker 소켓 → sudoers. Censys 40,176(443 54%), 고정 6.4.6·7.3.8·8.1.7·8.2.6·8.3.7(8.2.5 npm 미배포) | `VITEKEY` | [KR](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) · [EN](88_vite_dev_server_ai_key_backdoor_dec2026/README_en.md) |
 | Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC (2026-12-18 공개) | AI 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리. `Security metadata` 탭의 서명·SBOM·provenance는 **표시만 하고 Docker가 검증하지 않음** → `cosign verify`를 다이제스트로 강제. Sandbox Kits(867개, Cloud 134개)와 11월 `Launch` 버튼, 커뮤니티 킷 주의(CVE-2026-136998은 0.55.0에서 수정). GitHub Actions OIDC 단기 토큰(Team/Business/DHI/DSOS, GitHub만, login-action v4.5.0+), `Disable public repositories`·`Namespace access control` | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
 | 가짜 면접 코딩 과제 — 1Password 24분 · 바이낸스 CITA Lab 8.5조 (2026-12-17~19 공개) | 가짜 리크루터의 라이브 코딩 과제 저장소가 개인 PC를 감염 → SSH 연결·OAuth 토큰·GitHub App 개인키 3개·`release/...` 태그 자동 배포로 운영 24분 라이브(미국 회원 일부 레코드 유출), 바이낸스는 사내 AI 코딩 도구를 타고 지갑팀 2명 → 1시간 안에 $6.3B. 개인 PC↔사내 원격 연결 차단, 태그 Ruleset·PR 승인·Environment 시크릿, 외부 과제 일회용 환경 실행 | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | PHP 2026-12-17 보안 릴리즈 — CRITICAL 4건 (8.2.37~8.6.1) | 지원 5개 브랜치 동시 패치, CRITICAL 4건 모두 **CVSS 9.2** — 조건은 Apache mod_php(2건)·레거시 멀티바이트 로캘(1건)·`opcache.jit` 활성(1건). PHP-FPM·CGI는 mod_php 2건 비해당, **PHP 8.2는 12-31 지원 종료**(이번이 마지막 업스트림 보안 릴리즈) | `PHPSEC` | [KR](81_php_critical_security_release_dec2026/README.md) · [EN](81_php_critical_security_release_dec2026/README_en.md) |
@@ -294,6 +296,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Vite dev 서버 노출(CVE-2026-140097) — Vite·Rolldown 버전, --host·server.host, Dockerfile·compose, 자격증명 존재, 로그 흔적 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/88_vite_dev_server_ai_key_backdoor_dec2026/check_vite_exposure.sh
+bash check_vite_exposure.sh --self-test      # 자체 점검 56건
+bash check_vite_exposure.sh --dir . --log access.log   # 프로젝트 + 로그 점검 (--json)
+```
 
 ```bash
 # 12월 보름 대기업 시스템 해킹 68건 — 외부 노출 리스닝 포트·계정·cron·최근 SUID·웹 루트 스크립트·sshd 설정 (읽기 전용)

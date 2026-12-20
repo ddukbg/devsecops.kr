@@ -1,0 +1,9 @@
+Vite 개발 서버를 인터넷에 열어둔 PC에서 Claude Code·OpenAI Codex 로그인과 AWS·GCP 키를 빼 가는 백도어가 확인됐어요. CVE-2026-140097, CVSS 9.1·CISA KEV 등재입니다.
+
+원인은 Vite가 가상 모듈 이름을 이스케이프 없이 JS에 넣은 거예요. --host나 server.host로 dev 서버를 밖에 열면 로그인 없이 GET 요청 한 번으로 코드가 실행돼요. vite build 정적 서빙은 해당 없어요.
+
+Censys는 열린 Vite dev 서버 40,176개(12월 15~16일) 중 54%가 443 포트였다고 셌어요. 고정 버전은 6.4.6·7.3.8·8.1.7·8.2.6·8.3.7, 8.2.5는 npm에 없어요.
+
+dev 서버 중 외부에 열어둔 게 있나요? 점검 명령과 스크립트는 댓글에 VITEKEY 남기면 DM으로 보내드릴게요.
+
+#devsecops #devsecopskr #CVE2026140097 #Vite #클라우드보안

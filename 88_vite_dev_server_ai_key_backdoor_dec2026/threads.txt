@@ -1,0 +1,12 @@
+[1/3]  첨부: threads_cover.png
+Vite 개발 서버를 인터넷에 열어두면 로그인 없이 GET 요청 한 번으로 그 서버의 Node 프로세스에서 코드가 실행됩니다. CVE-2026-140097, CVSS 4.0 기준 9.1입니다. 11월 9일 패치가 npm에 올라왔고 11월 10일 권고가 공개됐는데, Lupovis 센서는 11월 15일부터 실제 악용을 봤다고 합니다. CISA는 12월 11일 KEV에 올렸어요.
+
+[2/3]  첨부: slide_04_exposed.png
+12월 12일부터는 dev 서버 안에 숨은 경로 /_sw_rpc를 심는 공격킷이 7시간 만에 세 버전으로 바뀌었습니다. 먼저 노리는 건 Claude Code의 ~/.claude 자격증명과 macOS 키체인, OpenAI Codex의 ~/.codex/auth.json, Antigravity·Gemini CLI의 Google OAuth 토큰이고 그다음이 .env, ~/.aws, ~/.kube/config, SSH 개인키, /proc 환경변수입니다. 메모리에서만 도는 임플란트라 SIGINT·SIGTERM을 무시해서 Ctrl+C로도 안 꺼져요.
+
+[3/3]  첨부: slide_06_check_fix.png
+확인은 npx vite --version, --host나 Vite 설정의 host 옵션, 프록시 로그의 __vite-browser-external·POST /_sw_rpc 흔적으로 합니다. 고정 버전은 6.4.6, 7.3.8, 8.1.7, 8.2.6, 8.3.7이고 8.2.5는 npm에 없어요. 한 번이라도 밖에서 닿았으면 kill -9로 끄고 AI 로그인과 클라우드·SSH 키를 교체해야 합니다. 상세 정리본과 점검 스크립트는 프로필 GitHub의 88_vite_dev_server_ai_key_backdoor_dec2026 폴더에 있어요.
+
+[tail]  첨부 없음
+[안내] 뉴스픽 파트너스 활동으로 링크 클릭 시 일정액의 수수료를 제공받을 수 있습니다.
+https://im.newspic.kr/tWUBeCl
