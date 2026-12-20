@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 |
 | --- | --- | --- |
+| 12-20 | [12월 보름 대기업 시스템 해킹 68건 — 디도스에서 '시스템 장악'으로](87_kr_enterprise_system_hacking_surge_dec2026/README.md) — KISA가 황정아 의원실에 제출한 '최근 3년간 12월 1~15일 대기업 침해사고 신고 내역'. **2024년 2건 → 2025년 7건 → 2026년 68건**(전년 9.7배·2024년 34배)이고 **63건(92.6%)이 시스템 해킹**(2024년 두 건은 모두 디도스, 시스템 해킹 5→63건 12.6배). **12월 6일 하루 9건**, 기업명 첫 글자 6종→**31종**(KISA가 신고서 원본 대신 첫 글자만 제출, 중복 신고 가능). LG에너지솔루션 국내외 생산시설 15곳 가동 중단→약 **87시간** 만에 재개, 과기정통부 **12/11 민관합동조사단**. 정부 12/18 종합대책 내년 상시 신고·조치·공개 제도, 시범사업 화이트해커 698명·15곳·1,343건→202건, 황정아 의원 'AI 화이트해커 제도화법' 발의 예정(현행 정보통신망법 5년·5,000만 원). 읽기 전용 `check_external_exposure_baseline.sh`(`--self-test` 48/48) | `SYSTEM68` | [KR](87_kr_enterprise_system_hacking_surge_dec2026/README.md) · [EN](87_kr_enterprise_system_hacking_surge_dec2026/README_en.md) |
 | 12-20 | [Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) — AI 코딩 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리다. 검색·목록·태그의 `Security metadata` 탭에서 서명·SBOM·provenance를 보여주지만 **Docker는 게시자가 붙인 값을 표시만 하고 유효성을 검증하지 않는다**(공식 문서 “doesn't verify that a signature is valid or check who signed it”). 이미지·태그·검색 페이지는 SSR로 전환. **Sandbox Kits**는 에이전트·도구·접근 정책을 OCI 이미지로 묶은 새 콘텐츠이고 11월 `Launch` 버튼으로 Docker Agentic Platform 클라우드 샌드박스를 즉시 실행(12-20 검색 867개, Cloud 134개), 커뮤니티 킷은 CVE-2026-136998(0.55.0 수정)처럼 업데이트 시 자격증명 주입 도메인이 바뀌는 위험이 있다. CI는 GitHub Actions **OIDC** 단기 토큰(Team/Business/DHI/DSOS, GitHub만, `docker/login-action` v4.5.0+), 조직은 `Disable public repositories`·`Namespace access control`(Business)로 통제. 읽기 전용 `check_docker_supply_chain.sh`(`--self-test` 29/29) | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
 | 12-19 | [가짜 면접 코딩 과제 — 1Password 24분 침해 · 바이낸스 CITA Lab 8.5조 탈취](85_fake_interview_coding_trap_dec2026/README.md) — 가짜 리크루터의 "라이브 코딩 과제" 저장소를 개발자 PC에서 실행한 두 사고다. 1Password는 11/14 개인 PC 악성코드가 열려 있던 SSH 연결로 사내 Linux 기기(보안 툴 일부 미설치)에 들어가 GitHub CLI OAuth 토큰을 빼갔고, 미보호 브랜치 `audit-*` 워크플로로 GitHub App 개인키 3개를 얻은 뒤 `release/2026.11.19.dump-git` 태그로 **PR 리뷰 없이 운영 백엔드에 배포해 24분 만에 롤백**했다. 미국(`1Password.com`) 일부 회원 레코드 유출(볼트 데이터·Secret Key·`.ca`/`.eu` 미유출). 바이낸스는 북한 TraderTraitor의 가짜 스타트업 **CITA Lab** 면접 과제 → 업무 PC 악성코드 → 사내 AI 코딩 도구 → 지갑팀 2명 → **10/29 1시간 안에 $6.3B(약 8.5조 원)**. 읽기 전용 `check_dev_release_isolation.sh`(`--self-test` 23/23) | `FAKEJOB` | [KR](85_fake_interview_coding_trap_dec2026/README.md) · [EN](85_fake_interview_coding_trap_dec2026/README_en.md) |
 | 12-19 | [Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) — 리눅스 커널 kTLS의 `sk_msg` 링 버퍼에서 `splice()` 후 `send()` 복사 커서가 빈 슬롯에 남아 한 바퀴 돌면 읽기 전용 파일의 페이지 캐시를 덮어쓴다. 커널 **4.20(2018)~7.3.8**·RHEL 8 4.18 백포트, CVSS 3.1 **7.8**, 공개 PoC로 `/bin/su` 34바이트 덮어쓰기 → root(6.5+ 1초 결정론, 구커널 레이스). Ubuntu 22.04·24.04 기본 Docker → 호스트 root 확인, SELinux enforcing도 미차단. 업스트림 12-14(`6.1.195`·`6.6.165`·`6.12.122`·`6.18.68`·`7.3.9`)·Debian·AlmaLinux 패치, **Ubuntu·RHEL 미패치(12-19)**. 임시 완화는 `install tls /bin/false`+모듈 제거, **NIC 본딩 서버는 네트워크 단절 주의**. `check_dirty_wrap.sh`(`--self-test` 37/37) | `DIRTYWRAP` |
@@ -111,7 +112,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 26편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 27편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 14편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 22편
@@ -124,6 +125,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-20 | [12월 보름 대기업 시스템 해킹 68건 — 디도스에서 '시스템 장악'으로](87_kr_enterprise_system_hacking_surge_dec2026/README.md) — 12월 1~15일 대기업 침해사고 신고 **68건**(2024년 2·2025년 7) 중 **63건(92.6%)이 시스템 해킹**, 악성코드 감염·유포 5건. 2024년 두 건은 모두 디도스. **12월 6일 하루 9건**, 기업명 첫 글자 6종→31종(중복 신고 가능·신고서 원본 비공개). LG에너지솔루션 15곳 87시간 중단 후 재개·12/11 민관합동조사단. 12/18 종합대책 상시 신고 제도·시범사업 화이트해커 698명 1,343건→202건·'AI 화이트해커 제도화법' 발의 예정. 확인/미확인 구분, 외부 노출 3분 점검, 읽기 전용 스크립트(`--self-test` 48/48) | `SYSTEM68` | [KR](87_kr_enterprise_system_hacking_surge_dec2026/README.md) · [EN](87_kr_enterprise_system_hacking_surge_dec2026/README_en.md) |
 | Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출 (2026-12-16 공개) | `splice()`는 파일 페이지 캐시를 참조만 하고, 다음 `send()` 복사 커서가 빈 슬롯에서 `sk_msg` 링을 한 바퀴 돌아 읽기 전용 파일 메모리를 덮어쓴다 — 4.20~7.3.8·6.5+ 1초 결정론, Ubuntu 22.04/24.04는 기본 Docker→호스트 root, SELinux 미차단 | `DIRTYWRAP` | [KR](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) · [EN](84_linux_dirty_wrap_cve_2026_145930_dec2026/README_en.md) |
 | 12-17 | [아트라스콥코 사이버 사고 · 제주도시가스 랜섬웨어 — 본체가 아니라 외부 연동 접점이 뚫린 두 사고](80_atlascopco_jejucitygas_dec2026/README.md) — 스웨덴 산업장비 기업 **아트라스콥코**가 **12-14 07:00 CET** 그룹 안의 진행 중인 사이버 사고를 감지하고 **인터넷에서 접근되는 애플리케이션 연결을 일시 차단**한 뒤 관계 당국에 통보했다(원인·공격자·유출 여부·복구 일정 미공개). 반도체 진공펌프·가스처리장치의 **에드워드**와 **CSK** 를 산하에 두고, 에드워드는 천안·아산에서 생산해 삼성전자·SK하이닉스·인텔·마이크론·TSMC에 공급하며 **장비 데이터를 24시간 모니터링**하고 고객 운영시스템·공정관리 SW와 연동한다(SMARTLINK). 12-09에는 부산 **노바센**(직원 약 40명) 인수를 완료했다. 같은 주 **제주도시가스**는 **12-10 22시경 외부 인프라 연동 정보시스템**이 랜섬웨어로 뚫려 **위탁 서버 운영업체가 먼저 발견**했고, 회사는 12-11 비정상 접근을 확인해 공격 IP 차단·감염 시스템 격리, 개인정보보호위원회·KISA 신고, 12-14 고객 문자를 마쳤다. 유출 **가능** 항목은 성명·생년월일·연락처·주소·이메일·고객번호, 자동이체 은행명·계좌번호·예금주, 사용량·결제기록이며 **규모는 미공개**(기술적 한계로 고객별 특정 불가). 팹 설비가 내부망에 있어도 **외부 노출 앱·위탁 서버·해외 관계사 공유 데이터**가 공격 표면으로 남는다는 점이 두 사고의 공통점이다. 실무 3항: 외부 노출 앱·원격 유지보수 접점 목록, 협력사·해외 관계사 공유 범위·권한 최소화, 감지 시 차단·무결성 검증·재개 런북. 읽기 전용 점검 스크립트 `check_supplychain_ransomware_hygiene.sh`(`--self-test` 19/19) | `ATLASJEJU` | [KR](80_atlascopco_jejucitygas_dec2026/README.md) · [EN](80_atlascopco_jejucitygas_dec2026/README_en.md) |
 | 2026-12-15 | [법무부 K-ETA 유출 — 비자포털·하이코리아 같은 유형 공격](73_kr_keta_visaportal_hikorea_dec2026/README.md) — 12-13 15:50 K-ETA 홈페이지가 **보안 취약점을 악용한 공격**을 받아 외국인 약 **1만 2,000명** 신청 정보가 유출된 것으로 추정된다. 12-14에는 **비자포털·하이코리아에서도 같은 유형의 공격**이 확인됐고 유출 여부는 조사 중이며, 비자포털은 16:30부터 점검으로 접속이 막혔다. 세 포털 모두 **출입국·외국인정책본부** 운영이고 K-ETA 신청서에는 **여권 정보·이메일·사진**이 들어간다. 정확한 규모·유출 항목·취약점 유형·두 사이트 유출 여부는 **미확인**으로 구분해 적었다. 한 곳이 뚫린 날 나머지를 함께 여는 순서 — 같은 템플릿 대조, 비회원 조회의 BOLA/IDOR, 대량 조회·업로드 검증. 표면 점검 스크립트(`--self-test` 18/18) | `KETA` | [KR](73_kr_keta_visaportal_hikorea_dec2026/README.md) · [EN](73_kr_keta_visaportal_hikorea_dec2026/README_en.md) |
@@ -292,6 +294,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 12월 보름 대기업 시스템 해킹 68건 — 외부 노출 리스닝 포트·계정·cron·최근 SUID·웹 루트 스크립트·sshd 설정 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/87_kr_enterprise_system_hacking_surge_dec2026/check_external_exposure_baseline.sh
+bash check_external_exposure_baseline.sh --self-test      # 자체 점검 48건
+bash check_external_exposure_baseline.sh --json            # 이 호스트 점검 (--webroot /var/www)
+```
 
 ```bash
 # Docker Hub 2026 — 워크플로 Docker 로그인(PAT vs OIDC)·cosign verify·다이제스트 고정·:latest·sbx 바인딩 (읽기 전용)
