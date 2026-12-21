@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-22 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 2026-12-18 09:42 외부의 비정상적인 접속(정상적인 인증 절차를 거치지 않은 접근) 정황 확인, 이틀 뒤 12-20 고객 **80,839명** 유출 확인·전원 문자·이메일 통지·안내문·사과문 게시. 유출은 아이디·성명·성별·생년월일·이메일·주소·전화번호·휴대전화번호·직책 **9개 항목(고객별 3~9개)**, 주민등록번호 등 고유식별정보·민감정보는 미유출. 하루 전 12/17 한수원(16,993명)에 이은 공공기관 웹 인증 경로 연속 사고, 취약점 유형·공격자 정체는 **미확인**. 읽기 전용 `check_auth_boundary.sh`(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
 | 12-22 | [아르텍스(Artex) — 보안 점검용 오픈소스 AI 해킹 도구가 전 세계 공격 무기로](90_artex_ai_hacking_tool_dec2026/README.md) — 중국 스렛북 연구원 리푸화('Autumn-27')가 **7월 GitHub에 공개**한 LLM 기반 AI 침투 도구다. LLM을 연결한 AI 에이전트 팀이 정찰·취약점 탐색·침투를 자동화하고, **9월 3일 바이두 해킹대회 우승 한 달 안에 한국 은행 6.8만 명 개인정보 유출 사건에 연루**됐다. 10월 8일 저장소를 삭제했지만 복제본·상용 **ARTEX PRO**가 유통 중이고 **11월 초 노출 콘솔 1,600+**(FBI). CrowdStrike AI 기반 침입 대응 **7월 5건 → 11월 457건(91배)**, 중국 기반 그룹 **60개국 290+ 조직**. FBI FLASH-20261113-001: 일부 **최초 표적→관리자 권한 3시간 미만**, 한국 금융기관 약 **6.7만 명**, ConnectWise 2,250+ 테넌트 로그인 시도. AWS CIRT(8월 이후): 성공한 침입 **약 절반이 공개된 장기 액세스 키**, **약 1/3이 IMDS 자격증명**(SSRF/RCE·IMDSv1), 나머지 미패치 인터넷 대면 앱. 흔적은 `artex`/`artx` 리소스 이름·`artx*` AssumeRole 세션·`artex/1.0` User-Agent. 읽기 전용 `check_artex_agent_exposure.sh`(`--self-test` 28/28) | `ARTEX` | [KR](90_artex_ai_hacking_tool_dec2026/README.md) · [EN](90_artex_ai_hacking_tool_dec2026/README_en.md) |
 | 12-21 | [한수원 인터넷망 전자조달 인증 취약점 — 전·현직 임직원 16,993명 개인정보 유출](89_khnp_extranet_auth_breach_dec2026/README.md) — 2026-12-12 08:43 유출, 닷새 뒤 12-17 19:50 정부 요청 보안 긴급 점검 중 확인, 12-20 공지. 인터넷망 유자격공급자관리시스템(전자조달) 웹 인증 취약점으로 전·현직 임직원 **16,993명**의 이름·사번·소속부서·과거 내선번호 조회. 원전 제어망은 물리적으로 분리된 폐쇄망으로 영향 없음. 읽기 전용 `check_extranet_auth_boundary.sh`(`--self-test` 22/22) | `KHNP17K` | [KR](89_khnp_extranet_auth_breach_dec2026/README.md) · [EN](89_khnp_extranet_auth_breach_dec2026/README_en.md) |
 | 12-21 | [Vite dev 서버 노출(CVE-2026-140097) 악용 백도어 — Claude Code·OpenAI Codex·클라우드 자격증명 탈취](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) — Vite 가상 모듈 `__vite-browser-external`·`__vite-optional-peer-dep` 이름을 이스케이프 없이 JS에 붙여 넣는 문제(**CVSS 4.0 9.1**, CWE-116). `--host`·`server.host`·리버스 프록시·터널로 열린 dev 서버가 표적이고 `vite build` 프로덕션·기본 localhost는 예외. Lupovis 센서가 **11-15**부터 악용을 봤고 12-12 `/_sw_rpc` 공격킷이 7시간 만에 3버전으로 바뀌며 **Claude Code(맥 키체인 포함)·Codex·Antigravity·Gemini CLI·AWS·GCP·SSH 키·.env**를 수집, Docker 소켓으로 sudoers·authorized_keys까지 남긴다. CISA KEV **12-11**(기한 12-14), Censys **40,176** 노출(443 54%). 고정 **6.4.6·7.3.8·8.1.7·8.2.6·8.3.7**(권고의 8.2.5는 npm 미배포). 읽기 전용 `check_vite_exposure.sh`(`--self-test` 56/56) | `VITEKEY` | [KR](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) · [EN](88_vite_dev_server_ai_key_backdoor_dec2026/README_en.md) |
@@ -115,7 +116,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 28편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 29편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 25편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 15편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
@@ -128,6 +129,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-20 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 12-18 09:42 외부 비정상 접속 정황 → 12-20 유출 확인·80,839명 개별 통지, 그 전날 한수원(16,993명)에 이은 공공 인증 경로 사고. 유출 9개 항목(아이디·성명·성별·생년월일·이메일·주소·전화·휴대전화·직책, 고객별 3~9개), 고유식별정보·민감정보 미유출. 확인/미확인 구분, 인증 경계 3분 점검, 읽기 전용 스크립트(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
 | 2026-12-20 | [한수원 인터넷망 전자조달 인증 취약점 — 전·현직 임직원 16,993명 개인정보 유출](89_khnp_extranet_auth_breach_dec2026/README.md) — 12-12 08:43 발생, 12-17 19:50 정부 요청 긴급 점검 중 확인(5일 11시간), 12-20 공지. 유자격공급자관리시스템(전자조달) 웹 인증 취약점으로 이름·사번·소속부서·과거 내선번호 조회. 협력업체 정보·주민등록번호·주소·원전 중요 기술정보 미유출, 원전 제어망은 물리적 분리 | `KHNP17K` | [KR](89_khnp_extranet_auth_breach_dec2026/README.md) · [EN](89_khnp_extranet_auth_breach_dec2026/README_en.md) |
 | 2026-12-20 | [12월 보름 대기업 시스템 해킹 68건 — 디도스에서 '시스템 장악'으로](87_kr_enterprise_system_hacking_surge_dec2026/README.md) — 12월 1~15일 대기업 침해사고 신고 **68건**(2024년 2·2025년 7) 중 **63건(92.6%)이 시스템 해킹**, 악성코드 감염·유포 5건. 2024년 두 건은 모두 디도스. **12월 6일 하루 9건**, 기업명 첫 글자 6종→31종(중복 신고 가능·신고서 원본 비공개). LG에너지솔루션 15곳 87시간 중단 후 재개·12/11 민관합동조사단. 12/18 종합대책 상시 신고 제도·시범사업 화이트해커 698명 1,343건→202건·'AI 화이트해커 제도화법' 발의 예정. 확인/미확인 구분, 외부 노출 3분 점검, 읽기 전용 스크립트(`--self-test` 48/48) | `SYSTEM68` | [KR](87_kr_enterprise_system_hacking_surge_dec2026/README.md) · [EN](87_kr_enterprise_system_hacking_surge_dec2026/README_en.md) |
 | Linux Dirty Wrap (CVE-2026-145930) — kTLS 페이지 캐시 변조로 로컬 root · 컨테이너 탈출 (2026-12-16 공개) | `splice()`는 파일 페이지 캐시를 참조만 하고, 다음 `send()` 복사 커서가 빈 슬롯에서 `sk_msg` 링을 한 바퀴 돌아 읽기 전용 파일 메모리를 덮어쓴다 — 4.20~7.3.8·6.5+ 1초 결정론, Ubuntu 22.04/24.04는 기본 Docker→호스트 root, SELinux 미차단 | `DIRTYWRAP` | [KR](84_linux_dirty_wrap_cve_2026_145930_dec2026/README.md) · [EN](84_linux_dirty_wrap_cve_2026_145930_dec2026/README_en.md) |
@@ -300,6 +302,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 한국산업인력공단 NCS·직무능력은행 인증 경계 — nginx 인증 설정·회원 location·라우트 가드·요청값 직조회·대량 개인정보 필드·디버그·웹루트 노출 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/91_hrdk_ncs_auth_breach_dec2026/check_auth_boundary.sh
+bash check_auth_boundary.sh --self-test      # 자체 점검 23건
+bash check_auth_boundary.sh --dir /etc/nginx --dir ./app --webroot /var/www --json
+```
 
 ```bash
 # 아르텍스(Artex) — AKIA 장기 키, IMDSv1 허용, 와일드카드 IAM, 0.0.0.0/0 관리 포트, 로그의 artex/artx 흔적 (읽기 전용)
