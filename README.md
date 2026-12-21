@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-22 | [국내 '비로그인 쪽문' 3건 — 현대차증권 19,225명 · SC제일은행 236명 · 호스팅케이알 API](93_kr_noauth_backdoor_trio_dec2026/README.md) — 2026-12-21 하루에 공개된 **로그인·권한 확인 없이 응답하는 조회 창구**에서 시작된 3건. ① **현대차증권**은 모바일 홈페이지 비로그인 조회 서비스로 **19,225명·11개 항목**(실명확인번호·계좌비밀번호는 암호화, 12-18 23:00 침해→12-19 15:30 확인, 홈페이지 12-20 14:05부터 점검). ② **SC제일은행**은 로그인 없이 열린 관리자용 서비스→메인프레임 출금 계좌정보조회로 **236명·2개 항목**(12-13 18:03~23:40 5시간 37분, 요청자 확인 없음, 이체 시도 모두 실패). ③ **호스팅케이알**은 계정 변경 조회 API 무단 호출로 이름·이메일·도메인명 유출(규모 미공개). 공통 빈틈: 인증 생략·권한 검증 누락·호출량 제한 없음. 읽기 전용 `check_noauth_endpoints.sh`(`--self-test` 27/27) | `NOAUTH` | [KR](93_kr_noauth_backdoor_trio_dec2026/README.md) · [EN](93_kr_noauth_backdoor_trio_dec2026/README_en.md) |
 | 12-22 | [Keycloak 외부 IdP(identity brokering) 인증 우회 CVE-2026-127227 — realm 관리자까지 계정 탈취](92_keycloak_idp_bypass_cve_2026_127227/README.md) — 2026-12-15 공개·패치(**CVSS 3.1 9.6 Critical**, CWE-841). 외부 IdP(구글·GitHub·Entra ID 등) 브로커링 환경에서 완료 플래그만 기록하고 완료한 사용자를 묶지 않아, 공격자가 본인 계정으로 로그인한 뒤 같은 세션의 active user를 바꿔 **피해자 비밀번호·MFA·상호작용 없이 realm 관리자까지 로그인**. 공개 PoC(dinosn) 26.8.2 성공·26.8.3 차단. 고정 **Keycloak 26.8.3 · RH build 26.4.19/26.6.10 · RHSSO 7.6.15**. 야생 악용은 **미확인**(CISA KEV 미등재·CCB "확인된 악용 없음")이지만 침해대응팀이 **초기 침투 의심 사건 조사 중**, Keycloak 로깅 한계로 확정 어려움(BleepingComputer 12-21). 읽기 전용 `check_keycloak_idp_bypass.sh`(`--self-test` 23/23) | `KEYCLOAK` | [KR](92_keycloak_idp_bypass_cve_2026_127227/README.md) · [EN](92_keycloak_idp_bypass_cve_2026_127227/README_en.md) |
 | 12-22 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 2026-12-18 09:42 외부의 비정상적인 접속(정상적인 인증 절차를 거치지 않은 접근) 정황 확인, 이틀 뒤 12-20 고객 **80,839명** 유출 확인·전원 문자·이메일 통지·안내문·사과문 게시. 유출은 아이디·성명·성별·생년월일·이메일·주소·전화번호·휴대전화번호·직책 **9개 항목(고객별 3~9개)**, 주민등록번호 등 고유식별정보·민감정보는 미유출. 하루 전 12/17 한수원(16,993명)에 이은 공공기관 웹 인증 경로 연속 사고, 취약점 유형·공격자 정체는 **미확인**. 읽기 전용 `check_auth_boundary.sh`(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
 | 12-22 | [아르텍스(Artex) — 보안 점검용 오픈소스 AI 해킹 도구가 전 세계 공격 무기로](90_artex_ai_hacking_tool_dec2026/README.md) — 중국 스렛북 연구원 리푸화('Autumn-27')가 **7월 GitHub에 공개**한 LLM 기반 AI 침투 도구다. LLM을 연결한 AI 에이전트 팀이 정찰·취약점 탐색·침투를 자동화하고, **9월 3일 바이두 해킹대회 우승 한 달 안에 한국 은행 6.8만 명 개인정보 유출 사건에 연루**됐다. 10월 8일 저장소를 삭제했지만 복제본·상용 **ARTEX PRO**가 유통 중이고 **11월 초 노출 콘솔 1,600+**(FBI). CrowdStrike AI 기반 침입 대응 **7월 5건 → 11월 457건(91배)**, 중국 기반 그룹 **60개국 290+ 조직**. FBI FLASH-20261113-001: 일부 **최초 표적→관리자 권한 3시간 미만**, 한국 금융기관 약 **6.7만 명**, ConnectWise 2,250+ 테넌트 로그인 시도. AWS CIRT(8월 이후): 성공한 침입 **약 절반이 공개된 장기 액세스 키**, **약 1/3이 IMDS 자격증명**(SSRF/RCE·IMDSv1), 나머지 미패치 인터넷 대면 앱. 흔적은 `artex`/`artx` 리소스 이름·`artx*` AssumeRole 세션·`artex/1.0` User-Agent. 읽기 전용 `check_artex_agent_exposure.sh`(`--self-test` 28/28) | `ARTEX` | [KR](90_artex_ai_hacking_tool_dec2026/README.md) · [EN](90_artex_ai_hacking_tool_dec2026/README_en.md) |
@@ -117,7 +118,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 29편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 30편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 15편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
@@ -130,6 +131,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-21 | [국내 '비로그인 쪽문' 3건 — 현대차증권 19,225명 · SC제일은행 236명 · 호스팅케이알 API](93_kr_noauth_backdoor_trio_dec2026/README.md) — 12-21 하루에 공개된 세 건 모두 인증 없이 응답하는 조회 창구에서 시작. 현대차증권 19,225명·11개 항목(12-18 23:00 침해, 실명확인번호·계좌비밀번호 암호화) · SC제일은행 236명·이용자 번호·입출금 계좌번호(12-13 18:03~23:40 5시간 37분, 로그인 없는 관리자용 서비스→메인프레임 무검증 호출, 이체 시도 모두 실패) · 호스팅케이알 이름·이메일·도메인명(계정 변경 조회 API 무단 호출 추정, 규모 미공개). 공통 빈틈 인증 생략·권한 검증 누락·호출량 제한 없음, 확인/미확인 구분, 비로그인·관리자 창구 3분 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `NOAUTH` | [KR](93_kr_noauth_backdoor_trio_dec2026/README.md) · [EN](93_kr_noauth_backdoor_trio_dec2026/README_en.md) |
 | 2026-12-20 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 12-18 09:42 외부 비정상 접속 정황 → 12-20 유출 확인·80,839명 개별 통지, 그 전날 한수원(16,993명)에 이은 공공 인증 경로 사고. 유출 9개 항목(아이디·성명·성별·생년월일·이메일·주소·전화·휴대전화·직책, 고객별 3~9개), 고유식별정보·민감정보 미유출. 확인/미확인 구분, 인증 경계 3분 점검, 읽기 전용 스크립트(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
 | 2026-12-20 | [한수원 인터넷망 전자조달 인증 취약점 — 전·현직 임직원 16,993명 개인정보 유출](89_khnp_extranet_auth_breach_dec2026/README.md) — 12-12 08:43 발생, 12-17 19:50 정부 요청 긴급 점검 중 확인(5일 11시간), 12-20 공지. 유자격공급자관리시스템(전자조달) 웹 인증 취약점으로 이름·사번·소속부서·과거 내선번호 조회. 협력업체 정보·주민등록번호·주소·원전 중요 기술정보 미유출, 원전 제어망은 물리적 분리 | `KHNP17K` | [KR](89_khnp_extranet_auth_breach_dec2026/README.md) · [EN](89_khnp_extranet_auth_breach_dec2026/README_en.md) |
 | 2026-12-20 | [12월 보름 대기업 시스템 해킹 68건 — 디도스에서 '시스템 장악'으로](87_kr_enterprise_system_hacking_surge_dec2026/README.md) — 12월 1~15일 대기업 침해사고 신고 **68건**(2024년 2·2025년 7) 중 **63건(92.6%)이 시스템 해킹**, 악성코드 감염·유포 5건. 2024년 두 건은 모두 디도스. **12월 6일 하루 9건**, 기업명 첫 글자 6종→31종(중복 신고 가능·신고서 원본 비공개). LG에너지솔루션 15곳 87시간 중단 후 재개·12/11 민관합동조사단. 12/18 종합대책 상시 신고 제도·시범사업 화이트해커 698명 1,343건→202건·'AI 화이트해커 제도화법' 발의 예정. 확인/미확인 구분, 외부 노출 3분 점검, 읽기 전용 스크립트(`--self-test` 48/48) | `SYSTEM68` | [KR](87_kr_enterprise_system_hacking_surge_dec2026/README.md) · [EN](87_kr_enterprise_system_hacking_surge_dec2026/README_en.md) |
@@ -304,6 +306,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 국내 비로그인 쪽문 3건 — nginx admin·lookup location 인증·limit_req 부재, 민감 라우트 인증 가드·무인증 표시, 요청값 직조회(BOLA/IDOR), 대량 계좌·개인정보 필드, 디버그·웹루트 노출 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/93_kr_noauth_backdoor_trio_dec2026/check_noauth_endpoints.sh
+bash check_noauth_endpoints.sh --self-test      # 자체 점검 27건
+bash check_noauth_endpoints.sh --dir /etc/nginx --dir ./app --webroot /var/www --json
+```
 
 ```bash
 # Keycloak 외부 IdP 브로커링 인증 우회 — 이미지·차트 버전, 외부 IdP(providerId), resetPasswordAllowed, eventsEnabled, 로그의 after-post-broker-login·RESET_PASSWORD 흔적 (읽기 전용)
