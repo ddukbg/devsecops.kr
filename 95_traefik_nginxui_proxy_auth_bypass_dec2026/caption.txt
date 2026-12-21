@@ -1,0 +1,9 @@
+프록시와 Nginx 관리 화면의 인증 우회 빈틈 6건이 GitHub Advisory에 공개됐어요. Traefik은 인증 붙은 Ingress에 www 리다이렉트를 쓰면 Host 한 줄로 BasicAuth·IP 허용 목록이 빠졌고, ForwardAuth는 NTLM·Negotiate 연결을 다른 사용자와 공유했어요.
+
+Nginx-UI는 X-Node-ID로 OTP·패스키 재인증을 건너뛰어 설정 변경·자동 백업을 공격자 S3로 보낼 수 있었고, mcp:write·api:write 토큰은 nginx -t로 root 코드를 실행했어요.
+
+야생 악용은 아직 확인되지 않았어요. 고정은 Traefik 3.7.23·3.8.3, Nginx-UI 3.2.0이에요.
+
+우리 Ingress에 인증과 from-to-www-redirect가 같이 붙어 있나요? 댓글에 PROXY6 남기면 점검 스크립트를 DM으로 보내드려요.
+
+#devsecops #devsecopskr #Traefik #NginxUI #DevOps

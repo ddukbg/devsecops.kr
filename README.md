@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-22 | [Traefik 3.7 · Nginx-UI 프록시 인증 우회 6종 — 라우터·연결·어노테이션·스텝업·서비스 토큰](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) — Traefik 3건(CVE-2026-88877 CVSS 4.0 **9.3 Critical** `from-to-www-redirect` 자식 라우터 인증 우회 · CVE-2026-121966 `7.0` ForwardAuth 커넥션 풀 NTLM/Negotiate 신원 유출 · CVE-2026-85594 `7.0` `service.middlewares`가 `crossProviderNamespaces` 우회)와 Nginx-UI 3건(CVE-2026-156548 `8.7` `X-Node-ID` step-up 우회 · GHSA-7r99 `7.2` write 서비스 토큰이 `nginx -t`로 root 코드 실행 · GHSA-8f3g `4.3` 노드 릴레이 `storage_config` 노출). 고정 3.7.12·3.7.11·2.11.60/3.7.16(후속 2.11.61/3.7.17)·2.9.0/3.0.9, 최신 **3.7.23·3.8.3·2.11.67 / 3.2.0**. 야생 악용·KEV 미확인. 읽기 전용 `check_proxy_auth_bypass.sh`(`--self-test` 45/45) | `PROXY6` | [KR](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) · [EN](95_traefik_nginxui_proxy_auth_bypass_dec2026/README_en.md) |
 | 12-22 | [업스테이지(Upstage) — 사내 운영용 사이트·내부 업무용 로그 경유 고객 정보 유출 (2026-12-21)](reel_31_upstage_console_log_leak_dec2026/README.md) — 2026-12-21 MTN 단독(18:57)·ZDNet(20:45/22:42) 확인. 신원 미상 해커가 **12-11** 사내 운영용 사이트를 통해 내부 시스템에 접근해 콘솔 가입·결제 과정 기록이 저장돼 있던 **내부 업무용 로그**를 조회, **콘솔 이용자 약 1%** 의 이메일 주소·결제 내역·카드번호 마지막 4자리·카드 유효기간(일부 소속·회원 ID) 유출. **12-15** 발견해 침입 경로·접근 권한 차단, KISA·개인정보위 신고, 지난주 고객사 통지. 주민등록번호·비밀번호·카드 CVC·전체 카드번호는 미유출(회사 설명), 카드 끝 4자리만으로 결제 불가. 정확한 인원·최초 침투 경로는 미공개. 실무 3점검: 사내 운영 페이지 접근 통제+MFA, 로그 마스킹·PII 제거, API 콘솔 이용자 사칭 피싱 주의. 읽기 전용 점검 스크립트 `check_log_pii_exposure.sh`(`--self-test` 15/15) | `UPSTAGE` | [KR](reel_31_upstage_console_log_leak_dec2026/README.md) · [EN](reel_31_upstage_console_log_leak_dec2026/README_en.md) |
 | 12-21 | [Fork PR 프리뷰 빌드 악용 — 11개 OSS 저장소 시크릿 탈취 (massimotest2028)](94_fork_pr_preview_secret_leak_dec2026/README.md) — 2026-12-18 17:52~12-19 17:51 UTC **약 23시간**, GitHub 계정 하나가 **11개 공개 저장소에 포크 PR 20건**(머지 0건). PR이 열리자마자 **Vercel·Netlify 미리보기 빌드 7곳**과 **GitHub Actions `workflow_run` 2곳**이 포크 코드를 자동 실행해 빌드 환경·자격증명 파일·**PID 1 메모리(`stsCredentials`)**까지 읽고 **AES-256-GCM + RSA(키 15종)** 암호화 후 **`ntfy.sh` 또는 공개 아티팩트**로 반출. **gemini-cli**는 `GEMINI_API_KEY`(길이 39)가 공개 아티팩트(812B)로, **genesis-world**는 비공개 저장소 정보가 아티팩트(11.7MB)로 확인됨. 프리뷰 7곳 반출 내용은 암호화로 **미확인**, **nodejs.org는 "시크릿 없음" 공식 확인**. `pull_request_target` 2건은 12/2 기본 차단으로 `startup_failure`. 12-20 후속 계정 `nespresso2020` 14 PR 재시도(유출 미확인). 읽기 전용 `check_fork_pr_preview_exposure.sh`(`--self-test` 29/29) | `FORKPR` | [KR](94_fork_pr_preview_secret_leak_dec2026/README.md) · [EN](94_fork_pr_preview_secret_leak_dec2026/README_en.md) |
 | 12-22 | [국내 '비로그인 쪽문' 3건 — 현대차증권 19,225명 · SC제일은행 236명 · 호스팅케이알 API](93_kr_noauth_backdoor_trio_dec2026/README.md) — 2026-12-21 하루에 공개된 **로그인·권한 확인 없이 응답하는 조회 창구**에서 시작된 3건. ① **현대차증권**은 모바일 홈페이지 비로그인 조회 서비스로 **19,225명·11개 항목**(실명확인번호·계좌비밀번호는 암호화, 12-18 23:00 침해→12-19 15:30 확인, 홈페이지 12-20 14:05부터 점검). ② **SC제일은행**은 로그인 없이 열린 관리자용 서비스→메인프레임 출금 계좌정보조회로 **236명·2개 항목**(12-13 18:03~23:40 5시간 37분, 요청자 확인 없음, 이체 시도 모두 실패). ③ **호스팅케이알**은 계정 변경 조회 API 무단 호출로 이름·이메일·도메인명 유출(규모 미공개). 공통 빈틈: 인증 생략·권한 검증 누락·호출량 제한 없음. 읽기 전용 `check_noauth_endpoints.sh`(`--self-test` 27/27) | `NOAUTH` | [KR](93_kr_noauth_backdoor_trio_dec2026/README.md) · [EN](93_kr_noauth_backdoor_trio_dec2026/README_en.md) |
@@ -122,7 +123,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 30편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 15편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 16편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -211,6 +212,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Traefik 3.7 · Nginx-UI 프록시 인증 우회 6종 (2026-08~12 GitHub Advisory) | **프록시·관리 콘솔 인증 우회 6건**. Traefik: 인증 어노테이션 + `from-to-www-redirect` Ingress에 리다이렉트만 단 자식 라우터(`Host: www.example.com:x` → 인증 없이 200 + secret), ForwardAuth 공유 커넥션 풀의 NTLM/Negotiate 신원 재사용, Service 어노테이션 `service.middlewares`가 `crossProviderNamespaces` 우회. Nginx-UI: `X-Node-ID` 헤더로 OTP·패스키 step-up 우회(설정 쓰기·재시작·자동 백업을 공격자 S3로), write 서비스 토큰이 `load_module` 검사 우회 → `nginx -t`가 root로 `.so` 로드, 노드 릴레이가 자식 `storage_config` 반환. 고정 Traefik 3.7.12·3.7.11·2.11.60/3.7.16(후속 3.7.17/2.11.61), Nginx-UI 2.9.0·3.0.9(플러그인 라우트 3.0.2) → 최신 3.7.23·3.8.3·2.11.67 / 3.2.0. 방어: 어노테이션 조합 제거, write 토큰 회수, 클러스터 전 노드 업그레이드, 앞단에서 `X-Node-ID` 차단 | `PROXY6` | [KR](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) · [EN](95_traefik_nginxui_proxy_auth_bypass_dec2026/README_en.md) |
 | Fork PR 프리뷰 빌드 악용 — 11개 OSS 저장소 시크릿 탈취 (massimotest2028, 2026-12-18~19) | 머지 0건으로 **포크 PR 20건·11개 저장소·약 23시간**. Vercel·Netlify 프리뷰 빌드 7곳과 `workflow_run` 2곳(gemini-cli·genesis-world)이 PR 안 명령 한 줄(`package.json`·`vercel.json`·`netlify.toml`·`pyproject.toml`)을 그대로 실행해 환경변수·`.npmrc`·Vercel 토큰·**PID 1 메모리 `/proc/1/mem`(최대 160MB)의 `stsCredentials`·`buildOrder`**를 읽고 gzip+AES-256-GCM+RSA(키 15종)로 암호화해 `ntfy.sh`·공개 아티팩트로 반출·`exit(1)`로 빌드 실패 위장. **확인**: Gemini API 키(공개 아티팩트 812B)·Genesis 비공개 저장소 정보(11.7MB). **미확인**: 프리뷰 7곳 암호문 내용(nodejs.org는 시크릿 없음 공식 확인). 방어: Vercel Git Fork Protection·Netlify Require approval(빌드 **전** 승인), `workflow_run` 포크 체크아웃+시크릿 차단, Preview 시크릿·OIDC 역할 분리 | `FORKPR` | [KR](94_fork_pr_preview_secret_leak_dec2026/README.md) · [EN](94_fork_pr_preview_secret_leak_dec2026/README_en.md) |
 | Vite dev 서버 노출 CVE-2026-140097 백도어 — Claude Code·Codex·클라우드 자격증명 (2026-11-09 패치 · 12-11 KEV) | `--host`·`server.host`로 열린 dev 서버에서 로그인 없이 코드 실행 → `/_sw_rpc` 인메모리 임플란트가 AI 코딩 로그인·`.env`·SSH 키 수집, SIGINT·SIGTERM 무시(`kill -9` 필요), Docker 소켓 → sudoers. Censys 40,176(443 54%), 고정 6.4.6·7.3.8·8.1.7·8.2.6·8.3.7(8.2.5 npm 미배포) | `VITEKEY` | [KR](88_vite_dev_server_ai_key_backdoor_dec2026/README.md) · [EN](88_vite_dev_server_ai_key_backdoor_dec2026/README_en.md) |
 | Docker Hub 2026 — Security Metadata · Sandbox Kits · GitHub Actions OIDC (2026-12-18 공개) | AI 에이전트가 이미지를 고르는 첫 접점이 된 2026년 Docker Hub 정리. `Security metadata` 탭의 서명·SBOM·provenance는 **표시만 하고 Docker가 검증하지 않음** → `cosign verify`를 다이제스트로 강제. Sandbox Kits(867개, Cloud 134개)와 11월 `Launch` 버튼, 커뮤니티 킷 주의(CVE-2026-136998은 0.55.0에서 수정). GitHub Actions OIDC 단기 토큰(Team/Business/DHI/DSOS, GitHub만, login-action v4.5.0+), `Disable public repositories`·`Namespace access control` | `DOCKERHUB26` | [KR](86_dockerhub_2026_supply_chain_oidc_dec2026/README.md) · [EN](86_dockerhub_2026_supply_chain_oidc_dec2026/README_en.md) |
@@ -309,6 +311,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Traefik·Nginx-UI 프록시 인증 우회 6종 — Traefik·Nginx-UI 이미지 버전(3.7.0~3.7.11·<3.7.16·<3.7.17·v2 <2.11.60/61, <2.9.0·<3.0.9), auth+from-to-www-redirect, service.middlewares, crossProviderNamespaces, forwardAuth+authResponseHeaders, mcp:write·api:write 토큰, storage_config, X-Node-ID, load_module
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/95_traefik_nginxui_proxy_auth_bypass_dec2026/check_proxy_auth_bypass.sh
+bash check_proxy_auth_bypass.sh --self-test      # 자체 점검 45건
+bash check_proxy_auth_bypass.sh --dir ./k8s --dir ./deploy --json
+```
 
 ```bash
 # Fork PR 프리뷰 빌드·workflow_run 시크릿 노출 — workflow_run 포크 체크아웃·시크릿 참조, pull_request_target, write-all, vercel.json·netlify.toml 빌드 명령, prebuild·postinstall 후킹, .npmrc·.env·.vercel/project.json, ntfy.sh·/proc/1/mem·stsCredentials IOC (읽기 전용)
