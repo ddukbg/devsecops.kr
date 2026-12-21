@@ -1,0 +1,9 @@
+12월 18~19일, 계정 하나가 11개 오픈소스 저장소에 포크 PR 20건을 열었어요. 머지는 0건인데, PR을 열자마자 Vercel·Netlify 미리보기 빌드와 GitHub Actions가 PR 안 스크립트를 자동으로 실행했어요.
+
+Gemini CLI는 GEMINI_API_KEY가 암호화돼 공개 아티팩트(812B)로 올라갔고, Genesis는 비공개 저장소 정보를 아티팩트로 내보냈어요. Vercel·Netlify 프리뷰 빌드 7곳은 PID 1 메모리까지 읽어 AWS 단기 자격증명(stsCredentials)을 찾았어요.
+
+미리보기 7곳의 암호문 내용은 공격자만 풀 수 있어 시크릿 포함 여부는 미확인이고, nodejs.org는 "시크릿 없음"을 공식 확인했어요.
+
+우리 저장소, 포크 PR이 열리면 빌드가 자동으로 도나요? 댓글에 FORKPR 남기면 확인 방법과 점검 스크립트를 DM으로 보내드려요.
+
+#devsecops #devsecopskr #ForkPR #CICD #공급망보안
