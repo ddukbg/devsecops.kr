@@ -7,3 +7,9 @@ Anthropic이 Opus 5.6과 Sonnet 5.6을 공개했어요. 가격은 Opus 5.6이 �
 ---
 
 연말 프로모션으로 12월 21일부터 1월 3일까지 유료 플랜 사용량 한도가 최대 2배, 무료 리셋 1회도 제공돼요. 댓글에 OPUS56을 남겨 주시면 공식 데모 원본 영상 링크와 프롬프트 정리본을 DM으로 보내드릴게요. 어떤 데모가 제일 인상적이었는지 알려 주세요.
+
+라이브:
+- 인스타그램 https://www.instagram.com/reel/DhOxh8qtlNk/
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhOxOBwE7Hd
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhOxO1tk3et
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhOxPSGkzgT
