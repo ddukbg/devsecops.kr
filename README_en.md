@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword | Docs |
 | --- | --- | --- | --- |
+| 12-24 | [AWS Serverless MCP Server web app deployment tool template injection — the `--allow-write` recommended config and IAM role creation](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) — Text the AI coding agent reads from a PR or document becomes a deployment request value, and the local MCP server can **create resources, including IAM roles, in the user's AWS account** or **change the CloudFront Function**. `awslabs.aws-serverless-mcp-server < 0.2.5`, patched **0.2.5** (12-21), CVSS 4.0 **8.4** / 3.1 7.8 High, CWE-94 / CWE-1336, only with `--allow-write` (the README's recommended install example enables it), no hosted or remote mode. **Upgrading does not change resources already deployed** — review IAM roles in CloudFormation stacks. No in-the-wild exploitation or AWS-published PoC confirmed; not in CISA KEV (SSVC none). Read-only `check_aws_mcp_config.sh` (`--self-test` 39/39) | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | 12-23 | [Korea Credit Card Settlement (KOCES) SmartRPA breach — encrypted card numbers and a decryption function ran together](98_koces_smartrpa_card_leak_dec2026/README_en.md) — Unauthorized access 12-12 11:24 → discovered 12-16 18:51 (~4 days 7.5 hours) → reported 12-17 to FSS, KISA and PIPC. Leaked items: customer number, name, credit card number, cash-receipt mobile number. KOCES notice: “the encrypted credit card numbers managed by SmartRPA and a decryption-related function were executed together” → actual card number exposure cannot be ruled out; **expiry and CVC are not in the confirmed list**. SmartRPA supplied and outsourced-operated by Hanwoori IT (KOCES asset); VAN payment operates normally on a separate system. Partial patient data leaked at several hospitals with outsourced payments. Read-only `check_payment_key_separation.sh` (`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 12-23 | [orjson compact serializer heap buffer overflow — a debug_assert! that disappears in release builds](97_orjson_debug_assert_cve_2026_120506/README_en.md) — When `orjson.dumps()` closes nested arrays in the default compact format, the only capacity check is `debug_assert!(writer.remaining_mut() > 8)`, compiled out in release builds. The closing `]` then overwrites heap memory past the buffer (CWE-122; CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). Affected 3.10.6~3.13.0 on all platforms plus certain 3.8.x wheels. **No upstream patch** (PyPI latest 3.13.0, 12-23). Mitigations: nesting depth below 200 · migrate to `json`/`jiter`/`meteorjson` · do not downgrade. Read-only `check_orjson_exposure.sh` (`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
 | 12-23 | [W3C public Nu HTML Checker (vnu) RCE — 32 hours inside, all account passwords reset](96_w3c_html_checker_32h_breach_dec2026/README_en.md) — Intrusion 2026-12-19, 32 hours of internal movement, cut off 12-20 16:40 UTC. The checker's `schema`/`preset` parameters accepted arbitrary URLs (including `data:`), compiled Schematron → Saxon 9.1 → `Runtime.exec()` (GHSA-h42g-x9f9-rgvr, CVSS 3.1 **9.8 Critical**, no CVE). Treated as exposed: hashed account passwords, internal DB, staff/board mailboxes, internal docs, source/config. Fixed in **26.12.22**. Read-only `check_vnu_exposure.sh` (`--self-test` 37/37) | `W3C` | [KR](96_w3c_html_checker_32h_breach_dec2026/README.md) · [EN](96_w3c_html_checker_32h_breach_dec2026/README_en.md) |
@@ -128,7 +129,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 - [🚨 Korean incidents & data breaches](#kr-breach) — 31
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 26
 - [🔧 CI/CD · supply chain · runtime](#cicd) — 18
-- [🤖 AI security · practical guides](#ai-guide) — 23
+- [🤖 AI security · practical guides](#ai-guide) — 24
 - [Quick checks](#quick) — runnable read-only scripts
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -255,6 +256,7 @@ For teams deploying agents and teams defending against them, plus hands-on guide
 
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
+| AWS Serverless MCP Server template injection (CVE-2026-155803, 2026-12-21) | `deploy_webapp` renders deployment request values into the SAM template without neutralizing them — external content read by an agent can create IAM roles or change the CloudFront Function. `--allow-write` (README recommended config) and `< 0.2.5`; patched 0.2.5; upgrading leaves existing stacks as they are | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | Claude Opus 5.6 and Sonnet 5.6 launch + official demo videos (2026-12-21) | Same price, Free plan defaults to Sonnet 5.6, year-end limits up to 2× (12/21–1/3). Code-rendered syrup ad, redwood zoom and slow motion; 3D-software triceratops and Golden Gate Bridge; 300-piece puzzle (28→300) and circuit board (56/70→70/70). Claude 3D Builds, Duet, Fast mode; four safeguard areas | `OPUS56` | [KR](reel_32_opus_56_demos_dec2026/README.md) · [EN](reel_32_opus_56_demos_dec2026/README_en.md) |
 | Artex — an open-source AI hacking tool spreads worldwide (2026-12-21) | GitHub July → Baidu contest win 9/3 → linked to 68,000-person Korean bank breach → removed in October, ARTEX PRO circulates. AI-based attacks responded to 5 in July → 457 in November (91×), 290+ organizations in 60 countries, FBI FLASH (under three hours, 1,600+ consoles), AWS CIRT split (exposed long-lived keys ~half · IMDS ~third · unpatched apps), traces `artex`/`artx` and `artex/1.0` | `ARTEX` | [KR](90_artex_ai_hacking_tool_dec2026/README.md) · [EN](90_artex_ai_hacking_tool_dec2026/README_en.md) |
 | Claude Duet general availability (2026-12-10) | Waitlist gone, 153 countries — an agent that works before you ask, over 15,000+ connectors and a remote browser (Opus 5.5 by default). Approval requests down about one third for email, calendar and document work; payments and deletions still need a human; brokerage trades, bank transfers and other people's accounts are out of reach even when approved; an out-of-model classifier re-checks intent; passwords never reach the model; single-use cards at checkout — six-item admin checklist | `DUET` | [KR](claude-duet/README.md) · [EN](claude-duet/README_en.md) |
@@ -311,6 +313,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## Quick checks
+
+```bash
+# AWS Serverless MCP Server template injection — aws-serverless-mcp-server / --allow-write / autoApprove in MCP configs, pip/uvx cache, requirements and uv.lock versions < 0.2.5 (read-only, no transmission)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/99_aws_serverless_mcp_template_injection_dec2026/check_aws_mcp_config.sh
+bash check_aws_mcp_config.sh --self-test      # 39 self-test checks
+bash check_aws_mcp_config.sh --dir ~/.cursor --cache ~/.cache/uv --json
+```
+
 
 ```bash
 # Korea Credit Card Settlement (KOCES) SmartRPA breach — decrypt calls, hardcoded keys/SecretKeySpec, plaintext PAN/CVC columns, 0.0.0.0/0 allow, secrets in config, RPA/admin accounts, missing audit logging (read-only)

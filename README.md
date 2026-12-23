@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-24 | [AWS Serverless MCP Server 웹 앱 배포 도구 템플릿 주입 — --allow-write 권장 설정과 IAM 역할 생성](99_aws_serverless_mcp_template_injection_dec2026/README.md) — AI 코딩 에이전트가 읽은 외부 PR·문서의 문장이 배포 요청 값으로 들어가면, 로컬 MCP 서버가 사용자 AWS 권한으로 **IAM 역할 등 리소스 생성**·**CloudFront Function 변경** 가능. `awslabs.aws-serverless-mcp-server < 0.2.5`, 패치 **0.2.5**(12-21), CVSS 4.0 **8.4**·3.1 7.8 High, CWE-94·1336, `--allow-write`(README 권장 설정)에서만 발동, 호스팅·원격 모드 없음. **업그레이드는 이미 배포된 리소스를 바꾸지 않음** — CloudFormation 스택의 IAM 역할 검토. 야생 악용·AWS 공식 PoC 미확인, CISA KEV 미등재(SSVC none). 읽기 전용 `check_aws_mcp_config.sh`(`--self-test` 39/39) | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | 12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호와 복호화 함수가 함께 실행됐다](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근 → 12-16 18:51 인지(약 4일 7시간) → 12-17 금감원·KISA·개인정보위 신고. 유출 항목: 고객번호·이름·신용카드번호·현금영수증 관련 휴대전화번호. KOCES 공지 “SmartRPA에서 관리하는 암호화된 신용카드번호와 복호화 관련 함수가 함께 실행된 사실이 확인” → 실제 카드번호 일부 유출 가능성 배제 불가, **유효기간·CVC는 확인된 유출 항목에 미포함**. SmartRPA는 한우리아이티 공급·외주 운영(KOCES 자체 자산), VAN 결제는 별도 정상 운영. 결제 업무 위탁 다수 병원 환자 일부 유출. 읽기 전용 `check_payment_key_separation.sh`(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 12-23 | [orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다](97_orjson_debug_assert_cve_2026_120506/README.md) — `orjson.dumps()` 기본 컴팩트 포맷에서 중첩 배열을 닫을 때 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃됩니다. 닫는 `]`가 버퍼 밖 힙을 덮어쓰는 CWE-122 (CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. **업스트림 패치 없음**(PyPI 최신 3.13.0, 12-23). 완화: 중첩 깊이 200 미만 · `json`/`jiter`/`meteorjson` 전환 · 다운그레이드 금지. 읽기 전용 `check_orjson_exposure.sh`(`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
 | 12-23 | [W3C 공개 HTML 검사기(Nu HTML Checker) 취약점으로 32시간 내부 침해 — 전 계정 비밀번호 초기화](96_w3c_html_checker_32h_breach_dec2026/README.md) — 2026-12-19 침입·32시간 내부 이동·12-20 16:40 UTC 차단. 공개 HTML 검사기(Nu HTML Checker)의 `schema`·`preset` 파라미터가 임의 URL(`data:` 포함)을 받아 컴파일 → Schematron → Saxon 9.1 → `Runtime.exec()` (GHSA-h42g-x9f9-rgvr, CVSS 3.1 **9.8 Critical**, CVE 없음). 유출로 간주: 계정 해시 비밀번호·내부 DB·임직원/이사회 메일함·내부 문서·소스·설정. 고정 **26.12.22**. 읽기 전용 `check_vnu_exposure.sh`(`--self-test` 37/37) | `W3C` | [KR](96_w3c_html_checker_32h_breach_dec2026/README.md) · [EN](96_w3c_html_checker_32h_breach_dec2026/README_en.md) |
@@ -128,7 +129,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 31편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 18편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 24편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -256,6 +257,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| AWS Serverless MCP Server 템플릿 주입 (CVE-2026-155803, 2026-12-21) | deploy_webapp이 배포 요청 값을 검증·인용 없이 SAM 템플릿에 렌더 — 에이전트가 읽은 외부 콘텐츠로 IAM 역할 생성·CloudFront Function 변경. `--allow-write`(README 권장 설정)·`< 0.2.5`, 패치 0.2.5, 업그레이드해도 기존 스택은 그대로 | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | Claude Opus 5.6 · Sonnet 5.6 공식 출시 + 공식 데모 영상 (2026-12-21) | 가격 동결·무료 플랜 기본 Sonnet 5.6·연말 한도 최대 2배(12/21~1/3). 코드로 렌더링한 시럽 광고·레드우드 줌·슬로모션과 3D 소프트웨어로 만든 트리케라톱스·금문교, 300조각 퍼즐(28→300)·회로기판(56/70→70/70). Claude 3D Builds·Duet·Fast mode, 세이프가드 4영역 | `OPUS56` | [KR](reel_32_opus_56_demos_dec2026/README.md) · [EN](reel_32_opus_56_demos_dec2026/README_en.md) |
 | 아르텍스(Artex) — 오픈소스 AI 해킹 도구 전 세계 확산 (2026-12-21) | 7월 GitHub 공개 → 9/3 바이두 우승 → 한국 은행 6.8만 명 유출 연루 → 10월 삭제·ARTEX PRO 유통. AI 기반 공격 대응 7월 5건→11월 457건(91배), 60개국 290+ 조직, FBI FLASH(3시간 미만·1,600+ 콘솔), AWS CIRT 3갈래(노출 장기 키 약 절반·IMDS 약 1/3·미패치 앱), 흔적 `artex`/`artx`·`artex/1.0` | `ARTEX` | [KR](90_artex_ai_hacking_tool_dec2026/README.md) · [EN](90_artex_ai_hacking_tool_dec2026/README_en.md) |
 | 클로드 듀엣(Claude Duet) 정식 출시 (2026-12-10) | 대기자 명단 해제·153개국 — 커넥터 15,000+와 원격 브라우저로 먼저 일하는 에이전트(기본 Opus 5.5). 승인 요청은 이메일·일정·문서 작업 한정 약 1/3 감소, 결제·삭제는 사람이 승인, 승인해도 안 되는 동작(증권 거래·계좌 이체·타인 계정), 모델 밖 classifier 2차 판정, 비밀번호는 모델 미노출 경로로, 결제는 일회용 카드 — 팀 관리자 체크리스트 6항목 | `DUET` | [KR](claude-duet/README.md) · [EN](claude-duet/README_en.md) |
@@ -319,6 +321,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# AWS Serverless MCP Server 템플릿 주입 — MCP 설정의 aws-serverless-mcp-server·--allow-write·autoApprove, pip/uvx 캐시·requirements·uv.lock 버전 < 0.2.5 (읽기 전용 · 외부 전송 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/99_aws_serverless_mcp_template_injection_dec2026/check_aws_mcp_config.sh
+bash check_aws_mcp_config.sh --self-test      # 자체 점검 39건
+bash check_aws_mcp_config.sh --dir ~/.cursor --cache ~/.cache/uv --json
+```
+
 
 ```bash
 # 한국신용카드결제(KOCES) SmartRPA 침해 — decrypt 호출·하드코딩 키/SecretKeySpec·평문 카드번호/CVC 컬럼·0.0.0.0/0 허용·설정 파일 시크릿·RPA/admin 계정·감사 로그 부재 (읽기 전용)

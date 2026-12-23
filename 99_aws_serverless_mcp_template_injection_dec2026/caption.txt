@@ -1,0 +1,9 @@
+AWS Serverless MCP Server의 웹 앱 배포 도구(deploy_webapp)에서 템플릿 주입 취약점이 나왔어요. AI 코딩 에이전트가 읽은 외부 PR·문서의 문장이 배포 요청 값으로 들어가면, 개발자 본인 AWS 권한으로 IAM 역할 같은 리소스가 만들어질 수 있어요.
+
+영향 버전은 awslabs.aws-serverless-mcp-server 0.2.5 미만이고, --allow-write를 켜고 실행할 때만 발동해요. 문제는 AWS 공식 README의 권장 설정이 바로 이 옵션을 켠다는 점이에요.
+
+패치 0.2.5로 올려도 이미 배포된 CloudFormation 스택과 IAM 역할은 그대로 남아요. 업그레이드 뒤 기존 스택도 직접 봐야 해요.
+
+지금 쓰는 MCP 설정에 --allow-write가 있나요? 댓글에 AWSMCP 남기면 정리본과 점검 스크립트를 DM으로 보내드려요.
+
+#devsecops #devsecopskr #AWSMCP #AI보안 #클라우드보안
