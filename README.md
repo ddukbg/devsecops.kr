@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-23 | [orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다](97_orjson_debug_assert_cve_2026_120506/README.md) — `orjson.dumps()` 기본 컴팩트 포맷에서 중첩 배열을 닫을 때 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃됩니다. 닫는 `]`가 버퍼 밖 힙을 덮어쓰는 CWE-122 (CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. **업스트림 패치 없음**(PyPI 최신 3.13.0, 12-23). 완화: 중첩 깊이 200 미만 · `json`/`jiter`/`meteorjson` 전환 · 다운그레이드 금지. 읽기 전용 `check_orjson_exposure.sh`(`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
 | 12-23 | [W3C 공개 HTML 검사기(Nu HTML Checker) 취약점으로 32시간 내부 침해 — 전 계정 비밀번호 초기화](96_w3c_html_checker_32h_breach_dec2026/README.md) — 2026-12-19 침입·32시간 내부 이동·12-20 16:40 UTC 차단. 공개 HTML 검사기(Nu HTML Checker)의 `schema`·`preset` 파라미터가 임의 URL(`data:` 포함)을 받아 컴파일 → Schematron → Saxon 9.1 → `Runtime.exec()` (GHSA-h42g-x9f9-rgvr, CVSS 3.1 **9.8 Critical**, CVE 없음). 유출로 간주: 계정 해시 비밀번호·내부 DB·임직원/이사회 메일함·내부 문서·소스·설정. 고정 **26.12.22**. 읽기 전용 `check_vnu_exposure.sh`(`--self-test` 37/37) | `W3C` | [KR](96_w3c_html_checker_32h_breach_dec2026/README.md) · [EN](96_w3c_html_checker_32h_breach_dec2026/README_en.md) |
 | 12-22 | [Claude Opus 5.6 · Sonnet 5.6 공식 출시 + 실제 공식 데모 영상 모음 (2026-12-21)](reel_32_opus_56_demos_dec2026/README.md) — 2026-12-21 Anthropic 발표. 가격 동결(Opus 5.6 입력 $4·출력 $20, Sonnet 5.6 입력 $2·출력 $10)과 무료 플랜 기본 모델 **Sonnet 5.6** 교체. 12-21~1-3 16:00 PT eligible Pro·Max·Ultra·Team·Enterprise 사용량 **최대 2배** + 무료 banked reset 1회(12-24 23:59 PT까지). **영상 생성 모델이 아니라 코드로 렌더링** — 팬케이크 시럽 20초 광고, 레드우드 숲→원자 연속 줌, 물풍선·우유·성냥·팝콘 슬로모션, 지구 300조각 퍼즐(5.5 28 → 5.6 300), 트리케라톱스 3D(약 32시간), 금문교 Blender, 모터 회로기판(56/70 → 70/70). 새 기능 Claude 3D Builds·Claude Duet·Fast mode(2.5배·$8/$40). 세이프가드 4영역(생물·사이버보안·암호학·LLM 사전학습 연구), CVE Rediscovery 91.2%(5.5 81.2%, 세이프가드 끈 내부 평가). 공식 데모 원본 링크 7개·비교표·세이프가드 요약 | `OPUS56` | [KR](reel_32_opus_56_demos_dec2026/README.md) · [EN](reel_32_opus_56_demos_dec2026/README_en.md) |
 | 12-22 | [Traefik 3.7 · Nginx-UI 프록시 인증 우회 6종 — 라우터·연결·어노테이션·스텝업·서비스 토큰](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) — Traefik 3건(CVE-2026-88877 CVSS 4.0 **9.3 Critical** `from-to-www-redirect` 자식 라우터 인증 우회 · CVE-2026-121966 `7.0` ForwardAuth 커넥션 풀 NTLM/Negotiate 신원 유출 · CVE-2026-85594 `7.0` `service.middlewares`가 `crossProviderNamespaces` 우회)와 Nginx-UI 3건(CVE-2026-156548 `8.7` `X-Node-ID` step-up 우회 · GHSA-7r99 `7.2` write 서비스 토큰이 `nginx -t`로 root 코드 실행 · GHSA-8f3g `4.3` 노드 릴레이 `storage_config` 노출). 고정 3.7.12·3.7.11·2.11.60/3.7.16(후속 2.11.61/3.7.17)·2.9.0/3.0.9, 최신 **3.7.23·3.8.3·2.11.67 / 3.2.0**. 야생 악용·KEV 미확인. 읽기 전용 `check_proxy_auth_bypass.sh`(`--self-test` 45/45) | `PROXY6` | [KR](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) · [EN](95_traefik_nginxui_proxy_auth_bypass_dec2026/README_en.md) |
@@ -125,7 +126,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 30편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 17편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 18편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -214,6 +215,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다 (CVE-2026-120506) | **릴리즈 빌드에서 사라지는 검사**. `orjson.dumps()`가 중첩 배열을 닫을 때의 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃 → 닫는 `]`가 버퍼 밖 힙을 덮어쓴다(CWE-122, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. 업스트림 패치 없음(12-23 PyPI 최신 3.13.0), Mageia 10·openSUSE Tumbleweed 자체 백포트. 완화: 중첩 깊이 200 미만 제한·표준 `json`/`jiter`/`meteorjson` 전환·다운그레이드 금지. 방어: 설치 버전·`orjson.dumps()` 호출 지점·의존성 핀 점검 스크립트 | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
 | W3C Nu HTML Checker(vnu) RCE — 32시간 내부 침해 · 전 계정 비밀번호 초기화 (2026-12-19~22) | **공개 HTML 검사기의 무인증 RCE**. `schema`·`preset` 파라미터가 `data:` URL을 포함한 임의 스키마를 받아 컴파일 → Schematron → 번들 Saxon 9.1 reflexive Java 확장 → `java.lang.Runtime.exec()`·`unparsed-text()`. 웹 서비스(jar·war·npm·Docker)는 명령 실행+파일 읽기, Maven+Saxon-HE는 파일 읽기, CLI 단독은 무영향. W3C는 32시간 내부 이동 후 계정 해시 비밀번호·내부 DB·메일함 유출로 간주하고 전 계정 비밀번호 초기화. 패치 26.12.22(내장 프리셋만 허용·Schematron·Saxon 제거). 방어: 업그레이드·로그의 `schema=`/`preset=` 점검(POST 본문 한계)·검사기 계정 자격증명 전부 교체·내부망 격리 | `W3C` | [KR](96_w3c_html_checker_32h_breach_dec2026/README.md) · [EN](96_w3c_html_checker_32h_breach_dec2026/README_en.md) |
 | Traefik 3.7 · Nginx-UI 프록시 인증 우회 6종 (2026-08~12 GitHub Advisory) | **프록시·관리 콘솔 인증 우회 6건**. Traefik: 인증 어노테이션 + `from-to-www-redirect` Ingress에 리다이렉트만 단 자식 라우터(`Host: www.example.com:x` → 인증 없이 200 + secret), ForwardAuth 공유 커넥션 풀의 NTLM/Negotiate 신원 재사용, Service 어노테이션 `service.middlewares`가 `crossProviderNamespaces` 우회. Nginx-UI: `X-Node-ID` 헤더로 OTP·패스키 step-up 우회(설정 쓰기·재시작·자동 백업을 공격자 S3로), write 서비스 토큰이 `load_module` 검사 우회 → `nginx -t`가 root로 `.so` 로드, 노드 릴레이가 자식 `storage_config` 반환. 고정 Traefik 3.7.12·3.7.11·2.11.60/3.7.16(후속 3.7.17/2.11.61), Nginx-UI 2.9.0·3.0.9(플러그인 라우트 3.0.2) → 최신 3.7.23·3.8.3·2.11.67 / 3.2.0. 방어: 어노테이션 조합 제거, write 토큰 회수, 클러스터 전 노드 업그레이드, 앞단에서 `X-Node-ID` 차단 | `PROXY6` | [KR](95_traefik_nginxui_proxy_auth_bypass_dec2026/README.md) · [EN](95_traefik_nginxui_proxy_auth_bypass_dec2026/README_en.md) |
 | Fork PR 프리뷰 빌드 악용 — 11개 OSS 저장소 시크릿 탈취 (massimotest2028, 2026-12-18~19) | 머지 0건으로 **포크 PR 20건·11개 저장소·약 23시간**. Vercel·Netlify 프리뷰 빌드 7곳과 `workflow_run` 2곳(gemini-cli·genesis-world)이 PR 안 명령 한 줄(`package.json`·`vercel.json`·`netlify.toml`·`pyproject.toml`)을 그대로 실행해 환경변수·`.npmrc`·Vercel 토큰·**PID 1 메모리 `/proc/1/mem`(최대 160MB)의 `stsCredentials`·`buildOrder`**를 읽고 gzip+AES-256-GCM+RSA(키 15종)로 암호화해 `ntfy.sh`·공개 아티팩트로 반출·`exit(1)`로 빌드 실패 위장. **확인**: Gemini API 키(공개 아티팩트 812B)·Genesis 비공개 저장소 정보(11.7MB). **미확인**: 프리뷰 7곳 암호문 내용(nodejs.org는 시크릿 없음 공식 확인). 방어: Vercel Git Fork Protection·Netlify Require approval(빌드 **전** 승인), `workflow_run` 포크 체크아웃+시크릿 차단, Preview 시크릿·OIDC 역할 분리 | `FORKPR` | [KR](94_fork_pr_preview_secret_leak_dec2026/README.md) · [EN](94_fork_pr_preview_secret_leak_dec2026/README_en.md) |
@@ -315,6 +317,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — 설치 orjson 버전·dist-info·pyproject/requirements/uv.lock/poetry.lock 핀(3.10.6~3.13.0, 3.8.4~3.8.9 일부), orjson.dumps() 호출 지점·OPT_SERIALIZE_NUMPY (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/97_orjson_debug_assert_cve_2026_120506/check_orjson_exposure.sh
+bash check_orjson_exposure.sh --self-test      # 자체 점검 46건
+bash check_orjson_exposure.sh --dir ./repo --json
+```
+
 
 ```bash
 # W3C Nu HTML Checker(vnu) RCE — npm vnu-jar·Maven nu.validator:validator·validator/validator 컨테이너 태그(26.12.22 미만 경고), servlet.Main·vnu.war 노출, 액세스 로그 schema=/preset= data: URL·외부 호스트·비정형 .sch·Java XPath (읽기 전용)
