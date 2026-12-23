@@ -20,3 +20,10 @@ CVSS는 4.0 기준 8.4 High, 3.1 기준 7.8 High예요. 12월 24일 기준 야�
 지금 할 일은 세 가지예요. 내 MCP 설정에서 이 서버와 --allow-write 옵션을 확인하고, 0.2.5 이상으로 올리거나 옵션을 빼고, deploy_webapp으로 만든 스택의 IAM 역할과 CloudFront Function을 살펴보는 거예요.
 
 읽기 전용 점검 스크립트와 국·영문 정리본은 프로필 GitHub의 99_aws_serverless_mcp_template_injection_dec2026 폴더에 있어요. 댓글에 AWSMCP를 남기면 DM으로 링크를 보내드려요.
+
+
+라이브:
+- 인스타그램 https://www.instagram.com/p/DhTmf7sI1OM/
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhTm-ijE1Qk
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhTm_VoE4QF
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhTnADik4qg
