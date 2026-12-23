@@ -25,14 +25,13 @@
 
 | Time | Event |
 | --- | --- |
-| 2026-12-17 01:49 | `vnu-jar` **26.12.17** published — last vulnerable npm release |
 | 2026-12-19 | Attacker runs commands on the servers behind `validator.w3.org/nu` through the flaw; moves internally with SSH keys and system passwords (including credentials used by configuration and backup systems) |
 | 12-19 ~ 12-20 | **32 hours**: read access to many servers, configuration management and source code repositories. Copied hashed account-password directory, internal databases (member/participant), staff and board mailboxes, internal documents/tickets, source/config and inter-server credentials. Searched stolen mail for payment, banking and cryptocurrency terms → suspected financial motive |
 | 2026-12-20 | Alert about an **access token W3C had not created** led to discovery. Affected services shut down, keys/tokens revoked, attacker addresses blocked. **No attacker activity since 16:40 UTC** |
-| 2026-12-20 13:15 | Three fix commits authored (`cf8fa88594`, `d604c23c94`, `f180e4c48f`) |
+| 2026-12-20 | Three fix commits authored (`cf8fa88594`, `d604c23c94`, `f180e4c48f`) |
 | 2026-12-21 | W3C publishes incident report, resets all account passwords, suspends HTML validator plus CSS, i18n, Feed, RDF and Link validators |
-| 2026-12-22 09:44 | `vnu-jar` **26.12.22** on npm (GitHub Actions trusted publishing) |
-| 2026-12-22 10:54 | `GHSA-h42g-x9f9-rgvr` published (CVSS 9.8, no CVE) |
+| 2026-12-22 09:44 | `vnu-jar` **26.12.22** on npm |
+| 2026-12-22 | `GHSA-h42g-x9f9-rgvr` published (CVSS 9.8, no CVE) |
 | 2026-12-22 11:26 | `nu.validator:validator` 26.12.22 on Maven Central |
 | 2026-12-22 12:53~12:56 | GitHub `latest` release and `ghcr.io/validator/validator:latest` image rebuilt |
 | 2026-12-22 19:10 | Homebrew `vnu` formula still 26.12.17 |
