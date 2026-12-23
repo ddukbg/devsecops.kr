@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호와 복호화 함수가 함께 실행됐다](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근 → 12-16 18:51 인지(약 4일 7시간) → 12-17 금감원·KISA·개인정보위 신고. 유출 항목: 고객번호·이름·신용카드번호·현금영수증 관련 휴대전화번호. KOCES 공지 “SmartRPA에서 관리하는 암호화된 신용카드번호와 복호화 관련 함수가 함께 실행된 사실이 확인” → 실제 카드번호 일부 유출 가능성 배제 불가, **유효기간·CVC는 확인된 유출 항목에 미포함**. SmartRPA는 한우리아이티 공급·외주 운영(KOCES 자체 자산), VAN 결제는 별도 정상 운영. 결제 업무 위탁 다수 병원 환자 일부 유출. 읽기 전용 `check_payment_key_separation.sh`(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 12-23 | [orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다](97_orjson_debug_assert_cve_2026_120506/README.md) — `orjson.dumps()` 기본 컴팩트 포맷에서 중첩 배열을 닫을 때 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃됩니다. 닫는 `]`가 버퍼 밖 힙을 덮어쓰는 CWE-122 (CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. **업스트림 패치 없음**(PyPI 최신 3.13.0, 12-23). 완화: 중첩 깊이 200 미만 · `json`/`jiter`/`meteorjson` 전환 · 다운그레이드 금지. 읽기 전용 `check_orjson_exposure.sh`(`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
 | 12-23 | [W3C 공개 HTML 검사기(Nu HTML Checker) 취약점으로 32시간 내부 침해 — 전 계정 비밀번호 초기화](96_w3c_html_checker_32h_breach_dec2026/README.md) — 2026-12-19 침입·32시간 내부 이동·12-20 16:40 UTC 차단. 공개 HTML 검사기(Nu HTML Checker)의 `schema`·`preset` 파라미터가 임의 URL(`data:` 포함)을 받아 컴파일 → Schematron → Saxon 9.1 → `Runtime.exec()` (GHSA-h42g-x9f9-rgvr, CVSS 3.1 **9.8 Critical**, CVE 없음). 유출로 간주: 계정 해시 비밀번호·내부 DB·임직원/이사회 메일함·내부 문서·소스·설정. 고정 **26.12.22**. 읽기 전용 `check_vnu_exposure.sh`(`--self-test` 37/37) | `W3C` | [KR](96_w3c_html_checker_32h_breach_dec2026/README.md) · [EN](96_w3c_html_checker_32h_breach_dec2026/README_en.md) |
 | 12-22 | [Claude Opus 5.6 · Sonnet 5.6 공식 출시 + 실제 공식 데모 영상 모음 (2026-12-21)](reel_32_opus_56_demos_dec2026/README.md) — 2026-12-21 Anthropic 발표. 가격 동결(Opus 5.6 입력 $4·출력 $20, Sonnet 5.6 입력 $2·출력 $10)과 무료 플랜 기본 모델 **Sonnet 5.6** 교체. 12-21~1-3 16:00 PT eligible Pro·Max·Ultra·Team·Enterprise 사용량 **최대 2배** + 무료 banked reset 1회(12-24 23:59 PT까지). **영상 생성 모델이 아니라 코드로 렌더링** — 팬케이크 시럽 20초 광고, 레드우드 숲→원자 연속 줌, 물풍선·우유·성냥·팝콘 슬로모션, 지구 300조각 퍼즐(5.5 28 → 5.6 300), 트리케라톱스 3D(약 32시간), 금문교 Blender, 모터 회로기판(56/70 → 70/70). 새 기능 Claude 3D Builds·Claude Duet·Fast mode(2.5배·$8/$40). 세이프가드 4영역(생물·사이버보안·암호학·LLM 사전학습 연구), CVE Rediscovery 91.2%(5.5 81.2%, 세이프가드 끈 내부 평가). 공식 데모 원본 링크 7개·비교표·세이프가드 요약 | `OPUS56` | [KR](reel_32_opus_56_demos_dec2026/README.md) · [EN](reel_32_opus_56_demos_dec2026/README_en.md) |
@@ -124,7 +125,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 30편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 31편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 18편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 23편
@@ -137,6 +138,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호 + 복호화 함수 실행](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근, 12-16 18:51 인지, 12-17 신고. 고객번호·이름·신용카드번호·현금영수증 휴대전화번호 유출. 암호화 저장이었지만 **복호화 관련 함수가 함께 실행**된 사실 확인 → 실제 번호 유출 가능성 배제 불가(유효기간·CVC 미포함). 한우리아이티 공급·외주 운영 SmartRPA, VAN은 별도 정상. 위탁 병원 환자 이름·주소 일부 유출. 확인/미확인 구분, 카드 키 분리 점검 체크리스트, 읽기 전용 스크립트(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 2026-12-21 | [국내 '비로그인 쪽문' 3건 — 현대차증권 19,225명 · SC제일은행 236명 · 호스팅케이알 API](93_kr_noauth_backdoor_trio_dec2026/README.md) — 12-21 하루에 공개된 세 건 모두 인증 없이 응답하는 조회 창구에서 시작. 현대차증권 19,225명·11개 항목(12-18 23:00 침해, 실명확인번호·계좌비밀번호 암호화) · SC제일은행 236명·이용자 번호·입출금 계좌번호(12-13 18:03~23:40 5시간 37분, 로그인 없는 관리자용 서비스→메인프레임 무검증 호출, 이체 시도 모두 실패) · 호스팅케이알 이름·이메일·도메인명(계정 변경 조회 API 무단 호출 추정, 규모 미공개). 공통 빈틈 인증 생략·권한 검증 누락·호출량 제한 없음, 확인/미확인 구분, 비로그인·관리자 창구 3분 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `NOAUTH` | [KR](93_kr_noauth_backdoor_trio_dec2026/README.md) · [EN](93_kr_noauth_backdoor_trio_dec2026/README_en.md) |
 | 2026-12-20 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 12-18 09:42 외부 비정상 접속 정황 → 12-20 유출 확인·80,839명 개별 통지, 그 전날 한수원(16,993명)에 이은 공공 인증 경로 사고. 유출 9개 항목(아이디·성명·성별·생년월일·이메일·주소·전화·휴대전화·직책, 고객별 3~9개), 고유식별정보·민감정보 미유출. 확인/미확인 구분, 인증 경계 3분 점검, 읽기 전용 스크립트(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
 | 2026-12-20 | [한수원 인터넷망 전자조달 인증 취약점 — 전·현직 임직원 16,993명 개인정보 유출](89_khnp_extranet_auth_breach_dec2026/README.md) — 12-12 08:43 발생, 12-17 19:50 정부 요청 긴급 점검 중 확인(5일 11시간), 12-20 공지. 유자격공급자관리시스템(전자조달) 웹 인증 취약점으로 이름·사번·소속부서·과거 내선번호 조회. 협력업체 정보·주민등록번호·주소·원전 중요 기술정보 미유출, 원전 제어망은 물리적 분리 | `KHNP17K` | [KR](89_khnp_extranet_auth_breach_dec2026/README.md) · [EN](89_khnp_extranet_auth_breach_dec2026/README_en.md) |
@@ -317,6 +319,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 한국신용카드결제(KOCES) SmartRPA 침해 — decrypt 호출·하드코딩 키/SecretKeySpec·평문 카드번호/CVC 컬럼·0.0.0.0/0 허용·설정 파일 시크릿·RPA/admin 계정·감사 로그 부재 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/98_koces_smartrpa_card_leak_dec2026/check_payment_key_separation.sh
+bash check_payment_key_separation.sh --self-test      # 자체 점검 26건
+bash check_payment_key_separation.sh --dir ./repo --json
+```
+
 
 ```bash
 # orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — 설치 orjson 버전·dist-info·pyproject/requirements/uv.lock/poetry.lock 핀(3.10.6~3.13.0, 3.8.4~3.8.9 일부), orjson.dumps() 호출 지점·OPT_SERIALIZE_NUMPY (읽기 전용)
