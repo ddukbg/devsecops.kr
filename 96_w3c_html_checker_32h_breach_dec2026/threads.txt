@@ -16,3 +16,10 @@ W3C가 공개 HTML 검사기(Nu HTML Checker)의 취약점으로 내부망까지
 이미 공개된 서버였거나 외부에서 요청할 수 있었던 vnu 서비스는 침해된 것으로 보고, 26.12.22로 올린 뒤 액세스 로그에서 presets에 없는 schema·preset 값(data: URL 같은 것)을 찾아보세요. POST 본문은 보통 액세스 로그에 남지 않으니 로그가 깨끗해도 안심하면 안 돼요. 검사기 계정이 읽을 수 있던 SSH 키·클라우드 자격증명·토큰은 전부 교체하고, 검사기는 내부망과 메타데이터에서 떨어뜨려 두세요.
 
 정리본과 읽기 전용 점검 스크립트는 프로필 GitHub의 96_w3c_html_checker_32h_breach_dec2026 폴더에 있어요. 댓글에 W3C를 남기면 DM으로 링크를 보내드려요.
+
+
+라이브:
+- 인스타그램 https://www.instagram.com/p/DhRc3WfI5VA/
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhRdUIDk0V7
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhRdU8lkxqU
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhRdV1xkzkQ
