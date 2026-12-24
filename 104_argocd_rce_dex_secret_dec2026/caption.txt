@@ -1,0 +1,9 @@
+Kubernetes 배포 도구 Argo CD의 보안 권고 3건이 CVE 번호를 받았어요. 둘은 repo-server 명령 실행 Critical이에요.
+
+커밋한 심볼릭 링크로 .git/HEAD를 덮어쓰는 경로와, helmCharts releaseName에 --post-renderer=/bin/sh를 넣는 경로예요. 둘 다 CVSS 3.1 9.9, 고정 3.4.19·3.5.13·3.6.7이고 두 번째는 applications,get 하나면 돼요.
+
+Dex 건(CVSS 4.0 8.2)은 /tmp/dex.yaml에 평문 SSO 비밀을 0644로 쓰는 문제, 고정은 3.4.15·3.5.9·3.6.3이에요. 악용·KEV 등재는 아직 없어요.
+
+우리 Argo CD 버전과 kustomize.buildOptions 확인해 보셨어요? 댓글에 ARGOCD3 남기면 정리본과 점검 스크립트를 DM으로 보내요.
+
+#devsecops #devsecopskr #ArgoCD #CVE2026159562 #쿠버네티스
