@@ -16,3 +16,10 @@
 지금 확인할 건 세 가지예요. 첫째, 공개 조회 API 응답에 화면에 쓰지 않는 필드가 있는지 보기. 둘째, 응답 DTO를 허용 목록으로 분리해서 보낼 항목만 담기. 셋째, 비로그인 조회 API에 호출 제한과 대량 조회 경보 걸기.
 
 응답을 화면에서 숨기거나 CSS로 가리는 건 조치가 아니에요. 서버가 응답을 만들 때 빼야 합니다. 읽기 전용 점검 스크립트와 국·영문 정리본은 프로필 GitHub의 101_hyundaicard_f12_api_exposure_dec2026 폴더에 있어요. 댓글에 F12API를 남겨도 DM으로 링크를 보내드려요.
+
+
+라이브:
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhUeRUdHzyO
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhUeSI8H53O
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhUedBUH8EI
+- 인스타그램 https://www.instagram.com/p/DhUd6Zco0HV/
