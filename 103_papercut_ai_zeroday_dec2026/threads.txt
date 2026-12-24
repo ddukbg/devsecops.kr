@@ -16,3 +16,9 @@ Anthropic은 자체 탐지로 이상 활동을 포착한 뒤 Claude로 잠재 �
 점검은 세 가지예요. 방화벽·포트포워딩·리버스프록시로 외부에서 닿는지 확인해 차단하기, 공식 IoC 8가지(모르는 관리자 계정, server/lib-ext 설치 안 한 플러그인, server.log 누락·잘림, 원인 모를 재시작, 낯선 아웃바운드 연결 등)로 흔적 보기, 12월 29일 패치 당일 적용할 유지보수 창 잡기예요.
 
 패치가 나온 뒤 24~48시간 안에 자동화 봇이 패치를 리버스 엔지니어링해 무기화할 수 있다고 PaperCut이 경고했어요. 정리본과 읽기 전용 점검 스크립트는 프로필 GitHub의 103_papercut_ai_zeroday_dec2026 폴더에 있어요. 댓글에 PAPERCUT 남겨도 DM으로 보내드려요.
+
+라이브:
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhWNfapE_g6
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhWNgRZE9N0
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhWNhMYk6bd
+- 인스타그램 https://www.instagram.com/p/DhWM95po2ff/
