@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-24 | [현대카드 가맹점주 정보 약 84만 건 유출 — 2016년 외주 개발 '가맹점별 적립률 조회' 응답값에 개인정보 6종](101_hyundaicard_f12_api_exposure_dec2026/README.md) — 개보위 제출 자료(김형연 의원실·뉴스1 13:15)에 사고 원인이 **'개발 실수'** 로 명시. 2016년 외주 개발·비로그인 공개 페이지 '가맹점별 적립률 조회' API가 원래는 가맹점명·적립률만 내려줘야 했는데, 개발 오류로 **가맹점주 이름·예금주명·전화번호·자택주소·이메일·계좌번호 6종**을 응답값에 포함. **F12 → Network**에서 화면에 없는 값이 그대로 보이고, 비로그인 API 반복 호출로 수집. 12.4 사고 → 12.6 12:00 대량 조회 포착 → 12.6 12:40 악성 IP 차단·불필요 출력정보 삭제 → 12.8 신고 → 12.10 금감원 현장점검 → 12.22 부회장 SNS 사과 → 12.23 KBS 단독 “암호화 계좌번호도 풀렸다”(회사 조사 중) → 12.24 개보위 자료. 규모 **약 80만 명/84만 건/154만 건** 세는 단위 차이 병기, 주민등록번호·카드 결제 정보 미유출. 읽기 전용 `check_api_excessive_exposure.sh`(`--self-test` 27/27) | `F12API` | [KR](101_hyundaicard_f12_api_exposure_dec2026/README.md) · [EN](101_hyundaicard_f12_api_exposure_dec2026/README_en.md) |
 | 12-24 | [은행연합회 대출모집인 조회 시스템 해킹 — 대출모집인 약 5.9만 명 개인정보 유출, 주민등록번호 포함 (2026-12-24)](reel_33_kfb_59k_breach_dec2026/README.md) — 은행연합회 공지 기준 **12-21** 외부에서 비정상적인 방법으로 대출모집인 조회 시스템에 접근, **12-22 새벽 02시 31분경** 유출 인지 후 공격 IP 차단, 12-24 개인정보보호위원회 등 신고·개별 통지. 유출 항목: 성명·**주민등록번호**·휴대전화번호·대출모집인 등록번호·금융회사 소속·계약정보·주소, 일부는 등록심사 증빙서류(신분증 사본 등) 기재사항. 2차 피해 미확인, 침입 경로·공격자는 조사 중. 안내 문자에 URL·링크 없음·비밀번호 요구 없음, 상담센터 02-3705-5021. 실무 3점검: 조회 API 응답 최소화·마스킹, 이상 IP 차단 뒤 세션·API 키·권한 전수 점검, 대출모집인 명의도용 확인(어카운트인포·엠세이퍼). 읽기 전용 점검 스크립트 `check_lookup_portal_security.sh`(`--self-test` 21/21) | `KFB59K` | [KR](reel_33_kfb_59k_breach_dec2026/README.md) · [EN](reel_33_kfb_59k_breach_dec2026/README_en.md) |
 | 12-24 | [n8n 2026-12-23 보안 업데이트 — 노드 3개(Code·Onfleet·Edit Image)로 호스트 코드 실행](100_n8n_node_rce_dec2026/README.md) — 격주 보안 업데이트 7건(High 5·Medium 2). 그중 3건(Code·Onfleet·Edit Image, CVSS 4.0 **8.7 High**)은 워크플로 작성 권한이 있는 멤버가 **n8n 프로세스 권한의 호스트 코드 실행**·**인스턴스 암호화 키 읽기**까지 가는 경로이고 `Execute Command` 노드를 꺼 둬도 우회된다. 패치 **v1 1.123.112 · v2 2.50.19 · v3 3.7.5(stable) · 3.8.1(beta)**, n8n Cloud 자동 패치, 7건 모두 CVE 없음, 야생 악용·공개 PoC·CISA KEV 미확인. 임시 완화 `NODES_EXCLUDE`(code·onfleet·notion·editImage + 기본 차단 유지). 읽기 전용 `check_n8n_exposure.sh`(`--self-test` 57/57) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | 12-24 | [AWS Serverless MCP Server 웹 앱 배포 도구 템플릿 주입 — --allow-write 권장 설정과 IAM 역할 생성](99_aws_serverless_mcp_template_injection_dec2026/README.md) — AI 코딩 에이전트가 읽은 외부 PR·문서의 문장이 배포 요청 값으로 들어가면, 로컬 MCP 서버가 사용자 AWS 권한으로 **IAM 역할 등 리소스 생성**·**CloudFront Function 변경** 가능. `awslabs.aws-serverless-mcp-server < 0.2.5`, 패치 **0.2.5**(12-21), CVSS 4.0 **8.4**·3.1 7.8 High, CWE-94·1336, `--allow-write`(README 권장 설정)에서만 발동, 호스팅·원격 모드 없음. **업그레이드는 이미 배포된 리소스를 바꾸지 않음** — CloudFormation 스택의 IAM 역할 검토. 야생 악용·AWS 공식 PoC 미확인, CISA KEV 미등재(SSVC none). 읽기 전용 `check_aws_mcp_config.sh`(`--self-test` 39/39) | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
@@ -141,6 +142,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-24 | [현대카드 가맹점주 정보 약 84만 건 유출 — 2016년 외주 개발 '가맹점별 적립률 조회' 응답값에 개인정보 6종](101_hyundaicard_f12_api_exposure_dec2026/README.md) — 개보위 제출 자료에 원인 **'개발 실수'** 명시(뉴스1 13:15). 로그인 없이 열린 '가맹점별 적립률 조회' API 응답이 가맹점명·적립률만이어야 했는데 개발 오류로 **가맹점주 이름·예금주명·전화번호·자택주소·이메일·계좌번호 6종**이 그대로 포함돼 **F12 → Network**로 보였다. 12.6 12:40 악성 IP 차단·응답값 삭제, KBS “암호화 계좌번호도 풀렸다” 보도(조사 중). 80만 명/84만 건/154만 건 단위 차이, 주민등록번호·카드 결제 정보 미유출. 과다 데이터 노출(OWASP API3) 정리, 응답 DTO·필드 허용 목록 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `F12API` | [KR](101_hyundaicard_f12_api_exposure_dec2026/README.md) · [EN](101_hyundaicard_f12_api_exposure_dec2026/README_en.md) |
 | 2026-12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호 + 복호화 함수 실행](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근, 12-16 18:51 인지, 12-17 신고. 고객번호·이름·신용카드번호·현금영수증 휴대전화번호 유출. 암호화 저장이었지만 **복호화 관련 함수가 함께 실행**된 사실 확인 → 실제 번호 유출 가능성 배제 불가(유효기간·CVC 미포함). 한우리아이티 공급·외주 운영 SmartRPA, VAN은 별도 정상. 위탁 병원 환자 이름·주소 일부 유출. 확인/미확인 구분, 카드 키 분리 점검 체크리스트, 읽기 전용 스크립트(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 2026-12-21 | [국내 '비로그인 쪽문' 3건 — 현대차증권 19,225명 · SC제일은행 236명 · 호스팅케이알 API](93_kr_noauth_backdoor_trio_dec2026/README.md) — 12-21 하루에 공개된 세 건 모두 인증 없이 응답하는 조회 창구에서 시작. 현대차증권 19,225명·11개 항목(12-18 23:00 침해, 실명확인번호·계좌비밀번호 암호화) · SC제일은행 236명·이용자 번호·입출금 계좌번호(12-13 18:03~23:40 5시간 37분, 로그인 없는 관리자용 서비스→메인프레임 무검증 호출, 이체 시도 모두 실패) · 호스팅케이알 이름·이메일·도메인명(계정 변경 조회 API 무단 호출 추정, 규모 미공개). 공통 빈틈 인증 생략·권한 검증 누락·호출량 제한 없음, 확인/미확인 구분, 비로그인·관리자 창구 3분 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `NOAUTH` | [KR](93_kr_noauth_backdoor_trio_dec2026/README.md) · [EN](93_kr_noauth_backdoor_trio_dec2026/README_en.md) |
 | 2026-12-20 | [한국산업인력공단 NCS·직무능력은행 인증 절차 우회 — 고객 80,839명 개인정보 유출](91_hrdk_ncs_auth_breach_dec2026/README.md) — 12-18 09:42 외부 비정상 접속 정황 → 12-20 유출 확인·80,839명 개별 통지, 그 전날 한수원(16,993명)에 이은 공공 인증 경로 사고. 유출 9개 항목(아이디·성명·성별·생년월일·이메일·주소·전화·휴대전화·직책, 고객별 3~9개), 고유식별정보·민감정보 미유출. 확인/미확인 구분, 인증 경계 3분 점검, 읽기 전용 스크립트(`--self-test` 23/23) | `HRDK80K` | [KR](91_hrdk_ncs_auth_breach_dec2026/README.md) · [EN](91_hrdk_ncs_auth_breach_dec2026/README_en.md) |
@@ -324,6 +326,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 현대카드 F12 과다 응답 — OpenAPI·Express·Spring·FastAPI 코드와 JSON 응답 샘플에서 민감 필드 과다 반환·응답 DTO 미분리·비로그인 조회 라우트 점검 (읽기 전용 · 네트워크 호출 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/101_hyundaicard_f12_api_exposure_dec2026/check_api_excessive_exposure.sh
+bash check_api_excessive_exposure.sh --self-test      # 자체 점검 27건
+bash check_api_excessive_exposure.sh --dir . --json
+```
 
 ```bash
 # n8n 2026-12-23 보안 업데이트 — compose·Dockerfile·package.json·.env의 n8n 버전(v1 <1.123.112 · v2 <2.50.19 · v3 <3.7.5/3.8.1)과 NODES_EXCLUDE(code·onfleet·notion·editImage, 기본 차단 유지) 점검 (읽기 전용 · Docker 데몬·네트워크 호출 없음)
