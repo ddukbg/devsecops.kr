@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-24 | [n8n 2026-12-23 보안 업데이트 — 노드 3개(Code·Onfleet·Edit Image)로 호스트 코드 실행](100_n8n_node_rce_dec2026/README.md) — 격주 보안 업데이트 7건(High 5·Medium 2). 그중 3건(Code·Onfleet·Edit Image, CVSS 4.0 **8.7 High**)은 워크플로 작성 권한이 있는 멤버가 **n8n 프로세스 권한의 호스트 코드 실행**·**인스턴스 암호화 키 읽기**까지 가는 경로이고 `Execute Command` 노드를 꺼 둬도 우회된다. 패치 **v1 1.123.112 · v2 2.50.19 · v3 3.7.5(stable) · 3.8.1(beta)**, n8n Cloud 자동 패치, 7건 모두 CVE 없음, 야생 악용·공개 PoC·CISA KEV 미확인. 임시 완화 `NODES_EXCLUDE`(code·onfleet·notion·editImage + 기본 차단 유지). 읽기 전용 `check_n8n_exposure.sh`(`--self-test` 57/57) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | 12-24 | [AWS Serverless MCP Server 웹 앱 배포 도구 템플릿 주입 — --allow-write 권장 설정과 IAM 역할 생성](99_aws_serverless_mcp_template_injection_dec2026/README.md) — AI 코딩 에이전트가 읽은 외부 PR·문서의 문장이 배포 요청 값으로 들어가면, 로컬 MCP 서버가 사용자 AWS 권한으로 **IAM 역할 등 리소스 생성**·**CloudFront Function 변경** 가능. `awslabs.aws-serverless-mcp-server < 0.2.5`, 패치 **0.2.5**(12-21), CVSS 4.0 **8.4**·3.1 7.8 High, CWE-94·1336, `--allow-write`(README 권장 설정)에서만 발동, 호스팅·원격 모드 없음. **업그레이드는 이미 배포된 리소스를 바꾸지 않음** — CloudFormation 스택의 IAM 역할 검토. 야생 악용·AWS 공식 PoC 미확인, CISA KEV 미등재(SSVC none). 읽기 전용 `check_aws_mcp_config.sh`(`--self-test` 39/39) | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | 12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호와 복호화 함수가 함께 실행됐다](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근 → 12-16 18:51 인지(약 4일 7시간) → 12-17 금감원·KISA·개인정보위 신고. 유출 항목: 고객번호·이름·신용카드번호·현금영수증 관련 휴대전화번호. KOCES 공지 “SmartRPA에서 관리하는 암호화된 신용카드번호와 복호화 관련 함수가 함께 실행된 사실이 확인” → 실제 카드번호 일부 유출 가능성 배제 불가, **유효기간·CVC는 확인된 유출 항목에 미포함**. SmartRPA는 한우리아이티 공급·외주 운영(KOCES 자체 자산), VAN 결제는 별도 정상 운영. 결제 업무 위탁 다수 병원 환자 일부 유출. 읽기 전용 `check_payment_key_separation.sh`(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 12-23 | [orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다](97_orjson_debug_assert_cve_2026_120506/README.md) — `orjson.dumps()` 기본 컴팩트 포맷에서 중첩 배열을 닫을 때 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃됩니다. 닫는 `]`가 버퍼 밖 힙을 덮어쓰는 CWE-122 (CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. **업스트림 패치 없음**(PyPI 최신 3.13.0, 12-23). 완화: 중첩 깊이 200 미만 · `json`/`jiter`/`meteorjson` 전환 · 다운그레이드 금지. 읽기 전용 `check_orjson_exposure.sh`(`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
@@ -128,7 +129,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 31편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 18편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 19편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 24편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -216,6 +217,7 @@
 
 빌드 파이프라인·개발자 계정·배포 자격증명에서 시작하는 침해와, 그 파이프라인이 배포하는 런타임(JDK·NGINX·Node.js) 취약점입니다.
 
+| n8n 2026-12-23 보안 업데이트 — Code·Onfleet·Edit Image 노드 호스트 코드 실행 (GHSA 7건) | **워크플로 작성 멤버면 호스트 코드 실행**. Code 노드 HTTP 요청 agent 옵션(`GHSA-2mww-g3mx-q2gq`) · Onfleet `Resource` 미검증(`GHSA-74cg-w924-5fhq`, `Execute Command`를 꺼 둬도 동작·암호화 키 읽기) · Edit Image v1·v1.1 색상·연산자(`GHSA-grmv-q83v-hvpr`) — 셋 다 CVSS 4.0 **8.7**, `PR:L`(무인증 아님). 패치 **1.123.112 · 2.50.19 · 3.7.5 · 3.8.1**, Cloud 자동 패치. 남은 4건: Binary Data 7.1 · 커뮤니티 패키지 7.5 · MySQL 5.8 · External Secrets 6.0. 임시 완화 `NODES_EXCLUDE`(기본 목록 대체 주의) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
 | orjson 컴팩트 직렬화기 힙 버퍼 오버플로 — debug_assert!가 릴리즈 빌드에서 사라진다 (CVE-2026-120506) | **릴리즈 빌드에서 사라지는 검사**. `orjson.dumps()`가 중첩 배열을 닫을 때의 버퍼 용량 검사가 `debug_assert!(writer.remaining_mut() > 8)` 한 줄뿐이고 릴리즈 빌드에서 컴파일 아웃 → 닫는 `]`가 버퍼 밖 힙을 덮어쓴다(CWE-122, CVSS 3.1 **9.8 Critical**). 영향 3.10.6~3.13.0 전 플랫폼 + 3.8.x 일부 휠. 업스트림 패치 없음(12-23 PyPI 최신 3.13.0), Mageia 10·openSUSE Tumbleweed 자체 백포트. 완화: 중첩 깊이 200 미만 제한·표준 `json`/`jiter`/`meteorjson` 전환·다운그레이드 금지. 방어: 설치 버전·`orjson.dumps()` 호출 지점·의존성 핀 점검 스크립트 | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
@@ -321,6 +323,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# n8n 2026-12-23 보안 업데이트 — compose·Dockerfile·package.json·.env의 n8n 버전(v1 <1.123.112 · v2 <2.50.19 · v3 <3.7.5/3.8.1)과 NODES_EXCLUDE(code·onfleet·notion·editImage, 기본 차단 유지) 점검 (읽기 전용 · Docker 데몬·네트워크 호출 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/100_n8n_node_rce_dec2026/check_n8n_exposure.sh
+bash check_n8n_exposure.sh --self-test      # 자체 점검 57건
+bash check_n8n_exposure.sh --dir . --json
+```
 
 ```bash
 # AWS Serverless MCP Server 템플릿 주입 — MCP 설정의 aws-serverless-mcp-server·--allow-write·autoApprove, pip/uvx 캐시·requirements·uv.lock 버전 < 0.2.5 (읽기 전용 · 외부 전송 없음)

@@ -1,0 +1,9 @@
+n8n 2026-12-23 보안 업데이트로 7건(High 5·Medium 2)이 공개됐어요. 그중 3건은 워크플로를 만들 수 있는 멤버가 Code·Onfleet·Edit Image 노드로 n8n 서버 권한의 코드 실행까지 갈 수 있는 경로예요.
+
+Execute Command 노드를 꺼 둬도 우회되고, Onfleet은 인스턴스 암호화 키까지 읽을 수 있어요. 세 건 모두 CVSS 4.0 8.7이고 무인증이 아니라 워크플로 작성 권한이 있는 멤버 기준이에요.
+
+패치는 v1 1.123.112 · v2 2.50.19 · v3 3.7.5(stable) · 3.8.1(beta)예요. n8n Cloud는 자동 패치고, 셀프 호스팅 Docker·npm만 직접 올려야 해요.
+
+지금 쓰는 n8n은 셀프 호스팅인가요, Cloud인가요? 댓글에 N8NRCE 남기면 정리본과 점검 스크립트를 DM으로 보내드려요.
+
+#devsecops #devsecopskr #n8n #자동화보안 #RCE

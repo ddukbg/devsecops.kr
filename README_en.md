@@ -12,6 +12,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 | Date | Topic | DM keyword | Docs |
 | --- | --- | --- | --- |
+| 12-24 | [n8n security update, 23 December 2026 — host code execution through three nodes (Code, Onfleet, Edit Image)](100_n8n_node_rce_dec2026/README_en.md) — seven advisories (High 5, Moderate 2); three of them (Code · Onfleet · Edit Image, CVSS 4.0 **8.7 High**) let a member who can create workflows reach **host code execution as the n8n process** and **read the instance encryption key**, and work even with `Execute Command` disabled. Fixed in **v1 1.123.112 · v2 2.50.19 · v3 3.7.5 (stable) · 3.8.1 (beta)**; n8n Cloud patched automatically. No CVE for any of the seven; no in-the-wild exploitation, public PoC or CISA KEV entry found. Temporary mitigation `NODES_EXCLUDE` (code · onfleet · notion · editImage, keeping the defaults). Read-only `check_n8n_exposure.sh` (`--self-test` 57/57) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | 12-24 | [AWS Serverless MCP Server web app deployment tool template injection — the `--allow-write` recommended config and IAM role creation](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) — Text the AI coding agent reads from a PR or document becomes a deployment request value, and the local MCP server can **create resources, including IAM roles, in the user's AWS account** or **change the CloudFront Function**. `awslabs.aws-serverless-mcp-server < 0.2.5`, patched **0.2.5** (12-21), CVSS 4.0 **8.4** / 3.1 7.8 High, CWE-94 / CWE-1336, only with `--allow-write` (the README's recommended install example enables it), no hosted or remote mode. **Upgrading does not change resources already deployed** — review IAM roles in CloudFormation stacks. No in-the-wild exploitation or AWS-published PoC confirmed; not in CISA KEV (SSVC none). Read-only `check_aws_mcp_config.sh` (`--self-test` 39/39) | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | 12-23 | [Korea Credit Card Settlement (KOCES) SmartRPA breach — encrypted card numbers and a decryption function ran together](98_koces_smartrpa_card_leak_dec2026/README_en.md) — Unauthorized access 12-12 11:24 → discovered 12-16 18:51 (~4 days 7.5 hours) → reported 12-17 to FSS, KISA and PIPC. Leaked items: customer number, name, credit card number, cash-receipt mobile number. KOCES notice: “the encrypted credit card numbers managed by SmartRPA and a decryption-related function were executed together” → actual card number exposure cannot be ruled out; **expiry and CVC are not in the confirmed list**. SmartRPA supplied and outsourced-operated by Hanwoori IT (KOCES asset); VAN payment operates normally on a separate system. Partial patient data leaked at several hospitals with outsourced payments. Read-only `check_payment_key_separation.sh` (`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
 | 12-23 | [orjson compact serializer heap buffer overflow — a debug_assert! that disappears in release builds](97_orjson_debug_assert_cve_2026_120506/README_en.md) — When `orjson.dumps()` closes nested arrays in the default compact format, the only capacity check is `debug_assert!(writer.remaining_mut() > 8)`, compiled out in release builds. The closing `]` then overwrites heap memory past the buffer (CWE-122; CVE-2026-120506 · GHSA-x24x-6cph-g679, CVSS 3.1 **9.8 Critical**). Affected 3.10.6~3.13.0 on all platforms plus certain 3.8.x wheels. **No upstream patch** (PyPI latest 3.13.0, 12-23). Mitigations: nesting depth below 200 · migrate to `json`/`jiter`/`meteorjson` · do not downgrade. Read-only `check_orjson_exposure.sh` (`--self-test` 46/46) | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
@@ -128,7 +129,7 @@ Folders are grouped into topic collections. Pick a topic below; every folder has
 
 - [🚨 Korean incidents & data breaches](#kr-breach) — 31
 - [☸️ Kubernetes · cloud · network](#k8s-cloud) — 26
-- [🔧 CI/CD · supply chain · runtime](#cicd) — 18
+- [🔧 CI/CD · supply chain · runtime](#cicd) — 19
 - [🤖 AI security · practical guides](#ai-guide) — 24
 - [Quick checks](#quick) — runnable read-only scripts
 
@@ -215,6 +216,7 @@ Where infrastructure actually breaks: proxies, ingress controllers, cluster poli
 
 Breaches that start from build pipelines, developer accounts and deployment credentials, plus runtime CVEs in what those pipelines ship (JDK, NGINX, Node.js).
 
+| n8n security update, 23 December 2026 — host code execution via Code · Onfleet · Edit Image nodes (7 GHSAs) | **Any member who can create workflows reaches host code execution**. Code node HTTP request agent options (`GHSA-2mww-g3mx-q2gq`) · Onfleet `Resource` not validated (`GHSA-74cg-w924-5fhq`, works with `Execute Command` disabled, reads the encryption key) · Edit Image v1/v1.1 color and operator params (`GHSA-grmv-q83v-hvpr`) — all CVSS 4.0 **8.7**, `PR:L` (not unauthenticated). Fixed **1.123.112 · 2.50.19 · 3.7.5 · 3.8.1**, Cloud auto-patched. The other four: Binary Data 7.1 · community packages 7.5 · MySQL 5.8 · External Secrets 6.0. `NODES_EXCLUDE` workaround (replaces the default list) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | Topic | Summary | DM keyword | Docs |
 | --- | --- | --- | --- |
 | orjson compact serializer heap buffer overflow — a debug_assert! that disappears in release builds (CVE-2026-120506) | **The check that is not there in release builds**. The capacity check before writing the closing `]` in `orjson.dumps()` is a single `debug_assert!(writer.remaining_mut() > 8)` compiled out in release builds → the `]` overwrites heap memory past the buffer (CWE-122, CVSS 3.1 **9.8 Critical**). Affected 3.10.6~3.13.0 on all platforms plus certain 3.8.x wheels. No upstream patch (PyPI latest 3.13.0 as of 12-23); Mageia 10 and openSUSE Tumbleweed shipped backports. Mitigations: nesting depth below 200, stdlib `json`/`jiter`/`meteorjson`, do not downgrade. Defence: check the installed version, `orjson.dumps()` call sites and dependency pins | `ORJSON` | [KR](97_orjson_debug_assert_cve_2026_120506/README.md) · [EN](97_orjson_debug_assert_cve_2026_120506/README_en.md) |
@@ -313,6 +315,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## Quick checks
+
+```bash
+# n8n security update, 23 December 2026 — n8n version in compose / Dockerfile / package.json / .env (v1 <1.123.112 · v2 <2.50.19 · v3 <3.7.5 or <3.8.1) and NODES_EXCLUDE (code · onfleet · notion · editImage, defaults kept) — read-only, no Docker daemon or network calls
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/100_n8n_node_rce_dec2026/check_n8n_exposure.sh
+bash check_n8n_exposure.sh --self-test      # 57 self-test checks
+bash check_n8n_exposure.sh --dir . --json
+```
 
 ```bash
 # AWS Serverless MCP Server template injection — aws-serverless-mcp-server / --allow-write / autoApprove in MCP configs, pip/uvx cache, requirements and uv.lock versions < 0.2.5 (read-only, no transmission)
