@@ -18,3 +18,9 @@
 왓챠는 계정 변경이나 추가 결제 사례가 없고 비밀번호·결제수단 변경은 필요 없다고 안내했어요. 홈플러스 임직원은 사내 비밀번호와 같은 비밀번호를 쓰는 외부 서비스도 함께 바꾸는 게 좋아요.
 
 상세 정리본과 점검 스크립트는 프로필의 GitHub 링크에서 확인해 주세요 (102_watcha_homeplus_breach_dec2026). 댓글에 WATCHAHP를 남겨도 DM으로 보내드려요.
+
+라이브:
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhU5ZHmEylG
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhU5Z5Jk1ZJ
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhU5asjE_3G
+- 인스타그램 https://www.instagram.com/p/DhU5A2SI4DF/
