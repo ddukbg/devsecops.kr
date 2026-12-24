@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-25 | [PaperCut NG/MF AI 생성 다단계 제로데이 — 인터넷 노출 서버 표적 악용, 패치 12-29 08:00 KST](103_papercut_ai_zeroday_dec2026/README.md) — PaperCut 공지(12-24): 보안 인텔리전스 그룹·Anthropic 보안 연구팀의 비공개 브리핑, **복잡한 AI 생성 다단계 공격**이 개발·사용 중이며 인터넷에서 닿는 NG/MF 서버 **표적 악용을 인지**한다고 밝혔다. Anthropic이 Claude로 잠재 익스플로잇을 식별해 자체 연구실에서 재현한 뒤 CVD 정책으로 제보. 패치 **26.0.8 · 25.0.15**는 **2026-12-29 08:00 KST**(12-28 23:00 UTC) · **26.0.7·25.0.14도 포함** · 24 이하 백포트 불가 → 26.x 선행 · Hive·Pocket·Mobility Print·Print Deploy 무영향 · 리버스프록시 단독 보호 아님·VPN 권장 · 패치 후 **24~48시간** 자동 봇 무기화 경고 · IoC 8가지 · CVE·공격자·피해 서버 수는 미확인. 읽기 전용 `check_papercut_exposure.sh`(`--self-test` 31/31) | `PAPERCUT` | [KR](103_papercut_ai_zeroday_dec2026/README.md) · [EN](103_papercut_ai_zeroday_dec2026/README_en.md) |
 | 12-24 | [왓챠 개인정보 유출(695명) · 홈플러스 사내 정보시스템 해킹(임직원 8,700~8,800명)](102_watcha_homeplus_breach_dec2026/README.md) — 왓챠 공지(12-23): 12.21 개별구매 선물하기 조회 취약점으로 회원 **694명** 선물 정보 **1,289건** 열람 + TV 로그인 인증번호를 무작위로 **수백만 번** 입력해 회원 **1명** 계정 접속(총 695명). 12.21 19시경 차단·보강·수정, 12.22 KISA 신고, 계정 변경·추가 결제 없음. 홈플러스는 12.20 16:30 외부 공격자가 **사내 정보시스템(인트라넷)** 에 불법 접근해 임직원 **8,700~8,800명** 유출(성명·생년월일·휴대전화번호·해시 UID·암호화된 비밀번호), 고객 정보 유출 정황 미확인. 읽기 전용 `check_auth_ratelimit_and_idor.sh`(`--self-test` 30/30) | `WATCHAHP` | [KR](102_watcha_homeplus_breach_dec2026/README.md) · [EN](102_watcha_homeplus_breach_dec2026/README_en.md) |
 | 12-24 | [현대카드 가맹점주 정보 약 84만 건 유출 — 2016년 외주 개발 '가맹점별 적립률 조회' 응답값에 개인정보 6종](101_hyundaicard_f12_api_exposure_dec2026/README.md) — 개보위 제출 자료(김형연 의원실·뉴스1 13:15)에 사고 원인이 **'개발 실수'** 로 명시. 2016년 외주 개발·비로그인 공개 페이지 '가맹점별 적립률 조회' API가 원래는 가맹점명·적립률만 내려줘야 했는데, 개발 오류로 **가맹점주 이름·예금주명·전화번호·자택주소·이메일·계좌번호 6종**을 응답값에 포함. **F12 → Network**에서 화면에 없는 값이 그대로 보이고, 비로그인 API 반복 호출로 수집. 12.4 사고 → 12.6 12:00 대량 조회 포착 → 12.6 12:40 악성 IP 차단·불필요 출력정보 삭제 → 12.8 신고 → 12.10 금감원 현장점검 → 12.22 부회장 SNS 사과 → 12.23 KBS 단독 “암호화 계좌번호도 풀렸다”(회사 조사 중) → 12.24 개보위 자료. 규모 **약 80만 명/84만 건/154만 건** 세는 단위 차이 병기, 주민등록번호·카드 결제 정보 미유출. 읽기 전용 `check_api_excessive_exposure.sh`(`--self-test` 27/27) | `F12API` | [KR](101_hyundaicard_f12_api_exposure_dec2026/README.md) · [EN](101_hyundaicard_f12_api_exposure_dec2026/README_en.md) |
 | 12-24 | [은행연합회 대출모집인 조회 시스템 해킹 — 대출모집인 약 5.9만 명 개인정보 유출, 주민등록번호 포함 (2026-12-24)](reel_33_kfb_59k_breach_dec2026/README.md) — 은행연합회 공지 기준 **12-21** 외부에서 비정상적인 방법으로 대출모집인 조회 시스템에 접근, **12-22 새벽 02시 31분경** 유출 인지 후 공격 IP 차단, 12-24 개인정보보호위원회 등 신고·개별 통지. 유출 항목: 성명·**주민등록번호**·휴대전화번호·대출모집인 등록번호·금융회사 소속·계약정보·주소, 일부는 등록심사 증빙서류(신분증 사본 등) 기재사항. 2차 피해 미확인, 침입 경로·공격자는 조사 중. 안내 문자에 URL·링크 없음·비밀번호 요구 없음, 상담센터 02-3705-5021. 실무 3점검: 조회 API 응답 최소화·마스킹, 이상 IP 차단 뒤 세션·API 키·권한 전수 점검, 대출모집인 명의도용 확인(어카운트인포·엠세이퍼). 읽기 전용 점검 스크립트 `check_lookup_portal_security.sh`(`--self-test` 21/21) | `KFB59K` | [KR](reel_33_kfb_59k_breach_dec2026/README.md) · [EN](reel_33_kfb_59k_breach_dec2026/README_en.md) |
@@ -133,7 +134,7 @@
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 32편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 19편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 24편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 25편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -264,6 +265,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| PaperCut NG/MF AI 생성 다단계 제로데이 — 인터넷 노출 서버 표적 악용 (2026-12-24 공지) | PaperCut 공지: 보안 인텔리전스 그룹·Anthropic 보안 연구팀 브리핑으로 **AI 생성 다단계 공격**이 개발·사용 중이며 인터넷에서 닿는 NG/MF 서버 **표적 악용 인지**. Anthropic이 Claude로 잠재 익스플로잇 식별·연구실 재현 후 CVD 제보. 패치 **26.0.8·25.0.15** 2026-12-29 08:00 KST · 26.0.7·25.0.14도 포함 · 24 이하 백포트 불가 · Hive/Pocket/Mobility Print/Print Deploy 무영향 · 리버스프록시 보호 아님 · 24~48시간 봇 무기화 · IoC 8가지 · 읽기 전용 스크립트(`--self-test` 31/31) | `PAPERCUT` | [KR](103_papercut_ai_zeroday_dec2026/README.md) · [EN](103_papercut_ai_zeroday_dec2026/README_en.md) |
 | AWS Serverless MCP Server 템플릿 주입 (CVE-2026-155803, 2026-12-21) | deploy_webapp이 배포 요청 값을 검증·인용 없이 SAM 템플릿에 렌더 — 에이전트가 읽은 외부 콘텐츠로 IAM 역할 생성·CloudFront Function 변경. `--allow-write`(README 권장 설정)·`< 0.2.5`, 패치 0.2.5, 업그레이드해도 기존 스택은 그대로 | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
 | Claude Opus 5.6 · Sonnet 5.6 공식 출시 + 공식 데모 영상 (2026-12-21) | 가격 동결·무료 플랜 기본 Sonnet 5.6·연말 한도 최대 2배(12/21~1/3). 코드로 렌더링한 시럽 광고·레드우드 줌·슬로모션과 3D 소프트웨어로 만든 트리케라톱스·금문교, 300조각 퍼즐(28→300)·회로기판(56/70→70/70). Claude 3D Builds·Duet·Fast mode, 세이프가드 4영역 | `OPUS56` | [KR](reel_32_opus_56_demos_dec2026/README.md) · [EN](reel_32_opus_56_demos_dec2026/README_en.md) |
 | 아르텍스(Artex) — 오픈소스 AI 해킹 도구 전 세계 확산 (2026-12-21) | 7월 GitHub 공개 → 9/3 바이두 우승 → 한국 은행 6.8만 명 유출 연루 → 10월 삭제·ARTEX PRO 유통. AI 기반 공격 대응 7월 5건→11월 457건(91배), 60개국 290+ 조직, FBI FLASH(3시간 미만·1,600+ 콘솔), AWS CIRT 3갈래(노출 장기 키 약 절반·IMDS 약 1/3·미패치 앱), 흔적 `artex`/`artx`·`artex/1.0` | `ARTEX` | [KR](90_artex_ai_hacking_tool_dec2026/README.md) · [EN](90_artex_ai_hacking_tool_dec2026/README_en.md) |
@@ -328,6 +330,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# PaperCut NG/MF AI 다단계 제로데이 — 설치 경로·버전(26.0.x·25.0.x·24 이하), server/lib-ext/ 플러그인, server.log 누락·잘림·수정, 9191/9192/9193/9195 LISTEN 노출 점검 (읽기 전용 · 네트워크 호출 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/103_papercut_ai_zeroday_dec2026/check_papercut_exposure.sh
+bash check_papercut_exposure.sh --self-test      # 자체 점검 31건
+bash check_papercut_exposure.sh --path "/opt/PaperCut NG" --json
+```
 
 ```bash
 # 왓챠 695명·홈플러스 임직원 8,700~8,800명 — 인증번호(OTP) 시도 제한·잠금, 객체 조회 권한(IDOR), IP 허용목록만 있는 접근 통제, 약한 비밀번호 해시, 인트라넷 MFA 설정 점검 (읽기 전용 · 네트워크 호출 없음)
