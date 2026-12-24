@@ -16,3 +16,10 @@ n8n Cloud라면 자동 패치라 조치할 게 없어요. 셀프 호스팅 Docke
 지금 할 일은 세 가지예요. 첫째, 셀프 호스팅이면 패치 버전으로 올리기. 둘째, 당장 못 올리면 NODES_EXCLUDE에 code·onfleet·notion·editImage를 넣기. 이때 기본 차단 목록(executeCommand·localFileTrigger)을 덮어쓰게 되니 함께 넣어야 해요. 셋째, 업그레이드 전까지 비신뢰 사용자의 워크플로 생성·편집 권한을 회수하기.
 
 7건 모두 CVE 번호는 없고, 12월 24일 기준 야생 악용이나 CISA KEV 등재는 확인되지 않았어요. 읽기 전용 점검 스크립트와 국·영문 정리본은 프로필 GitHub의 100_n8n_node_rce_dec2026 폴더에 있어요. 댓글에 N8NRCE를 남겨도 DM으로 링크를 보내드려요.
+
+
+라이브:
+- 인스타그램 https://www.instagram.com/p/DhUENDUI3XO/
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhUEoUqExjA
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhUEzVVk4-8
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhUFElyE9TY
