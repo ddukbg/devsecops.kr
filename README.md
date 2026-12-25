@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-25 | [네이버클라우드 공공기관용 관리형 쿠버네티스(NKS) 해킹 — 일부 고객사 관리자 이메일·전화번호 유출 (2026-12-25)](reel_35_navercloud_nks_breach_dec2026/README.md) — 공공기관용 클라우드 NKS에서 외부 공격자 비정상 접근, **일부 고객사 관리자 계정의 이메일 주소·전화번호 일부** 유출. 사고 인지 즉시 외부 접근 차단·관리자 인증 수단 파기, 개인정보보호위원회·KISA 신고(보도별 12-23~24). 영향은 공공기관용 클라우드 NKS 이용 일부 고객사 관리자 계정에 한정·서비스 이용자 피해는 없었다고 회사 측, 원인·침해 경로·정확한 규모는 조사 중. 읽기 전용 `check_k8s_admin_audit.sh`(`--self-test` 20/20) | `NAVERNKS` | [KR](reel_35_navercloud_nks_breach_dec2026/README.md) · [EN](reel_35_navercloud_nks_breach_dec2026/README_en.md) |
 | 12-25 | [일본 마이나포털(MynaPortal) 대규모 정보 유출 가능성 — 전자신청·법인설립 원스톱 부정 접근, 약 30만 명·마이넘버 0.9만·계좌번호 1.1만](106_japan_mynaportal_breach_dec2026/README.md) — デジタル庁 2026-12-25: 마이나포털에서 쓰는 電子申請システム(ぷったりサービス)·法人設立等ワンストップサービス에 외부 부정 접근. **12-19 복수 오류 탐지 → 당일 외부 통신 차단·두 서비스 중지**, 12-25 유출 가능성 발표 — 약 **30만 명**(마이넘버 **0.9만 명**, 계좌번호 **1.1만 명**, 메일·전화 집계 중). 주로 **신청을 완료하지 않고 중단한 데이터 일부**, 계좌번호는 신청서에 직접 기재·예금액 아님. 발표 시점 2차 피해 없음, 대상자 순차 통지(시기 미정), 국민용 18개 기능+API 7종 중단, **2027년 1월 초 복구 목표**, 마이나포털 본체·마이나보험증·마이넘버카드·공금수취계좌 영향 없음, 원인·침입 경로·공격자 조사 중. 같은 날 관세청 86만 명 건과의 연관성 미확인. 읽기 전용 `check_portal_access_audit.sh`(`--self-test` 62/62) | `MYNA300K` | [KR](106_japan_mynaportal_breach_dec2026/README.md) · [EN](106_japan_mynaportal_breach_dec2026/README_en.md) |
 | 12-25 | [관세청 여행자 휴대품 세관신고 웹 AI 해킹 — 약 86만 명 정보 노출 추정 (2026-12-25)](reel_34_customs_860k_ai_hack_dec2026/README.md) — 관세청 보도자료 인용 보도 기준 **12-22** 여행자 휴대품 세관신고 웹에서 **AI를 활용한 해킹으로 판단되는 비정상적 접근** 확인·즉시 긴급 차단, **약 86만 명** 정보 노출 추정. 유출 추정 항목: 성명·생년월일·**여권번호 앞 3자리**(뒤 6자리 가림 처리)·일부 세관신고 내역·동반 가족 수·승무원 여부. 12-24 긴급대책회의, 해킹 과정·원인 정밀 분석, 국가정보원·한국인터넷진흥원 합동 시스템 점검 요청, 유출 의심 정보주체 전원 유출 안내문 발송 예정·사과. 확정 인원·AI 기법·침입 경로는 조사 중. 관세청 고객지원센터 125, 환급·미납 안내로 링크 클릭·앱 설치 요구 없음. 읽기 전용 `check_web_bot_rate_limit.sh`(`--self-test` 27/27) | `CUSTOMS86` | [KR](reel_34_customs_860k_ai_hack_dec2026/README.md) · [EN](reel_34_customs_860k_ai_hack_dec2026/README_en.md) |
 | 12-25 | [리눅스 anacron 업스트림 백도어 — 1년 전 커밋에 숨은 4KB 열쇠, /tmp 파일 하나로 root 실행](105_anacron_upstream_backdoor_dec2026/README.md) — Google Security가 2026-12-24 oss-security에 공개, **CVE-2026-159651**(CVSS 3.1 **7.0 High**, CWE-506 Embedded Malicious Code). 2025-12-15 커밋 `2ae4c002`(작성 Henri P, "add support for checking scripts", Debian 버그 #1120956)가 정상 해시 검사 기능인 척 들어가, `readtab.c` `err_msgs[]`에 base64로 숨긴 SHA-256과 일치하는 **4KB `/tmp/anacron-XXXXXXX`** 파일이 있으면 그 내용을 **root로 실행**한다(로그 숨김 패치 포함, 잠금 경쟁 필요). 영향 **anacron 2.3-46~2.3-53**(Ubuntu 26.10 데스크톱 기본 설치 **2.3-50ubuntu1**, Kali rolling·Raspbian testing). 고정 **2.3-53.1**(Debian 2026-12-24 리버트, 12-25 testing 반영) · Ubuntu 27.04 proposed **2.3-53.1ubuntu1** · Ubuntu 26.10 **2.3-50ubuntu1.1** 진행 중(Launchpad #2194102). 비영향 Debian 12·13, Ubuntu 26.04 LTS·24.04·22.04. 실행 흔적은 `/tmp/anacron-*`의 `Message-ID` 마커(grep). 페이로드 내용·작성자·야생 악용·KEV·국내 노출 미확인. 읽기 전용 `check_anacron_backdoor.sh`(`--self-test` 47/47) | `ANACRON` | [KR](105_anacron_upstream_backdoor_dec2026/README.md) · [EN](105_anacron_upstream_backdoor_dec2026/README_en.md) |
@@ -135,7 +136,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 33편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 34편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 21편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 25편
@@ -148,6 +149,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-25 | [네이버클라우드 공공기관용 관리형 쿠버네티스(NKS) 해킹 — 일부 고객사 관리자 이메일·전화번호 유출](reel_35_navercloud_nks_breach_dec2026/README.md) — 12-23 NKS 비정상 접근 인지→즉시 외부 접근 차단·관리자 인증 수단 파기, 개보위·KISA 신고(보도별 23~24일), NKS 구성에 필요한 관리자 계정 이메일·전화번호 일부 유출, 일부 고객사 관리자 계정 한정·서비스 이용자 피해 없음(회사 측), 6만5천 개 이상 기업·기관 이용·공공기관용은 물리 분리(데일리시큐), 원인·경로·규모 조사 중 | `NAVERNKS` | [KR](reel_35_navercloud_nks_breach_dec2026/README.md) · [EN](reel_35_navercloud_nks_breach_dec2026/README_en.md) |
 | 2026-12-25 | [관세청 여행자 휴대품 세관신고 웹 AI 해킹 — 약 86만 명 정보 노출 추정](reel_34_customs_860k_ai_hack_dec2026/README.md) — 12-22 AI 활용 해킹으로 판단되는 비정상적 접근 확인·즉시 긴급 차단, 성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역·동반 가족 수·승무원 여부 노출 추정, 여권번호 뒤 6자리 가림 처리, 12-24 긴급대책회의·국정원·KISA 합동 점검 요청·유출 안내문 발송 예정, 조사 중 | `CUSTOMS86` | [KR](reel_34_customs_860k_ai_hack_dec2026/README.md) · [EN](reel_34_customs_860k_ai_hack_dec2026/README_en.md) |
 | 2026-12-24 | [왓챠 개인정보 유출(695명) · 홈플러스 사내 정보시스템 해킹(임직원 8,700~8,800명)](102_watcha_homeplus_breach_dec2026/README.md) — 왓챠: 12.21 선물하기 조회 취약점(694명·1,289건) + TV 인증번호 무작위 수백만 번 입력(1명) → 695명, 12.21 19시경 조치·12.22 KISA 신고·계정 변경·추가 결제 없음. 홈플러스: 12.20 16:30 사내 정보시스템에 외부 공격자 접근 → 임직원 8,700~8,800명(성명·생년월일·휴대전화번호·해시 UID·암호화된 비밀번호), 고객 정보 유출 정황 미확인·조사 중. 인증번호 시도 제한·조회 API 소유자 확인(IDOR)·사내망 MFA, 읽기 전용 스크립트(`--self-test` 30/30) | `WATCHAHP` | [KR](102_watcha_homeplus_breach_dec2026/README.md) · [EN](102_watcha_homeplus_breach_dec2026/README_en.md) |
 | 2026-12-24 | [현대카드 가맹점주 정보 약 84만 건 유출 — 2016년 외주 개발 '가맹점별 적립률 조회' 응답값에 개인정보 6종](101_hyundaicard_f12_api_exposure_dec2026/README.md) — 개보위 제출 자료에 원인 **'개발 실수'** 명시(뉴스1 13:15). 로그인 없이 열린 '가맹점별 적립률 조회' API 응답이 가맹점명·적립률만이어야 했는데 개발 오류로 **가맹점주 이름·예금주명·전화번호·자택주소·이메일·계좌번호 6종**이 그대로 포함돼 **F12 → Network**로 보였다. 12.6 12:40 악성 IP 차단·응답값 삭제, KBS “암호화 계좌번호도 풀렸다” 보도(조사 중). 80만 명/84만 건/154만 건 단위 차이, 주민등록번호·카드 결제 정보 미유출. 과다 데이터 노출(OWASP API3) 정리, 응답 DTO·필드 허용 목록 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `F12API` | [KR](101_hyundaicard_f12_api_exposure_dec2026/README.md) · [EN](101_hyundaicard_f12_api_exposure_dec2026/README_en.md) |
@@ -337,6 +339,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 네이버클라우드 공공기관용 NKS 해킹 — kubeconfig 권한·insecure TLS, 정적 토큰·키, cluster-admin·와일드카드 RBAC, 익명 인증·AlwaysAllow·레거시 토큰, 0.0.0.0 바인딩·6443 전체 허용, 관리자 연락처 평문, Secret stringData, 감사 로그 꺼짐, default SA 바인딩 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/reel_35_navercloud_nks_breach_dec2026/check_k8s_admin_audit.sh
+bash check_k8s_admin_audit.sh --self-test      # 자체 점검 20건
+bash check_k8s_admin_audit.sh ~/.kube --json
+```
 
 ```bash
 # 일본 마이나포털 대규모 정보 유출 가능성 — 공개 신청·조회 포털 접근 로그의 오류 폭주(5xx 8건/분)·404 경로 열거(20종)·호출량(120건/분, 조회 40건)·URL 세션 토큰·세션 다중 IP 재사용·로그 내 마이넘버 12자리·주민번호·계좌번호 마스킹 누락, nginx limit_req/limit_conn 누락 (읽기 전용 · 네트워크 없음)
