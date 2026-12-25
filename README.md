@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-25 | [관세청 여행자 휴대품 세관신고 웹 AI 해킹 — 약 86만 명 정보 노출 추정 (2026-12-25)](reel_34_customs_860k_ai_hack_dec2026/README.md) — 관세청 보도자료 인용 보도 기준 **12-22** 여행자 휴대품 세관신고 웹에서 **AI를 활용한 해킹으로 판단되는 비정상적 접근** 확인·즉시 긴급 차단, **약 86만 명** 정보 노출 추정. 유출 추정 항목: 성명·생년월일·**여권번호 앞 3자리**(뒤 6자리 가림 처리)·일부 세관신고 내역·동반 가족 수·승무원 여부. 12-24 긴급대책회의, 해킹 과정·원인 정밀 분석, 국가정보원·한국인터넷진흥원 합동 시스템 점검 요청, 유출 의심 정보주체 전원 유출 안내문 발송 예정·사과. 확정 인원·AI 기법·침입 경로는 조사 중. 관세청 고객지원센터 125, 환급·미납 안내로 링크 클릭·앱 설치 요구 없음. 읽기 전용 `check_web_bot_rate_limit.sh`(`--self-test` 27/27) | `CUSTOMS86` | [KR](reel_34_customs_860k_ai_hack_dec2026/README.md) · [EN](reel_34_customs_860k_ai_hack_dec2026/README_en.md) |
 | 12-25 | [리눅스 anacron 업스트림 백도어 — 1년 전 커밋에 숨은 4KB 열쇠, /tmp 파일 하나로 root 실행](105_anacron_upstream_backdoor_dec2026/README.md) — Google Security가 2026-12-24 oss-security에 공개, **CVE-2026-159651**(CVSS 3.1 **7.0 High**, CWE-506 Embedded Malicious Code). 2025-12-15 커밋 `2ae4c002`(작성 Henri P, "add support for checking scripts", Debian 버그 #1120956)가 정상 해시 검사 기능인 척 들어가, `readtab.c` `err_msgs[]`에 base64로 숨긴 SHA-256과 일치하는 **4KB `/tmp/anacron-XXXXXXX`** 파일이 있으면 그 내용을 **root로 실행**한다(로그 숨김 패치 포함, 잠금 경쟁 필요). 영향 **anacron 2.3-46~2.3-53**(Ubuntu 26.10 데스크톱 기본 설치 **2.3-50ubuntu1**, Kali rolling·Raspbian testing). 고정 **2.3-53.1**(Debian 2026-12-24 리버트, 12-25 testing 반영) · Ubuntu 27.04 proposed **2.3-53.1ubuntu1** · Ubuntu 26.10 **2.3-50ubuntu1.1** 진행 중(Launchpad #2194102). 비영향 Debian 12·13, Ubuntu 26.04 LTS·24.04·22.04. 실행 흔적은 `/tmp/anacron-*`의 `Message-ID` 마커(grep). 페이로드 내용·작성자·야생 악용·KEV·국내 노출 미확인. 읽기 전용 `check_anacron_backdoor.sh`(`--self-test` 47/47) | `ANACRON` | [KR](105_anacron_upstream_backdoor_dec2026/README.md) · [EN](105_anacron_upstream_backdoor_dec2026/README_en.md) |
 | 12-25 | [Argo CD 취약점 3종 — 심볼릭 링크 .git 덮어쓰기 RCE · Kustomize helmCharts releaseName 인자 주입 RCE · Dex 평문 SSO 비밀 0644](104_argocd_rce_dex_secret_dec2026/README.md) — 2026-12-15 공개된 GitHub Security Advisory 2건과 11-25 Dex 권고가 12-24 CVE-2026-159562·159564·159575로 발행됐다. ① 커밋한 심볼릭 링크가 kustomization.yaml·Helm 마커·hydrator 출력 파일을 거쳐 .git/HEAD를 덮어쓰면 다음 fetch에 커밋된 git config 명령이 repo-server·commit-server 사용자로 실행된다(CVSS 3.1 **9.9**·4.0 9.4, Kustomize는 applications,get+push · Helm은 Helm 소스 앱 2개+레이스 · Source Hydrator는 베타·기본 꺼짐). ② Kustomize `helmCharts` `releaseName: "--post-renderer=/bin/sh"` 인자 주입은 **applications,get 하나**와 `--enable-helm`·Helm 3 조건이면 sync 없이 repo-server RCE(9.9·9.4). ③ Dex는 `$secret`을 평문으로 풀어 `/tmp/dex.yaml`에 **0644**로 기록(OIDC·GitHub·GitLab·LDAP 비밀, CVSS 4.0 8.2 · 원 권고 Moderate 6.5). 고정 **3.4.19·3.5.13·3.6.7**(2026-12-15) / Dex **3.4.15·3.5.9·3.6.3**(2026-11-24), v1 1.8.0+·v2 ≤2.14.21은 패치 없음. 임시 완화 `/etc/gitconfig [safe] bareRepository = explicit`·`--enable-helm` 제거·Kustomize 5.8.2+. 야생 악용·KEV·공개 PoC 미확인. 읽기 전용 `check_argocd_exposure.sh`(`--self-test` 45/45) | `ARGOCD3` | [KR](104_argocd_rce_dex_secret_dec2026/README.md) · [EN](104_argocd_rce_dex_secret_dec2026/README_en.md) |
 | 12-25 | [PaperCut NG/MF AI 생성 다단계 제로데이 — 인터넷 노출 서버 표적 악용, 패치 12-29 08:00 KST](103_papercut_ai_zeroday_dec2026/README.md) — PaperCut 공지(12-24): 보안 인텔리전스 그룹·Anthropic 보안 연구팀의 비공개 브리핑, **복잡한 AI 생성 다단계 공격**이 개발·사용 중이며 인터넷에서 닿는 NG/MF 서버 **표적 악용을 인지**한다고 밝혔다. Anthropic이 Claude로 잠재 익스플로잇을 식별해 자체 연구실에서 재현한 뒤 CVD 정책으로 제보. 패치 **26.0.8 · 25.0.15**는 **2026-12-29 08:00 KST**(12-28 23:00 UTC) · **26.0.7·25.0.14도 포함** · 24 이하 백포트 불가 → 26.x 선행 · Hive·Pocket·Mobility Print·Print Deploy 무영향 · 리버스프록시 단독 보호 아님·VPN 권장 · 패치 후 **24~48시간** 자동 봇 무기화 경고 · IoC 8가지 · CVE·공격자·피해 서버 수는 미확인. 읽기 전용 `check_papercut_exposure.sh`(`--self-test` 31/31) | `PAPERCUT` | [KR](103_papercut_ai_zeroday_dec2026/README.md) · [EN](103_papercut_ai_zeroday_dec2026/README_en.md) |
@@ -133,7 +134,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 32편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 33편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 21편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 25편
@@ -146,6 +147,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-25 | [관세청 여행자 휴대품 세관신고 웹 AI 해킹 — 약 86만 명 정보 노출 추정](reel_34_customs_860k_ai_hack_dec2026/README.md) — 12-22 AI 활용 해킹으로 판단되는 비정상적 접근 확인·즉시 긴급 차단, 성명·생년월일·여권번호 앞 3자리·일부 세관신고 내역·동반 가족 수·승무원 여부 노출 추정, 여권번호 뒤 6자리 가림 처리, 12-24 긴급대책회의·국정원·KISA 합동 점검 요청·유출 안내문 발송 예정, 조사 중 | `CUSTOMS86` | [KR](reel_34_customs_860k_ai_hack_dec2026/README.md) · [EN](reel_34_customs_860k_ai_hack_dec2026/README_en.md) |
 | 2026-12-24 | [왓챠 개인정보 유출(695명) · 홈플러스 사내 정보시스템 해킹(임직원 8,700~8,800명)](102_watcha_homeplus_breach_dec2026/README.md) — 왓챠: 12.21 선물하기 조회 취약점(694명·1,289건) + TV 인증번호 무작위 수백만 번 입력(1명) → 695명, 12.21 19시경 조치·12.22 KISA 신고·계정 변경·추가 결제 없음. 홈플러스: 12.20 16:30 사내 정보시스템에 외부 공격자 접근 → 임직원 8,700~8,800명(성명·생년월일·휴대전화번호·해시 UID·암호화된 비밀번호), 고객 정보 유출 정황 미확인·조사 중. 인증번호 시도 제한·조회 API 소유자 확인(IDOR)·사내망 MFA, 읽기 전용 스크립트(`--self-test` 30/30) | `WATCHAHP` | [KR](102_watcha_homeplus_breach_dec2026/README.md) · [EN](102_watcha_homeplus_breach_dec2026/README_en.md) |
 | 2026-12-24 | [현대카드 가맹점주 정보 약 84만 건 유출 — 2016년 외주 개발 '가맹점별 적립률 조회' 응답값에 개인정보 6종](101_hyundaicard_f12_api_exposure_dec2026/README.md) — 개보위 제출 자료에 원인 **'개발 실수'** 명시(뉴스1 13:15). 로그인 없이 열린 '가맹점별 적립률 조회' API 응답이 가맹점명·적립률만이어야 했는데 개발 오류로 **가맹점주 이름·예금주명·전화번호·자택주소·이메일·계좌번호 6종**이 그대로 포함돼 **F12 → Network**로 보였다. 12.6 12:40 악성 IP 차단·응답값 삭제, KBS “암호화 계좌번호도 풀렸다” 보도(조사 중). 80만 명/84만 건/154만 건 단위 차이, 주민등록번호·카드 결제 정보 미유출. 과다 데이터 노출(OWASP API3) 정리, 응답 DTO·필드 허용 목록 점검, 읽기 전용 스크립트(`--self-test` 27/27) | `F12API` | [KR](101_hyundaicard_f12_api_exposure_dec2026/README.md) · [EN](101_hyundaicard_f12_api_exposure_dec2026/README_en.md) |
 | 2026-12-23 | [한국신용카드결제(KOCES) SmartRPA 침해 — 암호화된 카드번호 + 복호화 함수 실행](98_koces_smartrpa_card_leak_dec2026/README.md) — 12-12 11:24 비인가 접근, 12-16 18:51 인지, 12-17 신고. 고객번호·이름·신용카드번호·현금영수증 휴대전화번호 유출. 암호화 저장이었지만 **복호화 관련 함수가 함께 실행**된 사실 확인 → 실제 번호 유출 가능성 배제 불가(유효기간·CVC 미포함). 한우리아이티 공급·외주 운영 SmartRPA, VAN은 별도 정상. 위탁 병원 환자 이름·주소 일부 유출. 확인/미확인 구분, 카드 키 분리 점검 체크리스트, 읽기 전용 스크립트(`--self-test` 26/26) | `KOCES` | [KR](98_koces_smartrpa_card_leak_dec2026/README.md) · [EN](98_koces_smartrpa_card_leak_dec2026/README_en.md) |
@@ -334,6 +336,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 관세청 여행자 세관신고 웹 AI 해킹 — 공개 신고·통관 경로의 호출량 제한·봇 차단 설정, 로그의 여권번호·주민등록번호 패턴, 요청 본문 로깅, 마스킹 끔, CORS 전체 허용, DEBUG 켬 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/reel_34_customs_860k_ai_hack_dec2026/check_web_bot_rate_limit.sh
+bash check_web_bot_rate_limit.sh --self-test      # 자체 점검 27건
+bash check_web_bot_rate_limit.sh /etc/nginx --json
+```
 
 ```bash
 # 리눅스 anacron 업스트림 백도어 — 설치 버전(2.3-46~2.3-53·2.3-50ubuntu1 영향 / 2.3-53.1·2.3-53.1ubuntu1·2.3-50ubuntu1.1 고정), 바이너리 마커(AAAAAAABKCDX8), /tmp/anacron-*(4,096B·Message-ID 마커), dpkg.log 이력 (읽기 전용 · 네트워크 없음)
