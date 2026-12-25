@@ -1,0 +1,24 @@
+[1/3]  첨부: threads_cover.png
+리눅스 anacron에서 12월 24일 백도어가 공개됐어요. Google Security가 Debian 패키지를 훑다가 찾았고, CVE-2026-159651로 등록됐어요.
+
+1년 전 '작업 스크립트 해시 검사' 기능으로 들어온 커밋 안에, /tmp에 특정 4KB 파일이 있으면 그 내용을 root로 실행하는 코드가 숨어 있었어요.
+
+Debian은 2.3-53.1로 되돌렸고, Ubuntu 26.10 데스크톱은 2.3-50ubuntu1을 기본 설치해요. 아직 고정 패키지가 나오지 않았어요.
+
+---
+
+[2/3]  첨부: slide_04_exposed.png
+영향 버전은 2.3-46부터 2.3-53까지예요. Debian testing·unstable은 2.3-53.1로 고정됐고, Ubuntu 27.04는 proposed에 2.3-53.1ubuntu1이 올라갔어요. Kali rolling과 Raspbian testing은 아직 2.3-53이에요.
+
+Debian 12·13과 Ubuntu 26.04 LTS 이하는 백도어가 들어오기 전 빌드라 영향이 없어요.
+
+발동 조건은 /tmp에 파일을 만들 수 있고, SHA-256이 맞는 4KB 페이로드를 가진 경우예요. 그 페이로드 내용은 공개되지 않았어요.
+
+---
+
+[3/3]  첨부: slide_06_check_fix.png
+할 일은 세 가지예요. dpkg-query로 버전 확인, 2.3-53.1 이상(26.10은 2.3-50ubuntu1.1)으로 올리기, 고정이 없으면 anacron 서비스와 타이머 멈추기예요. 데스크톱은 ubuntu-desktop-minimal이 anacron에 의존하니 제거 전에 apt가 지울 목록을 봐 주세요.
+
+실행 흔적은 /tmp/anacron-*에서 Message-ID 마커로 확인해요. 일치하면 root로 실행된 것이니 격리 후 재설치가 맞아요. 파일은 공격자가 지울 수 있어 '없음'이 안전 보장은 아니에요.
+
+야생 악용과 CISA KEV 등재는 아직 없어요. 상세 정리본과 점검 스크립트는 프로필의 GitHub 링크에서 확인해 주세요 (`105_anacron_upstream_backdoor_dec2026`).
