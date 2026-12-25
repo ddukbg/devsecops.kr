@@ -1,0 +1,11 @@
+인스타그램 앱 수동 BGM 추천 (2곡) — 2026-12-26 108편 (Docker Engine DNS 혼선 TLS 검증 우회 / CVE-2026-92543 / DOCKERTLS)
+
+1) dark investigative news pulse 계열
+   - 인스타 오디오 검색: "investigative pulse" / "newsroom tension" / "dark news documentary"
+   - 차분한 저음 펄스. 표지(Docker Engine + TLS 검사가 꺼진다?) → 2번 ROOT CAUSE(같은 주소에 두 집 비유) → 3번 ATTACK FLOW(127.0.0.1 + 공격자 IP 3단계 애니메이션)의 추적 톤에 맞음.
+2) minimal tech ticking / clean cyber ambient 계열
+   - 인스타 오디오 검색: "minimal tech ticking" / "clean cyber ambient" / "slow tech documentary"
+   - 4번 IMPACT(자격증명·이미지 교체) → 5번 PATCH STATUS(29.8.2 vs 배포판 미패치) → 6번 발동 조건 → 7번 확인/미확인 → 8번 지금 할 일 → 9번 점검 스크립트·DM의 실무 설명 톤에 맞음.
+
+- 볼륨: 원본 대비 15~25% 낮춤. 1·3번 MP4는 무음이므로 1번 트랙을 슬라이드 전체에 깔아도 됨.
+- 썸네일(피드)은 slide_01_cover.png (테두리 없는 표지).

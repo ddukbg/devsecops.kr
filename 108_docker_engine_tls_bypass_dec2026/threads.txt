@@ -1,0 +1,24 @@
+[1/3]  첨부: threads_cover.png
+DNS 응답에 127.0.0.1을 섞으면 Docker Engine이 그 레지스트리를 insecure로 보고 TLS 인증서 검증을 꺼요. CVE-2026-92543이에요.
+
+Docker는 레지스트리 주소의 여러 IP 중 하나만 loopback이어도 전체를 insecure로 판정해요. 그런데 실제 접속은 그 주소를 다시 풀어서 하거든요. 그래서 DNS 답변에 루프백과 공격자 IP를 같이 넣으면 공격자 쪽으로 검증 없는 연결이 붙어요.
+
+그러면 pull·push 때 붙는 X-Registry-Auth 자격증명이 넘어가거나, 같은 태그에 공격자 이미지가 들어갈 수 있어요.
+
+---
+
+[2/3]  첨부: slide_05_patch_status.png
+고친 버전은 Docker Engine 29.8.2예요. 2026년 9월 30일 릴리스이고, 모든 IP가 insecure 대역 안에 있을 때만 insecure로 보도록 바꿨어요. moby v2 모듈은 v2.0.0-beta.25부터예요.
+
+그런데 배포판 패키지는 아직이에요. Debian은 bookworm·trixie·sid 모두 vulnerable이고 unstable은 unfixed예요(trixie는 no-dsa Minor). Ubuntu도 전 릴리스 Needs evaluation 상태고요.
+
+Alpine은 29.8.2-r0, Amazon Linux는 ALAS2023-2026-3266으로 패치됐어요.
+
+---
+
+[3/3]  첨부: slide_09_script_dm.png
+지금 할 일은 먼저 도커 버전 확인이에요. 29.8.2 미만이면 업그레이드하고, 당장 어려우면 hosts에 레지스트리 주소를 고정하거나 데몬 아웃바운드를 신뢰하는 레지스트리로만 제한하세요.
+
+insecure-registries 항목을 지우는 건 소용없어요. loopback은 기본으로 insecure에 들어가고, 신뢰한 CA로도 막히지 않아요. 29.10 이상이면 insecure-registries를 빈 배열로 두면 기본 loopback 허용도 꺼져요.
+
+읽기 전용 점검 스크립트와 정리본은 프로필 GitHub 링크의 108_docker_engine_tls_bypass_dec2026 폴더에 있어요.

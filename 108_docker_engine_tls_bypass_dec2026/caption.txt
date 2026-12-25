@@ -1,0 +1,9 @@
+Docker Engine에서 DNS 응답을 속이면 레지스트리 TLS 검증이 꺼지는 취약점이 나왔어요.
+
+Docker는 레지스트리 주소가 127.0.0.1로도 풀리면 그 레지스트리 전체를 insecure로 봐요. DNS 답변에 루프백과 공격자 IP를 같이 넣으면 검증 없이 연결되고, X-Registry-Auth 자격증명이 새거나 같은 태그에 공격자 이미지가 들어갈 수 있어요.
+
+Docker CE는 29.8.2에서 고쳤는데 Debian과 Ubuntu docker.io는 아직 미패치예요. 야생 악용과 공개 PoC는 확인되지 않았어요.
+
+내 서버 도커 버전은 어떤가요? 댓글에 DOCKERTLS 남기면 점검 스크립트와 정리본을 DM으로 보내요.
+
+#devsecops #devsecopskr #Docker #CVE202692543 #컨테이너보안
