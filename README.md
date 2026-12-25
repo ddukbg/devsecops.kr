@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-26 | [성탄 연휴 오픈소스 CI 봇·PyPI 공급망 연쇄 침해 — Eclipse Adoptium(Temurin) 마켓 서명키 링크 변조 · pymilvus 3.0.6 · adalflow 1.1.5~1.1.13 · Frappe·cBioPortal](107_holiday_ci_pypi_supply_chain_dec2026/README.md) — 2026-12-22~25 성탄 연휴에 오픈소스 CI 봇·게시 계정이 잇따라 악용됐다. **Adoptium** 봇 2개가 11개 저장소에 61커밋을 올리며 CI 시크릿을 10진수로 출력해 마스킹을 우회, 그 서명키로 **Temurin 17.0.21.1+2 Linux x64 마켓 링크를 `93ymtz.dnslog.cn`으로 4분 10초 변조·재서명**(체크섬 유지), 12-25 09:10 UTC API 복구·바이너리 변조 증거 없음. **pymilvus 3.0.6**(GHSA-3qrm-jmpj-x547) 약 30분 노출·AWS/K8s/Vault·AI CLI 인증 파일 노림(게시본은 전송 전 버그로 실패). **adalflow 1.1.5~1.1.13**(GHSA-6vh8-p8w5-5x5q) + adalflow-runtime/common, import 시 탈취·`.pth`/crontab/systemd/PAM 지속성. **Frappe** hex 로그 봇 토큰·**cBioPortal** 시크릿 20개 아티팩트. 네 사건 동일 배후 여부·유출 피해 건수는 미확인. 읽기 전용 `check_holiday_supply_chain.sh`(`--self-test` 38/38) | `HOLIDAYCI` | [KR](107_holiday_ci_pypi_supply_chain_dec2026/README.md) · [EN](107_holiday_ci_pypi_supply_chain_dec2026/README_en.md) |
 | 12-25 | [네이버클라우드 공공기관용 관리형 쿠버네티스(NKS) 해킹 — 일부 고객사 관리자 이메일·전화번호 유출 (2026-12-25)](reel_35_navercloud_nks_breach_dec2026/README.md) — 공공기관용 클라우드 NKS에서 외부 공격자 비정상 접근, **일부 고객사 관리자 계정의 이메일 주소·전화번호 일부** 유출. 사고 인지 즉시 외부 접근 차단·관리자 인증 수단 파기, 개인정보보호위원회·KISA 신고(보도별 12-23~24). 영향은 공공기관용 클라우드 NKS 이용 일부 고객사 관리자 계정에 한정·서비스 이용자 피해는 없었다고 회사 측, 원인·침해 경로·정확한 규모는 조사 중. 읽기 전용 `check_k8s_admin_audit.sh`(`--self-test` 20/20) | `NAVERNKS` | [KR](reel_35_navercloud_nks_breach_dec2026/README.md) · [EN](reel_35_navercloud_nks_breach_dec2026/README_en.md) |
 | 12-25 | [일본 마이나포털(MynaPortal) 대규모 정보 유출 가능성 — 전자신청·법인설립 원스톱 부정 접근, 약 30만 명·마이넘버 0.9만·계좌번호 1.1만](106_japan_mynaportal_breach_dec2026/README.md) — デジタル庁 2026-12-25: 마이나포털에서 쓰는 電子申請システム(ぷったりサービス)·法人設立等ワンストップサービス에 외부 부정 접근. **12-19 복수 오류 탐지 → 당일 외부 통신 차단·두 서비스 중지**, 12-25 유출 가능성 발표 — 약 **30만 명**(마이넘버 **0.9만 명**, 계좌번호 **1.1만 명**, 메일·전화 집계 중). 주로 **신청을 완료하지 않고 중단한 데이터 일부**, 계좌번호는 신청서에 직접 기재·예금액 아님. 발표 시점 2차 피해 없음, 대상자 순차 통지(시기 미정), 국민용 18개 기능+API 7종 중단, **2027년 1월 초 복구 목표**, 마이나포털 본체·마이나보험증·마이넘버카드·공금수취계좌 영향 없음, 원인·침입 경로·공격자 조사 중. 같은 날 관세청 86만 명 건과의 연관성 미확인. 읽기 전용 `check_portal_access_audit.sh`(`--self-test` 62/62) | `MYNA300K` | [KR](106_japan_mynaportal_breach_dec2026/README.md) · [EN](106_japan_mynaportal_breach_dec2026/README_en.md) |
 | 12-25 | [관세청 여행자 휴대품 세관신고 웹 AI 해킹 — 약 86만 명 정보 노출 추정 (2026-12-25)](reel_34_customs_860k_ai_hack_dec2026/README.md) — 관세청 보도자료 인용 보도 기준 **12-22** 여행자 휴대품 세관신고 웹에서 **AI를 활용한 해킹으로 판단되는 비정상적 접근** 확인·즉시 긴급 차단, **약 86만 명** 정보 노출 추정. 유출 추정 항목: 성명·생년월일·**여권번호 앞 3자리**(뒤 6자리 가림 처리)·일부 세관신고 내역·동반 가족 수·승무원 여부. 12-24 긴급대책회의, 해킹 과정·원인 정밀 분석, 국가정보원·한국인터넷진흥원 합동 시스템 점검 요청, 유출 의심 정보주체 전원 유출 안내문 발송 예정·사과. 확정 인원·AI 기법·침입 경로는 조사 중. 관세청 고객지원센터 125, 환급·미납 안내로 링크 클릭·앱 설치 요구 없음. 읽기 전용 `check_web_bot_rate_limit.sh`(`--self-test` 27/27) | `CUSTOMS86` | [KR](reel_34_customs_860k_ai_hack_dec2026/README.md) · [EN](reel_34_customs_860k_ai_hack_dec2026/README_en.md) |
@@ -138,7 +139,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 34편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 21편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 22편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 25편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -230,6 +231,7 @@
 
 빌드 파이프라인·개발자 계정·배포 자격증명에서 시작하는 침해와, 그 파이프라인이 배포하는 런타임(JDK·NGINX·Node.js) 취약점입니다.
 
+| 성탄 연휴 CI 봇·PyPI 공급망 연쇄 침해 — Adoptium Temurin 서명키 · pymilvus 3.0.6 · adalflow 1.1.5~1.1.13 · Frappe·cBioPortal (2026-12-22~25) | **봇 계정 하나가 릴리스·서명 권한**. 봇이 새 브랜치에 워크플로를 푸시해 CI 시크릿을 10진수/16진수로 로그에 출력 → 서명키로 마켓 링크 재서명(4분 10초)·merge 봇의 master 직접 푸시로 PyPI 3.0.6 자동 업로드(약 30분)·PyPI 직접 업로드 9버전 + `.pth` 지속성. 방어: 발행 시크릿 Environment 리뷰어·봇 직접 푸시/자기 머지 금지·`setup-java verify-signature: true`·락파일·지속성 점검. `check_holiday_supply_chain.sh`(--self-test 38/38) | `HOLIDAYCI` | [KR](107_holiday_ci_pypi_supply_chain_dec2026/README.md) · [EN](107_holiday_ci_pypi_supply_chain_dec2026/README_en.md) |
 | n8n 2026-12-23 보안 업데이트 — Code·Onfleet·Edit Image 노드 호스트 코드 실행 (GHSA 7건) | **워크플로 작성 멤버면 호스트 코드 실행**. Code 노드 HTTP 요청 agent 옵션(`GHSA-2mww-g3mx-q2gq`) · Onfleet `Resource` 미검증(`GHSA-74cg-w924-5fhq`, `Execute Command`를 꺼 둬도 동작·암호화 키 읽기) · Edit Image v1·v1.1 색상·연산자(`GHSA-grmv-q83v-hvpr`) — 셋 다 CVSS 4.0 **8.7**, `PR:L`(무인증 아님). 패치 **1.123.112 · 2.50.19 · 3.7.5 · 3.8.1**, Cloud 자동 패치. 남은 4건: Binary Data 7.1 · 커뮤니티 패키지 7.5 · MySQL 5.8 · External Secrets 6.0. 임시 완화 `NODES_EXCLUDE`(기본 목록 대체 주의) | `N8NRCE` | [KR](100_n8n_node_rce_dec2026/README.md) · [EN](100_n8n_node_rce_dec2026/README_en.md) |
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
@@ -339,6 +341,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# 성탄 연휴 오픈소스 CI 봇·PyPI 공급망 연쇄 침해 — pymilvus 3.0.6 · adalflow 1.1.5~1.1.13 · adalflow-runtime/common, .pth/crontab/systemd/PAM 지속성, Temurin 17.0.21.1+2 캐시·dnslog 마커·Adoptium apt·setup-java verify-signature 누락 (읽기 전용 · 네트워크 없음 · Python import 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/107_holiday_ci_pypi_supply_chain_dec2026/check_holiday_supply_chain.sh
+bash check_holiday_supply_chain.sh --self-test      # 자체 점검 38건
+bash check_holiday_supply_chain.sh --scan . --root / --json
+```
 
 ```bash
 # 네이버클라우드 공공기관용 NKS 해킹 — kubeconfig 권한·insecure TLS, 정적 토큰·키, cluster-admin·와일드카드 RBAC, 익명 인증·AlwaysAllow·레거시 토큰, 0.0.0.0 바인딩·6443 전체 허용, 관리자 연락처 평문, Secret stringData, 감사 로그 꺼짐, default SA 바인딩 (읽기 전용)
