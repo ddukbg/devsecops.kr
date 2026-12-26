@@ -22,3 +22,9 @@ Alpine은 29.8.2-r0, Amazon Linux는 ALAS2023-2026-3266으로 패치됐어요.
 insecure-registries 항목을 지우는 건 소용없어요. loopback은 기본으로 insecure에 들어가고, 신뢰한 CA로도 막히지 않아요. 29.10 이상이면 insecure-registries를 빈 배열로 두면 기본 loopback 허용도 꺼져요.
 
 읽기 전용 점검 스크립트와 정리본은 프로필 GitHub 링크의 108_docker_engine_tls_bypass_dec2026 폴더에 있어요.
+
+라이브 (2026-12-26 08:57~08:58 KST):
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhZAn52Eynl (Cybersecurity 주제 태그 · threads_cover.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhZAoxgE-9N (Cybersecurity 주제 태그 · slide_05_patch_status.png)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhZApn1kwxv (Cybersecurity 주제 태그 · slide_09_script_dm.png · 일괄 게시 3/3 정상)
+- 인스타그램 https://www.instagram.com/p/DhZACFQklBZ/ (9장 · 1·3번 MP4 · 첫 업로드 실패 후 새 세션 1회 재시도로 성공)
