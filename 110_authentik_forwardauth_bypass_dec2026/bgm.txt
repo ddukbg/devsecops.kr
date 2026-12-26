@@ -1,0 +1,11 @@
+인스타그램 앱 수동 BGM 추천 (2곡) — 2026-12-26 110편 (Authentik nginx forward-auth 경로 정규화 우회 · CVE-2026-160086 · AUTHENTIK93)
+
+1) dark investigative news pulse 계열
+   - 인스타 오디오 검색: "investigative pulse" / "newsroom tension" / "dark news documentary"
+   - 차분한 저음 펄스. 표지(Authentik + 경로만 바꾸면 로그인 우회?) → 2번 ROOT CAUSE(nginx와 outpost가 다르게 읽어요) → 3번 ATTACK FLOW(GET /outpost.goauthentik.io/..%2fsecret/ 3단계 애니메이션)의 추적 톤에 맞음.
+2) minimal tech ticking / clean cyber ambient 계열
+   - 인스타 오디오 검색: "minimal tech ticking" / "clean cyber ambient" / "slow tech documentary"
+   - 4번 IMPACT(익명 요청의 도달 범위) → 5번 발동 조건(forward-auth + auth_request + $request_uri) → 6번 PATCH STATUS(2026.5.9·2026.8.7·2026.11.x) → 7번 확인/미확인 → 8번 지금 할 일 → 9번 점검 스크립트·DM의 실무 설명 톤에 맞음.
+
+- 볼륨: 원본 대비 15~25% 낮춤. 1·3번 MP4는 무음이므로 1번 트랙을 슬라이드 전체에 깔아도 됨.
+- 썸네일(피드)은 slide_01_cover.png (테두리 없는 표지).

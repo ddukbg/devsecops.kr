@@ -1,0 +1,9 @@
+Authentik nginx forward-auth를 쓴다면 버전부터 확인해야 해요. 경로 하나만 바꿔 보내면 로그인 없이 보호된 앱이 열려요.
+
+nginx는 ..%2f 경로를 정리해 보호된 곳으로 보내는데, outpost는 X-Original-URL 원문이 /outpost.goauthentik.io/로 시작하는지만 보고 200을 돌려줘요. 그 200을 믿고 세션 없이 앱까지 넘겨요. CVE-2026-160086 · 9.3 Critical.
+
+고정판은 11월 25일 나온 2026.5.9·2026.8.7이고 2026.11.x에는 이미 있어요. 임시 완화는 없어요. 야생 악용·CISA KEV는 아직 미확인이에요.
+
+우리 팀 Authentik은 어떤 버전이고, forward-auth를 어디에 두고 있나요? 댓글에 AUTHENTIK93 남기면 점검 스크립트와 정리본을 DM으로 보내요.
+
+#devsecops #devsecopskr #Authentik #CVE2026160086 #SSO
