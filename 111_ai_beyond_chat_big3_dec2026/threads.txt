@@ -14,3 +14,9 @@ OpenAI는 같은 날 Voyager 프로그램을 발표하고 첫 모델로 GPT-Ada�
 Anthropic은 12월 17일 Claude Conjectures를 공개했어요. 2달 동안 Claude 에이전트 팀이 공개 유전체 데이터를 뒤져 후보 수만 건을 찾았고, 그중 수백 건을 카탈로그로 엮었어요. 여기서 말하는 가설(conjecture)은 증거는 강하지만 실험으로 아직 확인되지 않은 주장이에요. 검증에 나설 연구자에게 최대 1억 달러를 지원하고, 과제당 현금 12만 달러에 Claude 크레딧 10만 달러를 더해요.
 
 세 발표 모두 승인과 검증은 사람 몫으로 남겨 뒀어요. 원격 승인 권한, 초청형 모델의 데이터 경계, 실험 전 가설을 어떻게 다룰지는 팀이 정해야 할 부분이에요. 실무 체크리스트와 정리본은 프로필 GitHub 링크의 111_ai_beyond_chat_big3_dec2026 폴더에 정리해 뒀어요.
+
+라이브 (2026-12-26 20:54~20:56 KST):
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhaSr9dHzi6 (AI Threads 주제 태그 · threads_cover.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhaSswGn_x8 (AI Threads 주제 태그 · slide_05_antigravity_limits.png)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhaStnBHx2R (AI Threads 주제 태그 · slide_09_checklist_dm.png · 일괄 게시 3/3 정상)
+- 인스타그램 https://www.instagram.com/p/DhaSApTo9lv/ (9장 · 1·3번 MP4 · 게시물 184→185 · 첫 시도 성공)
