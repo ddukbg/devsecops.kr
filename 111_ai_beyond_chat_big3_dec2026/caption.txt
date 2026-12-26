@@ -1,0 +1,9 @@
+12월 셋째 주에 나온 AI 빅3를 한 번에 정리했어요. 셋 다 채팅창 밖에서 일하는 AI로 통했어요.
+
+Google Antigravity Mobile(12.21)은 폰에서 원격 에이전트를 승인하고, OpenAI Voyager의 GPT-Ada(12.21)는 초청받은 기업만 64비트 RISC-V 코어를 설계하게 하고, Anthropic Claude Conjectures(12.17)는 유전체 데이터에서 뽑은 가설 수백 건과 최대 $1억 그랜트를 공개했어요.
+
+확인할 것도 같이 정리했어요. Gemini Enterprise 계정은 Antigravity Mobile을 못 쓰고, Voyager는 ChatGPT Plus·Pro·Business에 없어요. 가설은 실험 전 주장이에요.
+
+우리 팀은 어떤 AI를 먼저 검토하고 있나요? 댓글에 AIBIG3 남기면 실무 체크리스트와 정리본을 DM으로 보내요.
+
+#devsecops #devsecopskr #AI에이전트 #Antigravity #Claude

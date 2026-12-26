@@ -1,0 +1,16 @@
+[1/3]  첨부: threads_cover.png  ·  주제 태그: AI Threads
+이번 주에 나온 AI 발표 셋이 같은 방향을 가리켜요. AI가 채팅창 안에서 답만 하던 데서 나와, 폰에서 승인하고, 칩을 설계하고, 실험실 가설을 뽑기 시작했어요.
+
+Google은 12월 21일 Android·iOS용 Antigravity Mobile을 내놨어요. Android 14 이상, iOS 26 이상이면 쓸 수 있고, 내 PC나 CLI 호스트에는 암호화된 WebRTC로 붙어요. QR로 페어링하고, 원격 세션은 생체인증이나 화면 잠금이 기본으로 걸려 있어요. 터미널 명령을 승인하거나 거부하고, 브라우저 서브에이전트 화면을 보다가 직접 조작도 할 수 있어요.
+
+---
+
+[2/3]  첨부: slide_05_antigravity_limits.png  ·  주제 태그: AI Threads
+OpenAI는 같은 날 Voyager 프로그램을 발표하고 첫 모델로 GPT-Ada를 공개했어요. 초청받은 기업과 연구기관만 쓰는 모델이라 ChatGPT Plus·Pro·Business에는 없어요. AMD·Shopify·Diode·Epic Games·Higgsfield가 먼저 써 봤다고 해요. 64비트 RISC-V 코어를 사양서만 주고 설계하게 했더니 90%가 기준을 통과했고, 추정 처리량은 레퍼런스 코어의 평균 5.0배였어요. 다만 파트너 후기는 발표문의 초기 사례이고, 가격과 공개 출시일은 아직 없어요.
+
+---
+
+[3/3]  첨부: slide_09_checklist_dm.png  ·  주제 태그: AI Threads
+Anthropic은 12월 17일 Claude Conjectures를 공개했어요. 2달 동안 Claude 에이전트 팀이 공개 유전체 데이터를 뒤져 후보 수만 건을 찾았고, 그중 수백 건을 카탈로그로 엮었어요. 여기서 말하는 가설(conjecture)은 증거는 강하지만 실험으로 아직 확인되지 않은 주장이에요. 검증에 나설 연구자에게 최대 1억 달러를 지원하고, 과제당 현금 12만 달러에 Claude 크레딧 10만 달러를 더해요.
+
+세 발표 모두 승인과 검증은 사람 몫으로 남겨 뒀어요. 원격 승인 권한, 초청형 모델의 데이터 경계, 실험 전 가설을 어떻게 다룰지는 팀이 정해야 할 부분이에요. 실무 체크리스트와 정리본은 프로필 GitHub 링크의 111_ai_beyond_chat_big3_dec2026 폴더에 정리해 뒀어요.
