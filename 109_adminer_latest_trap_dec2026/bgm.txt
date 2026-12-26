@@ -1,0 +1,11 @@
+인스타그램 앱 수동 BGM 추천 (2곡) — 2026-12-26 109편 (Adminer <= 6.3.3 인증 전 RCE · GHSA-ppcf-545x-q33p · ADMINER98)
+
+1) dark investigative news pulse 계열
+   - 인스타 오디오 검색: "investigative pulse" / "newsroom tension" / "dark news documentary"
+   - 차분한 저음 펄스. 표지(Adminer + 로그인 창만 열면 코드 실행?) → 2번 ROOT CAUSE(연결이 먼저 · 문지기 심사 전에 창고 문을 여는 셈) → 3번 ATTACK FLOW(?db=a%00 3단계 애니메이션)의 추적 톤에 맞음.
+2) minimal tech ticking / clean cyber ambient 계열
+   - 인스타 오디오 검색: "minimal tech ticking" / "clean cyber ambient" / "slow tech documentary"
+   - 4번 IMPACT(웹 서버 계정 권한) → 5번 발동 조건(네 가지) → 6번 PATCH STATUS(6.3.4 vs 도커 latest 6.3.2) → 7번 확인/미확인 → 8번 지금 할 일 → 9번 점검 스크립트·DM의 실무 설명 톤에 맞음.
+
+- 볼륨: 원본 대비 15~25% 낮춤. 1·3번 MP4는 무음이므로 1번 트랙을 슬라이드 전체에 깔아도 됨.
+- 썸네일(피드)은 slide_01_cover.png (테두리 없는 표지).
