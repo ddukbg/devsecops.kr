@@ -1,0 +1,9 @@
+Forgejo Actions에서 PR 베이스 브랜치 검사가 허술했던 문제가 실제로 악용됐어요. 12월 22일 Codeberg의 Forgejo 조직이 이 경로로 공격당했고, 23일 17.0.5와 15.0.15 패치가 나왔습니다.
+
+PR을 두 개 만들면 pull_request_target 워크플로가 공격자 워크플로로 돌면서 저장소 시크릿에 닿아요. Actions는 Forgejo 1.21부터 기본으로 켜져 있으니 자체 호스팅 중이면 먼저 버전을 확인해 보세요.
+
+16.x는 지원 종료라 패치가 없어요. 17.0.5로 넘어가야 하고, 급하면 app.ini에 [actions] ENABLED=false를 넣고 재시작하면 돼요.
+
+점검 스크립트와 정리본은 댓글에 FORGEJO 남겨 주시면 DM으로 보내드려요. 혹시 쓰고 있는 Forgejo 버전은 몇인가요?
+
+#devsecops #devsecopskr #Forgejo #CVE2026159194 #공급망보안

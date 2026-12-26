@@ -1,0 +1,25 @@
+# Threads @devsecops.kr — 112편 (FORGEJO) · 2026-12-27
+# 커뮤니티/주제: Cybersecurity (1/3에 지정, 세 타래 모두 표시 확인 예정)
+# 이미지: 1/3 threads_cover.png · 2/3 slide_05_patch_status.png · 3/3 slide_09_script_dm.png
+# 라이브 URL: (발행 후 기입)
+
+[1/3]
+Forgejo에서 PR 하나로 저장소 시크릿이 새는 취약점(CVE-2026-159194, CVSS 3.1 9.9)이 실제로 악용됐어요. 12월 22일 Codeberg의 Forgejo 조직이 이 경로로 공격당했고, Codeberg는 사이트 전체의 Forgejo Actions를 잠시 껐습니다.
+
+원인은 PR 베이스 브랜치 검사였어요. 진짜 브랜치가 아닌 git 리비전 이름도 베이스로 통과됐고, 그러면 pull_request_target 워크플로가 공격자가 올린 워크플로로 돌면서 저장소 시크릿을 읽을 수 있었어요.
+
+Actions는 Forgejo 1.21부터 기본값이 켜짐(ENABLED=true)이에요. 자체 호스팅 중이라면 먼저 버전부터 봐 주세요.
+
+[2/3]
+패치는 12월 23일에 나온 17.0.5와 15.0.15예요. 12월 17일 보안 릴리스인 17.0.4와 15.0.14에는 이 수정이 없고, 16.x는 10월 29일 지원 종료라 패치가 없어요. 16.x라면 17.0.5로 넘어가야 합니다.
+
+성립 조건은 세 가지예요. Actions가 켜져 있을 것, 로그인할 계정이 있을 것, 저장소에 시크릿이 있을 것. 공개 가입을 열어 둔 인스턴스라면 누구나 계정을 만들어 시도할 수 있어요.
+
+같은 릴리스에 CVE-2026-159195(6.3)·159196(3.7)·159197(4.2) 수정도 함께 들어 있어요.
+
+[3/3]
+지금 올릴 수 없다면 app.ini의 [actions]에 ENABLED=false를 넣고 재시작해 Actions를 멈춰 두세요. 가입이 필요 없다면 [service] DISABLE_REGISTRATION=true도 같이요. 업그레이드 뒤에는 Actions를 다시 켜도 됩니다.
+
+이미 실행됐을 수 있다면 base가 실제 브랜치가 아닌 PR과 Actions 실행 기록을 확인하고, 그 저장소가 닿을 수 있었던 시크릿을 교체해 주세요. CISA KEV에는 아직 없고 VulnCheck KEV에 12월 23일 등재됐어요.
+
+점검 스크립트와 국·영문 정리본은 프로필의 GitHub 링크에서 `112_forgejo_actions_rce_dec2026` 폴더를 보면 돼요.

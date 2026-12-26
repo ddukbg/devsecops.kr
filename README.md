@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-27 | [Forgejo Actions PR 베이스 브랜치 검사 누락 — pull_request_target 워크플로로 저장소 시크릿 노출 (CVE-2026-159194 · GHSA-vvr4-4jjm-86rw · CVSS 3.1 9.9 Critical)](112_forgejo_actions_rce_dec2026/README.md) — Forgejo가 PR 생성 때 베이스를 실제 브랜치인지 확인하지 않아(`IsBranchExist`가 임의 리비전을 통과), `main-1-g<해시>` 같은 git describe 형식 이름을 베이스로 지정한 두 번째 PR로 **`pull_request_target` 워크플로가 공격자 워크플로로 돌며 저장소 시크릿에 접근**. **2026-12-22 Codeberg의 Forgejo 조직에서 실제 악용**(Codeberg는 사이트 전체 Actions 일시 중단), 12-23 **17.0.5(stable)·15.0.15(LTS)** 릴리스 — 17.0.4·15.0.14(12-17)는 미수정. **16.x는 2026-10-29 지원 종료로 패치 없음 → 17.0.5로 이동**. Actions는 v1.21부터 기본 `true`. 임시 조치 `[actions] ENABLED=false`(+`DISABLE_REGISTRATION=true`), 업그레이드 후 비-브랜치 base PR·Actions 기록 확인과 시크릿 교체. CISA KEV 미등재·VulnCheck KEV 12-23 등재·공개 PoC 미확인. 같은 릴리스에 CVE-2026-159195(6.3)·159196(3.7)·159197(4.2). 읽기 전용 `check_forgejo_actions.sh`(`--self-test` 82/82) | `FORGEJO` | [KR](112_forgejo_actions_rce_dec2026/README.md) · [EN](112_forgejo_actions_rce_dec2026/README_en.md) |
 | 12-26 | ["채팅창 나온 AI" 2026년 12월 빅3 — Antigravity Mobile · OpenAI Voyager/GPT-Ada · Claude Conjectures](111_ai_beyond_chat_big3_dec2026/README.md) — 12월 17~21일 같은 주에 나온 세 발표. **Google Antigravity Mobile**(12-21): Android 14+·iOS 26+ 폰에서 **Remote Agents**(Google 관리 클라우드 샌드박스 · GitHub 연결)와 **Remote Control**(암호화 WebRTC · QR 페어링 · 생체인증·화면 잠금 기본 ON)로 터미널 명령 승인·브라우저 서브에이전트 제어. **Gemini Enterprise 계정 모바일 미지원**, Workspace는 관리자 콘솔 opt-in(기본 꺼짐), EEA·영국·스위스 앱 미제공. **OpenAI Voyager · GPT-Ada**(12-21): **초청 전용**(ChatGPT Plus·Pro·Business 불포함, 승인된 Enterprise 워크스페이스만) — AMD·Shopify·Diode·Epic Games·Higgsfield 초기 사례, 64비트 RISC-V 코어 90% 통과·평균 5.0배, GDPx 37.1 vs 15.6, 가격·공개 출시일·독립 재현 미공개. **Anthropic Claude Conjectures**(12-17): 2달간 Claude 에이전트가 공개 유전체 데이터에서 후보 수만 건 → 수백 건 공개 카탈로그, 가설(실험 전 주장), 과제당 현금 $120,000 + Claude 크레딧 $100,000 · 최대 $1억 그랜트. 실무·보안·검증 체크리스트 `ai_agent_rollout_checklist.md` | `AIBIG3` | [KR](111_ai_beyond_chat_big3_dec2026/README.md) · [EN](111_ai_beyond_chat_big3_dec2026/README_en.md) |
 | 12-26 | [Authentik nginx forward-auth 경로 해석 차이 — 로그인 없이 보호된 앱 열림, CVE-2026-160086 · GHSA-55mc-jpww-xm3p · CVSS 4.0 9.3 Critical](110_authentik_forwardauth_bypass_dec2026/README.md) — nginx forward-auth 모드에서 outpost는 넘겨받은 경로(`X-Original-URL`, nginx가 `$request_uri` 원문으로 채움)가 `/outpost.goauthentik.io`로 **시작하는지만** 보고 200을 돌려주는데, nginx는 **정규화한 경로**로 location을 고른다. `/outpost.goauthentik.io/..%2fsecret/` 같은 요청이 nginx에는 `/secret/`으로 라우팅되고 outpost에는 접두어가 맞는 요청으로 보여 **세션 없이 200** → 익명으로 보호 앱 읽기·수정(사용자 사칭 없음, 신원 헤더 비어 있음). **nginx forward-auth 통합만** (`auth_request` + `$request_uri`; 문서의 nginx·Nginx Proxy Manager·ingress-nginx, embedded·외부 outpost). **고정판 2026.5.9·2026.8.7(2026-11-25)**, 2026.11.x에 포함, 임시 완화 없음. CISA KEV·야생 악용·공개 익스플로잇 미확인. 형제 CVE-2026-160087도 같은 버전에서 수정. 읽기 전용 `check_authentik_forwardauth.sh`(`--self-test` 72/72) | `AUTHENTIK93` | [KR](110_authentik_forwardauth_bypass_dec2026/README.md) · [EN](110_authentik_forwardauth_bypass_dec2026/README_en.md) |
 | 12-26 | [Adminer <= 6.3.3 인증 전 코드 실행 — PDO PostgreSQL `?db=` NUL 바이트, GHSA-ppcf-545x-q33p · CVSS 9.8 Critical](109_adminer_latest_trap_dec2026/README.md) — Adminer가 **로그인 확인 전** 방문자가 적은 DB로 먼저 연결하는데, `?db=`에 NUL(`%00`)을 넣으면 PHP가 거기서 문자열을 잘라 아이디 칸 값이 libpq 옵션으로 읽힌다. `sslkey=/path:k`로 같은 요청 본문(16KB+ → `/proc/self/fd/N` 임시파일)을 OpenSSL이 라이브러리로 로드 → 계정 없이 웹 서버 계정 코드 실행. 조건: `pdo_pgsql`·외부 연결·tmp noexec 아님·OpenSSL 3.x engines(MySQL만 써도 확장 있으면 해당). **패치 6.3.4(2026-12-25)**, 그러나 **2026-12-26 14:13 KST 기준 공식 Docker `latest`·`6`·`standalone`·`fastcgi`는 아직 6.3.2**(12-21 푸시)·`5`는 5.5.1·5.x 고정판 없음. CVE·KEV·야생 악용 미확인, 동작 PoC 공개. 읽기 전용 `check_adminer_exposure.sh`(`--self-test` 56/56) | `ADMINER98` | [KR](109_adminer_latest_trap_dec2026/README.md) · [EN](109_adminer_latest_trap_dec2026/README_en.md) |
@@ -143,7 +144,7 @@
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 34편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 22편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 26편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -237,6 +238,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Forgejo Actions PR 베이스 검사 누락 → 저장소 시크릿 노출 (CVE-2026-159194 · GHSA-vvr4-4jjm-86rw · CVSS 3.1 9.9) | **PR 베이스가 브랜치인지 안 따졌다**. `IsBranchExist`가 임의 리비전을 통과(describe식 `main-1-g<해시>`) → 두 번째 PR의 base로 첫 PR 커밋을 가리키면 `pull_request_target`이 공격자 워크플로를 시크릿과 함께 실행. 12-22 Codeberg Forgejo 조직 실제 악용, Actions v1.21부터 기본 ON. 고정 **17.0.5·15.0.15**(12-23), 17.0.4·15.0.14 미수정, **16.x EOL 패치 없음→17.0.5**. CISA KEV 미등재·VulnCheck KEV 12-23·PoC 미확인. `check_forgejo_actions.sh`(`--self-test` 82/82) | `FORGEJO` | [KR](112_forgejo_actions_rce_dec2026/README.md) · [EN](112_forgejo_actions_rce_dec2026/README_en.md) |
 | Authentik nginx forward-auth 경로 정규화 우회 (CVE-2026-160086 · GHSA-55mc-jpww-xm3p) | **경로를 두 장비가 다르게 읽는다**. nginx는 정규화한 URI로 라우팅하고 outpost는 `X-Original-URL`($request_uri 원문) 접두어가 `/outpost.goauthentik.io`면 200 → `/outpost.goauthentik.io/..%2fsecret/`·`//../`·`../`가 세션 없이 보호 앱에 닿는다. 영향은 nginx forward-auth 통합만, 익명 읽기·수정, 사용자 사칭 없음. 고정 2026.5.9·2026.8.7(11-25)·2026.11.x, 임시 완화 없음(통합 중지 권고). CISA KEV·야생 악용 미확인. `check_authentik_forwardauth.sh`(`--self-test` 72/72) | `AUTHENTIK93` | [KR](110_authentik_forwardauth_bypass_dec2026/README.md) · [EN](110_authentik_forwardauth_bypass_dec2026/README_en.md) |
 | Adminer <= 6.3.3 인증 전 RCE — PDO PostgreSQL `?db=` NUL 바이트 (GHSA-ppcf-545x-q33p · PKSA-spqx-vywz-bqz9) | **로그인 확인 전에 연결부터 한다**. `auth.inc.php` 252행 → PDO가 NUL에서 문자열을 잘라 아이디가 libpq 옵션 → `sslkey=/proc/self/fd/6`(업로드 본문) → OpenSSL 생성자 실행. 조건: `pdo_pgsql`·외부 연결·tmp 실행·OpenSSL 3.x, `login-ip` 무효. 고정 6.3.4(12-25), 공식 Docker `latest`·`6`·`standalone`·`fastcgi`=아직 6.3.2, `5`=5.5.1. 야생 악용·CVE 미확인·PoC 공개. `check_adminer_exposure.sh`(`--self-test` 56/56) | `ADMINER98` | [KR](109_adminer_latest_trap_dec2026/README.md) · [EN](109_adminer_latest_trap_dec2026/README_en.md) |
 | Docker Engine DNS 혼선으로 레지스트리 TLS 검증 우회 (CVE-2026-92543 · GHSA-7cfq-22r6-qp73) | **주소 목록에 하나만 걸려도 검사가 꺼진다**. `isCIDRMatch` any-match + 호스트 재-resolve → DNS에 127.0.0.1과 공격자 IP를 섞으면 TLS 검증 OFF·HTTP 폴백 → `X-Registry-Auth` 노출·이미지 태그 교체. 고정 29.8.2(2026-09-30)·moby v2.0.0-beta.25·Alpine 29.8.2-r0·ALAS2023-2026-3266, Debian·Ubuntu `docker.io` 미패치. 야생 악용·PoC 미확인. `check_docker_tls_exposure.sh`(`--self-test` 58/58) | `DOCKERTLS` | [KR](108_docker_engine_tls_bypass_dec2026/README.md) · [EN](108_docker_engine_tls_bypass_dec2026/README_en.md) |
@@ -349,6 +351,13 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Forgejo Actions PR 베이스 검사 누락 (CVE-2026-159194 · GHSA-vvr4-4jjm-86rw) — Forgejo <15.0.15·16.0.0~17.0.4 판정(dpkg·compose 태그·--forgejo-version), 16.x EOL 패치 없음, app.ini [actions] ENABLED 기본 true·[service] DISABLE_REGISTRATION, pull_request_target·secrets.* 워크플로 스캔
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/112_forgejo_actions_rce_dec2026/check_forgejo_actions.sh
+bash check_forgejo_actions.sh --self-test      # 자체 점검 82건
+bash check_forgejo_actions.sh --json
+```
 
 ```bash
 # Authentik nginx forward-auth 경로 정규화 우회 (CVE-2026-160086 · GHSA-55mc-jpww-xm3p) — compose/.env AUTHENTIK_TAG·goauthentik 이미지·Chart/values·__version__의 취약 버전(<2026.5.9 · 2026.8.0~2026.8.6), nginx auth_request /outpost.goauthentik.io/auth/nginx, X-Original-URL=$request_uri vs $uri, proxy_pass URI, skip_path_regex, --logs의 /outpost.goauthentik.io/.. 요청 (읽기 전용 · 네트워크 없음 · docker/nginx 실행 없음)
