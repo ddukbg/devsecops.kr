@@ -22,7 +22,7 @@ Actions는 Forgejo 1.21부터 기본값이 켜짐(ENABLED=true)이에요. 자체
 
 이미 실행됐을 수 있다면 base가 실제 브랜치가 아닌 PR과 Actions 실행 기록을 확인하고, 그 저장소가 닿을 수 있었던 시크릿을 교체해 주세요. CISA KEV에는 아직 없고 VulnCheck KEV에 12월 23일 등재됐어요.
 
-점검 스크립트와 국·영문 정리본은 프로필의 GitHub 링크에서 `112_forgejo_actions_rce_dec2026` 폴더를 보면 돼요.
+점검 스크립트와 국·영문 정리본은 프로필의 GitHub 링크에서 112_forgejo_actions_rce_dec2026 폴더를 보면 돼요.
 
 ---
 
