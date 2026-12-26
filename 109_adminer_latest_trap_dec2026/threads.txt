@@ -22,3 +22,9 @@ MySQL만 쓰는 팀도 PHP 런타임에 pdo_pgsql이 있으면 해당돼요. 확
 이미 로그인 페이지가 열려 있었다면 접근 로그에서 db=…%00과 sslkey가 같이 찍힌 요청을 찾아보세요. 흔적이 있으면 Adminer 파일 변조와 DB 자격증명 교체까지 봐야 해요. 급하면 네트워크나 HTTP 인증으로 먼저 막고요.
 
 읽기 전용 점검 스크립트와 정리본은 프로필 GitHub 링크의 109_adminer_latest_trap_dec2026 폴더에 있어요.
+
+라이브 (2026-12-26 14:34~14:35 KST):
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhZnNvRn0rP (Cybersecurity 주제 태그 · threads_cover.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhZnOoon8pF (Cybersecurity 주제 태그 · slide_05_condition.png)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhZnPWnn2fh (Cybersecurity 주제 태그 · slide_09_script_dm.png · 일괄 게시 3/3 정상)
+- 인스타그램 https://www.instagram.com/p/DhZm2mho0-O/ (9장 · 1·3번 MP4 · 게시물 181→182 · 첫 시도 성공)
