@@ -1,0 +1,11 @@
+인스타그램 앱 수동 BGM 추천 (2곡) — 2026-12-27 114편 (토스 임직원 4,507명 유출 · 나이트폴 DLP 연동 키 사고 · TOSSKEY)
+
+1) dark investigative news pulse 계열
+   - 인스타 오디오 검색: "investigative pulse" / "newsroom tension" / "dark news documentary"
+   - 차분한 저음 펄스. 표지(보안을 맡긴 보안업체가 털렸습니다 · 4,507명) → 2번 WHY IT MATTERS(경비업체 마스터키 비유) → 3번 ATTACK FLOW(4단계가 차례로 켜지는 흐름)의 추적 톤에 맞음.
+2) minimal tech ticking / clean cyber ambient 계열
+   - 인스타 오디오 검색: "minimal tech ticking" / "clean cyber ambient" / "slow tech documentary"
+   - 4번 유출 항목 → 5번 같은 주 키 사고 셋 → 6번 확인·미확인 → 7~8번 체크리스트·확인 경로 → 9번 스크립트·TOSSKEY DM의 실무 설명 톤에 맞음.
+
+- 볼륨: 원본 대비 15~25% 낮춤. 1·3번 MP4는 무음이므로 1번 트랙을 슬라이드 전체에 깔아도 됨.
+- 썸네일(피드)은 slide_01_cover.png (첫 장이 MP4면 1프레임이 커버로 잡히므로 미리보기 확인용으로 사용).
