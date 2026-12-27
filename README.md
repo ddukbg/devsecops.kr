@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-27 | [파워쉘 취약점 떴다고요? 지금 확인할 버전은 따로 — Microsoft PowerShell 취약점 4건 팩트체크](115_ms_powershell_dec2026/README.md) — 12-08에 공개·패치된 PowerShell 취약점 4건이 12-22 CVE.org 갱신·12-27 NVD 기록 갱신으로 다시 목록에 올라온 것. **새 제로데이 아님 · CISA KEV(2026.12.23) 4건 모두 미등재 · MSRC Exploited No · 공개 PoC 없음**. wasteland.me "Active KEV" 뱃지는 같은 글 본문("not in CISA KEV")과 모순. CVE-2026-142658은 NVD **9.8(UI:N)** vs Microsoft **8.8(UI:R)** — 차이는 한 항목. PowerShell 7.6.11·7.7.1 / Windows 12월 누적 업데이트(KB5135566 등) 고정. `check_powershell_cve.sh`(`--self-test` 40/40) | `PWSH` | [KR](115_ms_powershell_dec2026/README.md) · [EN](115_ms_powershell_dec2026/README_en.md) |
 | 12-27 | [AI가 슈퍼마리오를 56초 만에 — 63칸 메모장에 86줄 우겨넣은 버퍼 오버플로우 실험](116_mario_ai_buffer_overflow_experiment/README.md) — 레딧 r/ChatGPT에 퍼진 "AI가 슈퍼마리오를 1분 안에 깼다"의 실체. NES 사이클 정확 정형 모델 `ratnes`로 찾은 입력으로 **World 1-2에서 3,416프레임(0:56.839) 만에 엔딩 화면**까지. 같은 프레임에 적 4마리를 잡아 **63칸 화면 갱신 목록이 86칸으로 넘치고**, 7프레임 동안 컨트롤러 버튼 바이트가 6502 명령어로 실행돼 World 8·엔딩 모드로 점프했다. **가상 게임기 TAS 실험이고 실제 NES 본체는 미검증**, TASVideos 미등재, 최소 시간 증명 아님(증명된 하한 372프레임). 사람 실시간 최고 기록 **4:54.299**(Niftski)와는 다른 부문. 63바이트 버퍼 오버플로우는 새 발견이 아님(negative-seven·Kan18 문서화). 비전공자용 6단계 설명 + 실무자용 입력 검증·경계 체크 포인트 5가지, 팩트체크 `sources.md` | `MARIO` | [KR](116_mario_ai_buffer_overflow_experiment/README.md) · [EN](116_mario_ai_buffer_overflow_experiment/README_en.md) |
 | 12-27 | [토스 임직원 4,507명 개인정보 유출 — 미국 DLP 업체 나이트폴(Nightfall) 연동 키 탈취](114_toss_nightfall_dlp_breach_dec2026/README.md) — 토스가 연동해 쓰던 **미국 DLP 업체 나이트폴이 12-24 해킹**당해 토스가 부여한 **접근 키가 탈취**됐고, 공격자가 사내 업무 도구(Slack·Google)에서 임직원 정보를 조회. **계열사·제휴사 임직원 4,507명**(한국경제TV) 유출, 항목은 이름·회사명·회사 이메일·프로필 사진·내부관리번호/계정 아이디. **토스 앱·금융 서비스 침해 정황 없음**. 나이트폴 상태 페이지엔 12-24 06:30 KST부터 긴급 점검만. 읽기 전용 `check_saas_integration_keys.sh`(`--self-test` 32/32) | `TOSSKEY` | [KR](114_toss_nightfall_dlp_breach_dec2026/README.md) · [EN](114_toss_nightfall_dlp_breach_dec2026/README_en.md) |
 | 12-27 | [2026년 국내 해킹 총결산 — 1~11월 유출 신고 1,508건 · 금융권 최소 86곳·760만 건+ · 12월 클라우드 빅3 연쇄](113_kr_hacking_2026_roundup/README.md) — 2026년 국내 해킹·유출을 확정 수치 그대로 정리. **1~11월 개인정보 유출 신고 1,508건**(전년 447건의 3.37배, 11월 487건), 9월 말 이후 금융사·유관기관 **최소 86곳·760만 건+·60억 원 무단 이체**, 12월에는 **NHN클라우드·KT클라우드·네이버클라우드 NKS가 20일 사이 잇달아** 뚫림. 관세청 86만(추정)·한전 152만·인터넷우체국 73만여·롯데온 714만·NHN페이코 606만. 확정·집계·추정·조사 중 상태 구분, 연표·분야별 정리·2027 체크리스트(열린 조회 창구 닫기·관리자 키 회수·비밀번호 재사용 중단) 수록, 출처 표 `sources.md` | `KR2026` | [KR](113_kr_hacking_2026_roundup/README.md) · [EN](113_kr_hacking_2026_roundup/README_en.md) |
@@ -243,6 +244,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| Microsoft PowerShell 취약점 4건 팩트체크 — 12월 8일 패치분이 12월 27일 NVD 갱신으로 재노출 (CVE-2026-142658 · 125567 · 125558 · 83578) | **새 제로데이가 아니라 12-08 패치분**. PowerShell 7.6·7.7(`pwsh`)은 7.6.11·7.7.1, Windows PowerShell 5.1은 12월 누적 업데이트로 고정. NVD 9.8(UI:N) vs Microsoft 8.8(UI:R), CISA KEV 미등재·악용 정황 없음·공개 PoC 없음. `check_powershell_cve.sh`(`--self-test` 40/40) | `PWSH` | [KR](115_ms_powershell_dec2026/README.md) · [EN](115_ms_powershell_dec2026/README_en.md) |
 | Forgejo Actions PR 베이스 검사 누락 → 저장소 시크릿 노출 (CVE-2026-159194 · GHSA-vvr4-4jjm-86rw · CVSS 3.1 9.9) | **PR 베이스가 브랜치인지 안 따졌다**. `IsBranchExist`가 임의 리비전을 통과(describe식 `main-1-g<해시>`) → 두 번째 PR의 base로 첫 PR 커밋을 가리키면 `pull_request_target`이 공격자 워크플로를 시크릿과 함께 실행. 12-22 Codeberg Forgejo 조직 실제 악용, Actions v1.21부터 기본 ON. 고정 **17.0.5·15.0.15**(12-23), 17.0.4·15.0.14 미수정, **16.x EOL 패치 없음→17.0.5**. CISA KEV 미등재·VulnCheck KEV 12-23·PoC 미확인. `check_forgejo_actions.sh`(`--self-test` 82/82) | `FORGEJO` | [KR](112_forgejo_actions_rce_dec2026/README.md) · [EN](112_forgejo_actions_rce_dec2026/README_en.md) |
 | Authentik nginx forward-auth 경로 정규화 우회 (CVE-2026-160086 · GHSA-55mc-jpww-xm3p) | **경로를 두 장비가 다르게 읽는다**. nginx는 정규화한 URI로 라우팅하고 outpost는 `X-Original-URL`($request_uri 원문) 접두어가 `/outpost.goauthentik.io`면 200 → `/outpost.goauthentik.io/..%2fsecret/`·`//../`·`../`가 세션 없이 보호 앱에 닿는다. 영향은 nginx forward-auth 통합만, 익명 읽기·수정, 사용자 사칭 없음. 고정 2026.5.9·2026.8.7(11-25)·2026.11.x, 임시 완화 없음(통합 중지 권고). CISA KEV·야생 악용 미확인. `check_authentik_forwardauth.sh`(`--self-test` 72/72) | `AUTHENTIK93` | [KR](110_authentik_forwardauth_bypass_dec2026/README.md) · [EN](110_authentik_forwardauth_bypass_dec2026/README_en.md) |
 | Adminer <= 6.3.3 인증 전 RCE — PDO PostgreSQL `?db=` NUL 바이트 (GHSA-ppcf-545x-q33p · PKSA-spqx-vywz-bqz9) | **로그인 확인 전에 연결부터 한다**. `auth.inc.php` 252행 → PDO가 NUL에서 문자열을 잘라 아이디가 libpq 옵션 → `sslkey=/proc/self/fd/6`(업로드 본문) → OpenSSL 생성자 실행. 조건: `pdo_pgsql`·외부 연결·tmp 실행·OpenSSL 3.x, `login-ip` 무효. 고정 6.3.4(12-25), 공식 Docker `latest`·`6`·`standalone`·`fastcgi`=아직 6.3.2, `5`=5.5.1. 야생 악용·CVE 미확인·PoC 공개. `check_adminer_exposure.sh`(`--self-test` 56/56) | `ADMINER98` | [KR](109_adminer_latest_trap_dec2026/README.md) · [EN](109_adminer_latest_trap_dec2026/README_en.md) |
@@ -357,6 +359,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# Microsoft PowerShell 취약점 4건 (2026-12-27) — 로컬 pwsh 버전(7.6.11·7.7.1 미만)과 Windows 빌드 번호(12월 KB5135566 등·10월 83578) 확인 (읽기 전용·네트워크 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/115_ms_powershell_dec2026/check_powershell_cve.sh
+bash check_powershell_cve.sh --self-test      # 자체 점검 40건
+bash check_powershell_cve.sh --json
+bash check_powershell_cve.sh --print-kb
+```
 
 ```bash
 # 토스 임직원 4,507명 유출 — 나이트폴 DLP 연동 키 (2026-12-27) — 로컬 설정 파일에서 Google OAuth 토큰(ya29./1//0)·Slack(xoxb-/xoxp-/xapp-)·Google 서비스 계정 JSON·GitHub 토큰, 평문 api_key/token/secret, 600 아닌 비밀 파일·.gitignore 누락, auth/drive·gmail·admin.directory 스코프·와일드카드 (읽기 전용 · 네트워크 없음 · 토큰 마스킹)

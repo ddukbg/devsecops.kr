@@ -1,0 +1,12 @@
+인스타그램 앱 수동 BGM 추천 (2곡) — 2026-12-27 115편 (마이크로소프트 PowerShell 취약점 · PWSH)
+
+1) minimal tech ticking / clean cyber ambient 계열
+   - 인스타 오디오 검색: "minimal tech ticking" / "clean cyber ambient" / "slow tech documentary"
+   - 차분한 저음 틱. 1번 표지(파워쉘 취약점 떴다고요? 지금 확인할 버전은 따로 있어요) → 2번 TIMELINE(12.08 → 12.22 → 12.27 세 단계가 차례로 켜지는 흐름) → 3번 KEV CHECK(뱃지 오탐 정리)의 팩트체크 톤에 맞음.
+
+2) newsroom tension / dark investigative pulse 계열
+   - 인스타 오디오 검색: "newsroom tension" / "investigative pulse" / "dark news documentary"
+   - 4번 두 개의 파워쉘 → 5번 9.8 vs 8.8 점수 차이 → 6번 발동 조건 → 7번 확인·미확인 → 8번 오늘 점검 → 9번 스크립트·PWSH DM의 실무 설명 톤에 맞음.
+
+- 볼륨: 원본 대비 15~25% 낮춤. 1·2번 MP4는 무음이므로 1번 트랙을 슬라이드 전체에 깔아도 됨.
+- 썸네일(피드)은 slide_01_cover.png (첫 장이 MP4면 1프레임이 커버로 잡히므로 미리보기 확인용으로 사용).
