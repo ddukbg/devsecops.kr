@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-28 | [삼성전자 사내 클라우드가 53시간 열린 이유 — 협력사 깃 저장소에서 훔친 인증서](119_samsung_partner_cert_breach_dec2026/README.md) — 2026-12-27 한겨레 단독. 삼성전자 반도체(DS) 부문 외부 협력사의 소스코드 저장소가 뚫려 **삼성 시스템 접속 인증서**가 탈취됐고, 그 인증서로 계정 인증을 통과해 문서 공유 플랫폼의 클라우드 파일을 내려받았다. 유출은 **12/6~12/8 약 53시간**, 임직원 연락처 **1,625건**(휴대폰 975 · 회사 전화 642 · 이름 함께 145, 고객 정보 아님). 12/9 저녁 인지 · 12/11 신고 · 12/23 개인정보위 조사 착수. 12/8 인증서 교체·전량 삭제, 12/10 외부 IP 로그인 차단, 운영용 개인키 사내 통제환경 생성·보관 지침 강화. 토스·NHN클라우드·메타엠 연쇄 사고와 위탁사 감독 의무, 오늘 확인할 세 가지 점검표 | `SAMSUNGKEY` | [KR](119_samsung_partner_cert_breach_dec2026/README.md) · [EN](119_samsung_partner_cert_breach_dec2026/README_en.md) |
 | 12-27 | [파워쉘 취약점 떴다고요? 지금 확인할 버전은 따로 — Microsoft PowerShell 취약점 4건 팩트체크](115_ms_powershell_dec2026/README.md) — 12-08에 공개·패치된 PowerShell 취약점 4건이 12-22 CVE.org 갱신·12-27 NVD 기록 갱신으로 다시 목록에 올라온 것. **새 제로데이 아님 · CISA KEV(2026.12.23) 4건 모두 미등재 · MSRC Exploited No · 공개 PoC 없음**. wasteland.me "Active KEV" 뱃지는 같은 글 본문("not in CISA KEV")과 모순. CVE-2026-142658은 NVD **9.8(UI:N)** vs Microsoft **8.8(UI:R)** — 차이는 한 항목. PowerShell 7.6.11·7.7.1 / Windows 12월 누적 업데이트(KB5135566 등) 고정. `check_powershell_cve.sh`(`--self-test` 40/40) | `PWSH` | [KR](115_ms_powershell_dec2026/README.md) · [EN](115_ms_powershell_dec2026/README_en.md) |
 | 12-27 | [AI가 슈퍼마리오를 56초 만에 — 63칸 메모장에 86줄 우겨넣은 버퍼 오버플로우 실험](116_mario_ai_buffer_overflow_experiment/README.md) — 레딧 r/ChatGPT에 퍼진 "AI가 슈퍼마리오를 1분 안에 깼다"의 실체. NES 사이클 정확 정형 모델 `ratnes`로 찾은 입력으로 **World 1-2에서 3,416프레임(0:56.839) 만에 엔딩 화면**까지. 같은 프레임에 적 4마리를 잡아 **63칸 화면 갱신 목록이 86칸으로 넘치고**, 7프레임 동안 컨트롤러 버튼 바이트가 6502 명령어로 실행돼 World 8·엔딩 모드로 점프했다. **가상 게임기 TAS 실험이고 실제 NES 본체는 미검증**, TASVideos 미등재, 최소 시간 증명 아님(증명된 하한 372프레임). 사람 실시간 최고 기록 **4:54.299**(Niftski)와는 다른 부문. 63바이트 버퍼 오버플로우는 새 발견이 아님(negative-seven·Kan18 문서화). 비전공자용 6단계 설명 + 실무자용 입력 검증·경계 체크 포인트 5가지, 팩트체크 `sources.md` | `MARIO` | [KR](116_mario_ai_buffer_overflow_experiment/README.md) · [EN](116_mario_ai_buffer_overflow_experiment/README_en.md) |
 | 12-27 | [토스 임직원 4,507명 개인정보 유출 — 미국 DLP 업체 나이트폴(Nightfall) 연동 키 탈취](114_toss_nightfall_dlp_breach_dec2026/README.md) — 토스가 연동해 쓰던 **미국 DLP 업체 나이트폴이 12-24 해킹**당해 토스가 부여한 **접근 키가 탈취**됐고, 공격자가 사내 업무 도구(Slack·Google)에서 임직원 정보를 조회. **계열사·제휴사 임직원 4,507명**(한국경제TV) 유출, 항목은 이름·회사명·회사 이메일·프로필 사진·내부관리번호/계정 아이디. **토스 앱·금융 서비스 침해 정황 없음**. 나이트폴 상태 페이지엔 12-24 06:30 KST부터 긴급 점검만. 읽기 전용 `check_saas_integration_keys.sh`(`--self-test` 32/32) | `TOSSKEY` | [KR](114_toss_nightfall_dlp_breach_dec2026/README.md) · [EN](114_toss_nightfall_dlp_breach_dec2026/README_en.md) |
@@ -146,7 +147,7 @@
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 35편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 36편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 26편
@@ -159,6 +160,7 @@
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2026-12-27 | [삼성전자 사내 클라우드 53시간 — 협력사 깃 저장소 인증서 탈취, 임직원 연락처 1,625건](119_samsung_partner_cert_breach_dec2026/README.md) — 협력사 소스코드 저장소 해킹 → 삼성 시스템 접속 **인증서 탈취** → 계정 인증 통과 → 문서 공유 플랫폼 클라우드 파일 다운로드. 유출 12/6~12/8 **약 53시간**, 휴대폰 975(이름 함께 145) + 회사 전화 642 = **1,625건**(임직원 연락처, 고객 정보 아님). 12/9 저녁 인지·12/11 신고·12/23 개인정보위 조사 착수. 12/8 인증서 교체·삭제, 12/10 외부 IP 차단, 운영용 개인키 사내 통제환경 생성·보관. 협력사 이름·공격자·KISA 조사 결과 미확인. 위탁사 감독 의무(개인정보보호법), 오늘 확인할 세 가지 점검표 | `SAMSUNGKEY` | [KR](119_samsung_partner_cert_breach_dec2026/README.md) · [EN](119_samsung_partner_cert_breach_dec2026/README_en.md) |
 | 2026-12-27 | [토스 임직원 4,507명 유출 — 미국 DLP 업체 나이트폴 연동 키 탈취, 서드파티 키 점검](114_toss_nightfall_dlp_breach_dec2026/README.md) — 12-24 04:47~09:30 사내 업무 도구 접속·임직원 정보 조회, 17:02 나이트폴 공지로 인지. 계열사·제휴사 임직원 4,507명, 토스 앱·금융 서비스 침해 정황 없음. 같은 주 토스페이먼츠 테스트 상점 API 키·네이버클라우드 NKS 사고와 비교, 실무 체크리스트·콘솔 경로·`check_saas_integration_keys.sh`(`--self-test` 32/32) | `TOSSKEY` | [KR](114_toss_nightfall_dlp_breach_dec2026/README.md) · [EN](114_toss_nightfall_dlp_breach_dec2026/README_en.md) |
 | 2026-12-27 | [2026년 국내 해킹 총결산 — 숫자로 본 한 해, 연표·분야별 정리·2027 체크리스트](113_kr_hacking_2026_roundup/README.md) — **1~11월 유출 신고 1,508건**(전년 447건의 3.37배, 11월 487건)·**9월 말 이후 금융권 최소 86곳·760만 건+·60억 원 무단 이체**·**12월 클라우드 빅3 연쇄**(NHN클라우드 12-06 → KT클라우드 12-18 → 네이버클라우드 NKS 12-23). 관세청 86만(추정)·한전 152만·인터넷우체국 73만여·롯데온 714만·NHN페이코 606만·현대카드 80만·교육부 380개 대학 권고. 사건을 임의로 합산하지 않고 확정·집계·추정·조사 중을 표기. 2027 체크리스트 3가지: 로그인 없이 열린 조회 창구 닫기 · 위탁사·클라우드 관리자 키와 권한 회수 · 비밀번호·인증번호 재사용 중단 | `KR2026` | [KR](113_kr_hacking_2026_roundup/README.md) · [EN](113_kr_hacking_2026_roundup/README_en.md) |
 | 2026-12-25 | [네이버클라우드 공공기관용 관리형 쿠버네티스(NKS) 해킹 — 일부 고객사 관리자 이메일·전화번호 유출](reel_35_navercloud_nks_breach_dec2026/README.md) — 12-23 NKS 비정상 접근 인지→즉시 외부 접근 차단·관리자 인증 수단 파기, 개보위·KISA 신고(보도별 23~24일), NKS 구성에 필요한 관리자 계정 이메일·전화번호 일부 유출, 일부 고객사 관리자 계정 한정·서비스 이용자 피해 없음(회사 측), 6만5천 개 이상 기업·기관 이용·공공기관용은 물리 분리(데일리시큐), 원인·경로·규모 조사 중 | `NAVERNKS` | [KR](reel_35_navercloud_nks_breach_dec2026/README.md) · [EN](reel_35_navercloud_nks_breach_dec2026/README_en.md) |
