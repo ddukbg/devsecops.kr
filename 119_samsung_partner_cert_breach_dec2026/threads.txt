@@ -14,9 +14,15 @@
 ---
 
 [3/3]  첨부: slide_07.png  ·  주제 태그: Cybersecurity
-사고 뒤 삼성은 인증서를 전부 교체·삭제했고, 외부 IP 로그인 차단과 함께 운영용 개인키를 사내 통제환경에서만 만들도록 지침을 바꿨어요. 토스·NHN클라우드·메타엠도 외부 업체에서 시작된 사고를 겪었고, 개인정보보호법은 위탁사 감독 의무까지 요구해요. 우리 회사 협력사 코드에도 아직 인증서나 키가 남아 있나요?
+사고 뒤 삼성은 인증서를 전부 교체·삭제했고, 외부 IP 로그인 차단과 함께 운영용 개인키를 사내 통제환경에서만 만들도록 지침을 바꿨어요. 토스·NHN클라우드·메타엠도 외부 업체에서 시작된 사고를 겪었고, 개인정보보호법은 위탁사 감독 의무까지 요구해요. 우리 회사 협력사 코드에도 아직 인증서나 키가 남아 있나요? 정리본과 점검표는 프로필 GitHub의 119_samsung_partner_cert_breach_dec2026 폴더에 있어요. 댓글에 SAMSUNGKEY 남겨 주시면 DM으로 보내드릴게요.
 ────────────────────────────────
 
 참고
 - GitHub 정리본 링크·뉴스픽 제휴 링크·댓글 키워드 SAMSUNGKEY DM 안내는 발행 승인 및 GitHub 푸시 때 추가한다(이번은 미리보기 전용).
 - 다른 첨부 후보: 2/3에 slide_04.png(53시간 타임라인), 3/3에 slide_05.png(협력사 사고 4곳).
+
+라이브 (2026-12-28 06:01~06:07 KST):
+- 인스타그램 https://www.instagram.com/p/Dhd2TLqI066/ (7장 · 전 슬라이드 원본 4:5 · 1·3·5번 MP4 재생 확인 · 첫 시도 성공)
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/Dhd2j2qE98N (Cybersecurity 주제 태그 · slide_01.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/Dhd2rFPk4iX (Cybersecurity 주제 태그 · slide_03.png · 1/3 답글)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/Dhd2ye9k1Ar (Cybersecurity 주제 태그 · slide_07.png · 2/3 답글 · 1/3 페이지에서 1/3~3/3 체인 확인)
