@@ -18,3 +18,11 @@
 2027년에 챙길 건 세 가지예요. 로그인 없이 열린 조회 창구 닫기, 위탁사·클라우드 관리자 키와 권한 회수, 비밀번호·인증번호 재사용 중단이에요.
 
 여러분이 기억하는 2026년 가장 충격적인 국내 사고는 어디였나요? 상세 연표와 출처 표는 프로필 GitHub의 113_kr_hacking_2026_roundup 폴더에 정리해 뒀어요.
+
+---
+
+라이브 (2026-12-27 10:26~10:29 KST):
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhbusOvE3kf (Cybersecurity 주제 태그 · threads_cover.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhbutF7kzMk (Cybersecurity 주제 태그 · slide_03.png)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhbwB1zExH8 (Cybersecurity 주제 태그 · slide_06.png · 일괄 게시에서 3/3 누락 → 2/3 답글로 복구)
+- 인스타그램 https://www.instagram.com/p/DhbvhNuI9HX/ (9장 · 1·3·6번 MP4 · 새 세션 재시도로 성공)
