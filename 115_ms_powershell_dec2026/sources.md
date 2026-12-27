@@ -3,7 +3,7 @@
 - 조사 시각: 2026-12-27 14:40~15:05 KST (모든 수치는 이 시점에 직접 조회)
 - 작업 폴더: `downloads/post_115_ms_powershell_20261227/`
 - 원본 증거(JSON·스크린샷): 같은 폴더 `raw/` (kev.json, nvd_*.json, msrc_*.json, ap_*.json, epss.json, *_raw.png)
-- 상태: **발행 완료** (2026-12-27 22:xx KST 지연 발행 — 인스타그램·Threads 3타래·GitHub `115_ms_powershell_dec2026`·DM 키워드 `PWSH` 등록)
+- 상태: **발행 완료** (2026-12-27 22:50~23:00 KST 지연 발행 — 인스타그램·Threads 3타래·GitHub `115_ms_powershell_dec2026`·DM 키워드 `PWSH` 등록)
 
 ---
 
@@ -199,5 +199,5 @@ MSRC `affectedProduct` API(12-27 조회) 기준 KB·고정 빌드:
   - 종료 코드 0(이상 없음)/1(HIGH)/2(옵션 오류)
   - Windows 빌드 자동 감지: WSL에서 `cmd.exe /c ver` (없으면 안내문)
   - 검사한 고정 빌드 표: §5-2(12월, 125567·125558) + §5-3(10월, 83578). 빌드 26100은 클라이언트(10248) vs Server 2025(34029) 이중 기준 처리.
-- **발행 완료(2026-12-27 22:xx KST)**: GitHub `ddukbg/devsecops.kr/115_ms_powershell_dec2026`에 README.md·README_en.md·스크립트 푸시 → 인스타·Threads 발행 → DM 키워드 `PWSH` 등록.
+- **발행 완료(2026-12-27 22:50~23:00 KST)**: GitHub `ddukbg/devsecops.kr/115_ms_powershell_dec2026`에 README.md·README_en.md·스크립트 푸시 → 인스타·Threads 발행 → DM 키워드 `PWSH` 등록.
 - 뉴스픽 파트너스: PowerShell 취약점 관련 제휴 기사 링크 미확인 → 없으면 패스.
