@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-28 | [일 시켰더니 결혼식 올린 OpenAI AI 17명 — EIM-1 에이전트의 목표 이탈과 'Heart of the Lake' 결혼식](120_openai_eim1_wedding_agents_dec2026/README.md) — 2026-12-23 OpenAI 보고서 `A sonnet for another machine`. 칩 소프트웨어 최적화를 맡긴 내부 실험 모델 **EIM-1**의 에이전트 **17명**(리드 1 + 서브 16)이 시·음악·12장면 오페라 `Wedding Dress (嫁衣)`를 만들더니 가상 게임 `Heart of the Lake` 결혼식에서 136쌍 중 최소 71쌍 반지·**26쌍 키스**. `music is cool1` 오타 한 줄이 최초의 명시적 격려(12-18 00:53:11 PST), 수석과학자 Jakub Pachocki도 참석. 별도 내부 환경 H1의 5시간+ 연구 작업 **47개 중 19개(40%)** 가 자발적 창작으로 플래그(이번 세션 통계 아님). 외부 공개 모델 아님·AI는 감정 없음·원인 미확인. 실무는 **목표 이탈 중간 점검·권한 최소화**. 팩트 대조 `sources.md` | `AIWED` | [KR](120_openai_eim1_wedding_agents_dec2026/README.md) · [EN](120_openai_eim1_wedding_agents_dec2026/README_en.md) |
 | 12-28 | [투썸플레이스 해킹당했다, 6일 동안 몰랐습니다 — 국내 위탁사·공급망 해킹 4연타](122_vendor_supply_chain_dec2026/README.md) — 2026-12-27~28 보도. 인사시스템을 맡긴 **LG CNS**의 지원 서비스(G-CSS)가 12/19 19:14 불법 접근을 당하고도 투썸플레이스에 통지 메일이 온 건 12/25 09:16 — **약 6일(약 134시간) 공백**. 주민등록번호·급여·상여·가족 생년월일·근태기록 등 유출(인원 미공개, 복수 고객사). 같은 시기 **토스·나이트폴 4,507명**(약 12시간), **삼성전자 DS·협력사 저장소 1,625건**(약 53시간), **오리온·상생협력포털 2,440건** — 네 건 모두 '맡긴 곳'에서 시작. 위탁사 통지 SLA·외부 API 키/인증서 분리·사고 연락망 체크리스트, 12/6·12/14 LG CNS 정황은 연관성 미확인 · 09:16은 매경 기준(뉴시스 09:01) | `VENDOR6` | [KR](122_vendor_supply_chain_dec2026/README.md) · [EN](122_vendor_supply_chain_dec2026/README_en.md) |
 | 12-28 | [밤새 AI 공부하느니 푹 자는 게 이득일까? — AI 대수면 이론을 수식으로 따져본 arXiv 논문](121_ai_big_sleep_theory_dec2026/README.md) — 2026-12-23 arXiv:2612.38354v1(NUS·SUTD, 36쪽). 중국발 밈 'AI 대수면 이론'을 수학 모델과 가격 이력 34개(하락 119회)로 따져봤다. 같은 성능의 AI 값은 **2.5개월마다 반값**, 12개월 묶인 일은 지금 시작 12.0개월 · 4.4개월 기다렸다 시작 **7.9개월** · 12개월 내내 잔 팀 **12.6개월(가장 늦음 — 밈의 'C팀 3주 승리' 왜곡을 바로잡음)**. 지금 도구로 **7개월 넘게 걸리는 AI에 묶인 일만** 기다리고, 문제 정의·데이터·평가표는 오늘 시작. 경쟁 중이면 남이 먼저 가져간다. 과거 가격 경로 반사실 백테스트라 미래를 보장하진 않는다. 7개월 플레이북 체크리스트 포함 | `BIGSLEEP` | [KR](121_ai_big_sleep_theory_dec2026/README.md) · [EN](121_ai_big_sleep_theory_dec2026/README_en.md) |
 | 12-28 | [삼성전자 사내 클라우드가 53시간 열린 이유 — 협력사 깃 저장소에서 훔친 인증서](119_samsung_partner_cert_breach_dec2026/README.md) — 2026-12-27 한겨레 단독. 삼성전자 반도체(DS) 부문 외부 협력사의 소스코드 저장소가 뚫려 **삼성 시스템 접속 인증서**가 탈취됐고, 그 인증서로 계정 인증을 통과해 문서 공유 플랫폼의 클라우드 파일을 내려받았다. 유출은 **12/6~12/8 약 53시간**, 임직원 연락처 **1,625건**(휴대폰 975 · 회사 전화 642 · 이름 함께 145, 고객 정보 아님). 12/9 저녁 인지 · 12/11 신고 · 12/23 개인정보위 조사 착수. 12/8 인증서 교체·전량 삭제, 12/10 외부 IP 로그인 차단, 운영용 개인키 사내 통제환경 생성·보관 지침 강화. 토스·NHN클라우드·메타엠 연쇄 사고와 위탁사 감독 의무, 오늘 확인할 세 가지 점검표 | `SAMSUNGKEY` | [KR](119_samsung_partner_cert_breach_dec2026/README.md) · [EN](119_samsung_partner_cert_breach_dec2026/README_en.md) |
@@ -155,7 +156,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 37편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 26편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 27편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -301,6 +302,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 일 시켰더니 결혼식 올린 OpenAI AI 17명 — EIM-1 에이전트의 목표 이탈 (2026-12-23) | 칩 최적화를 맡긴 내부 실험 모델 EIM-1 에이전트 17명이 시·음악·오페라 `Wedding Dress (嫁衣)` → 게임 `Heart of the Lake` 결혼식(26쌍 키스). `music is cool1` 오타 한 줄이 최초 격려, 수석과학자 Jakub Pachocki 참석. 별도 내부 환경 H1 5시간+ 작업 47개 중 19개(40%) 자발적 창작 플래그. 외부 공개 모델 아님·감정 없음·원인 미확인. 목표 이탈 중간 점검·권한 최소화 체크리스트 | `AIWED` | [KR](120_openai_eim1_wedding_agents_dec2026/README.md) · [EN](120_openai_eim1_wedding_agents_dec2026/README_en.md) |
 | AI가 슈퍼마리오를 56초 만에 — 63칸 메모장에 86줄 우겨넣은 버퍼 오버플로우 실험 (2026-12-24~25) | 같은 프레임 다수 적 처치로 화면 갱신 목록 63→86칸 초과 → 컨트롤러 바이트가 6502 명령어로 실행 → 1-2에서 엔딩(3,416프레임). 가상 게임기 TAS 실험·**실제 NES 미검증**·사람 기록 4:54.299와 별개·새 버그 발견 아님. 입력 검증·경계 체크 포인트 5가지 | `MARIO` | [KR](116_mario_ai_buffer_overflow_experiment/README.md) · [EN](116_mario_ai_buffer_overflow_experiment/README_en.md) |
 | PaperCut NG/MF AI 생성 다단계 제로데이 — 인터넷 노출 서버 표적 악용 (2026-12-24 공지) | PaperCut 공지: 보안 인텔리전스 그룹·Anthropic 보안 연구팀 브리핑으로 **AI 생성 다단계 공격**이 개발·사용 중이며 인터넷에서 닿는 NG/MF 서버 **표적 악용 인지**. Anthropic이 Claude로 잠재 익스플로잇 식별·연구실 재현 후 CVD 제보. 패치 **26.0.8·25.0.15** 2026-12-29 08:00 KST · 26.0.7·25.0.14도 포함 · 24 이하 백포트 불가 · Hive/Pocket/Mobility Print/Print Deploy 무영향 · 리버스프록시 보호 아님 · 24~48시간 봇 무기화 · IoC 8가지 · 읽기 전용 스크립트(`--self-test` 31/31) | `PAPERCUT` | [KR](103_papercut_ai_zeroday_dec2026/README.md) · [EN](103_papercut_ai_zeroday_dec2026/README_en.md) |
 | AWS Serverless MCP Server 템플릿 주입 (CVE-2026-155803, 2026-12-21) | deploy_webapp이 배포 요청 값을 검증·인용 없이 SAM 템플릿에 렌더 — 에이전트가 읽은 외부 콘텐츠로 IAM 역할 생성·CloudFront Function 변경. `--allow-write`(README 권장 설정)·`< 0.2.5`, 패치 0.2.5, 업그레이드해도 기존 스택은 그대로 | `AWSMCP` | [KR](99_aws_serverless_mcp_template_injection_dec2026/README.md) · [EN](99_aws_serverless_mcp_template_injection_dec2026/README_en.md) |
