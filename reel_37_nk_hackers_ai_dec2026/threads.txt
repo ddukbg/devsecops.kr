@@ -1,19 +1,33 @@
-릴스 37편 Threads 초안 (3/3 타래 · 해요체 · 비전공자 눈높이 · 미리보기용, 업로드 안 함)
+릴스 37 v3 Threads 발행본 (3/3 타래 · 해요체 · 커뮤니티/주제 태그 `Cybersecurity` 1/3~3/3 모두 적용)
 
-커뮤니티 태그 제안: 1/3~3/3 모두 `Cybersecurity` (2순위 `AI Threads` — AI가 주인공이지만 실무 포인트가 보안이라 Cybersecurity 우선)
+첨부: 1/3 cover_37_v3.png + qa/static_v3/cut2_v3.png (2장) · 2/3 cut3_v3.png + cut4_v3.png + cut5_v3.png (3장) · 3/3 cut6_v3.png (1장)
 
 ────────────────────────────────
-1/3
+[1/3]  주제 태그: Cybersecurity
 북한 해커들이 ChatGPT·제미나이·클로드 같은 미국 AI를 범행 처음부터 끝까지 썼다는 WSJ 분석이 나왔어요. WSJ는 북한 해킹 조직 서버에서 확보한 자료에서 피해자 1,400여 명의 파일과 해커들의 1년 치 인터넷 기록, 수백 건의 AI 대화 제목을 봤습니다. 1년 중 제미나이 접속은 121일, 챗GPT는 107일, 클로드는 49일이었어요.
 
-2/3
+---
+
+[2/3]  주제 태그: Cybersecurity
 AI는 세 군데서 쓰였어요. 사람을 속일 때는 가짜 화상통화 링크를 준비하는 데, 악성코드를 만들 때는 비밀번호를 빼는 코드를 짜는 데 썼고요. 훔친 자료를 정리할 때는 방대한 파일 중 돈이 될 만한 것만 골라냈어요. 피해자 성향을 분석해 누구를 사칭할지 고르는 도구도 만들었습니다.
 
-3/3
+---
+
+[3/3]  주제 태그: Cybersecurity
 AI 안전장치가 일부 요청을 거절하자, 해커들은 회사 보안 담당자를 사칭하는 식으로 우회를 시도했어요. 앤스로픽과 오픈AI는 관련 계정을 차단했다고 밝혔고요. AI가 해킹의 속도를 바꾼 지금, 우리 회사 점검은 어디까지 되어 있을까요?
+
+보도 원문 정리와 실제 자료 출처는 프로필의 GitHub 링크에서 확인해 주세요 (`reel_37_nk_hackers_ai_dec2026`).
 ────────────────────────────────
 
+라이브 (2026-12-28 19:30 KST 정규 슬롯):
+- 인스타그램 릴스 https://www.instagram.com/reel/DhfTGIKtRkB/ (게시 https://www.instagram.com/p/DhfTGIKtRkB/, 표지 cover_37_v3.png, 9:16 원본, 토글 5개 OFF, 게시물 196→197, 팔로워 302)
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DhfTc7TH0fV (Cybersecurity 주제 태그 · cover_37_v3.png + cut2_v3.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DhfTllZn5q4 (Cybersecurity 주제 태그 · cut3_v3.png + cut4_v3.png + cut5_v3.png · 1/3 답글)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DhfTsZvH9vT (Cybersecurity 주제 태그 · cut6_v3.png · 2/3 답글 · 1/3 페이지에서 1/3~3/3 체인 확인)
+- GitHub https://github.com/ddukbg/devsecops.kr/tree/main/reel_37_nk_hackers_ai_dec2026
+
 참고
-- GitHub 정리본 링크·뉴스픽 제휴 링크·댓글 키워드 DM 안내는 발행 승인 및 GitHub 푸시 때 추가한다(이번 파일럿은 미리보기 전용).
-- 1/3 첫 이미지는 cover_37.png 또는 qa/frames_strip.png 일부 사용 가능.
-- 출처: Wall Street Journal 2026-12-25(Sam Kessler·Emma Scott) · 전자신문 2026-12-27 11:32.
+- GitHub 정리본 링크는 3/3 본문에 `reel_37_nk_hackers_ai_dec2026` 폴더명으로 안내 (자동 링크 카드 없음).
+- 뉴스픽 파트너스: `partners.newspic.kr` → `login?ref=NO_LOGIN` — 재시도 없이 스킵(제휴 링크·꼬리 답글 없음).
+- 댓글 키워드 DM 없음 (caption.txt에 키워드 없음).
+- 출처: Wall Street Journal 2026-12-25(Sam Kessler·Emma Scott) · 전자신문 2026-12-27 11:32 · FBI IC3 FLASH AC-111226-MS · Arctic Wolf Labs.
