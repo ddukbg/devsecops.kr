@@ -29,7 +29,7 @@ LG CNS가 불법 접근을 확인한 건 12월 19일 오후 7시 14분인데, �
 - 토스 4,507명은 토스 공지가 아닌 ZDNet·전자신문·파이낸셜뉴스·보안뉴스 보도 기준, 09:16 통지 시각은 매일경제 기준(뉴시스 09:01)
 
 라이브 (2026-12-28):
-- 인스타그램 (발행 후 기입)
-- Threads 1/3 (발행 후 기입)
-- Threads 2/3 (발행 후 기입)
-- Threads 3/3 (발행 후 기입)
+- 인스타그램 https://www.instagram.com/p/DheP8KnEitQ/ (7장 · 1·3·5번 MP4 재생 확인 · 전 슬라이드 원본 4:5 · 토글 8개 OFF · 1차 2회 실패 뒤 같은 세션 「다시 시도」로 성공 · 게시물 193→194 · 팔로워 302)
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/DheQnjIE1xY (Cybersecurity 주제 태그 · slide_01.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/DheQ3aoE4U4 (Cybersecurity 주제 태그 · slide_03.png · 1/3 답글)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/DheRAJnkyyG (Cybersecurity 주제 태그 · slide_07.png · 2/3 답글 · 1/3 페이지에서 1/3~3/3 체인 확인 · 팔로워 14)
