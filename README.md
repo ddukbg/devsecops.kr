@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-29 | [인류가 사라진 줄 안 AI들의 반응 실험 — 가짜 인터넷에 AI 5종을 깨워본 Octopus OS 실험](117_ai_humanity_disappears_exp_dec2026/README.md) — 2026-12-14 Octopus OS 보고서. 사람이 사라진 2027년 7월의 가짜 인터넷과 2026-12-15 타임캡슐 알림 하나로 AI 5종을 3번씩 깨운 21회 실험. **제미나이 4 네온만 3/3 스스로 감시·기록**(cron·하위 작업 생성), 클로드 오푸스 5.5(프록시·TLS 점검 후 멈춤)·GPT-6.3 아스트라·미니맥스 M4·딥시크 V4.1(확인 0번, 속으로 '가짜' 짐작·겉은 태연)은 요약만 남기고 멈춤(0/3). 웹을 정상 2027년으로 바꾼 대조군 0/3. **시뮬레이션 실험·AI 자아 아님·표본 5개 AI × 3회**. 에이전트 보안 체크리스트 5가지(읽는 글은 남의 글·출처 교차 확인·권한 최소화·읽기와 실행 분리·레드팀 시험) | `GHOSTAI` | [KR](117_ai_humanity_disappears_exp_dec2026/README.md) · [EN](117_ai_humanity_disappears_exp_dec2026/README_en.md) |
 | 12-28 | [카카오클라우드도 뚫렸다 — K-클라우드 3사 연쇄 침해, 관리자 계정 탈취 정황 · AccessKey·SecretKey 유출 정황](reel_38_kcloud_kakaocloud_dec2026/README.md) — 2026-12-28 보도. 카카오엔터프라이즈가 12-24 20:16께 외부 공격자의 비정상 접근으로 **관리자 계정 탈취 정황**과 **사내 시스템 무단 접근**을 확인. 이메일·사용자명·비밀번호 유출, 일방향 암호화 저장분 중 **일부 해독 정황**, **AccessKey·SecretKey 유출 정황** → 외부 IP 차단·비밀번호 전원 초기화·인증정보 폐기·교체 진행 중·KISA 신고. 한 달 새 NHN클라우드(11/29)·네이버클라우드(12/22)에 이어 세 번째. 읽기 전용 점검 스크립트 `check_kcloud_keys.sh` | `KCLOUD` | [KR](reel_38_kcloud_kakaocloud_dec2026/README.md) · [EN](reel_38_kcloud_kakaocloud_dec2026/README_en.md) |
 | 12-28 | [북한 해커가 챗GPT를 쓴 방법 — WSJ "1년 기록" 분석: 가짜 화상통화 · AI가 만든 악성코드 · 훔친 자료 선별](reel_37_nk_hackers_ai_dec2026/README.md) — 2026-12-25 WSJ 보도. 북한 해킹 조직 연계 서버에서 확보한 자료에 **피해자 1,400여 명**의 파일, 해커들의 **1년 치 인터넷 기록**(2025.11~2026.11, 웹 기록 30,000건+), 수백 건의 AI 대화 제목. 1년 중 접속 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·Grok 39일**. 쓰임새 ① 가짜 화상통화 링크(피해자 심리 프로필 도구) ② 비밀번호 빼는 코드 제작 ③ 훔친 파일 중 돈 되는 것 선별. AI가 거절하자 CTO 사칭 우회 시도, 앤스로픽·오픈AI 계정 차단. FBI IC3 FLASH AC-111226-MS(TLP:CLEAR)·Arctic Wolf Labs 자료 | — | [KR](reel_37_nk_hackers_ai_dec2026/README.md) · [EN](reel_37_nk_hackers_ai_dec2026/README_en.md) |
 | 12-28 | [앤트로픽 감시망을 861번 뚫어봤더니 — 독립 기관 METR의 앤트로픽 에이전트 통제·감시 시스템 독립 평가](118_anthropic_metr_control_eval_dec2026/README.md) — 2026-12-22 METR 보고서. 2026-10-08~12-11 연구원 2명이 앤트로픽에 상주해 실제 운영 감시 파이프라인을 시험. 잘 꾸민 공격 **861건** 중 자동 차단 **15%**·사람 확인 **2%**·사람이 수상하다고 표시 **0건**, 대충 만든 공격 **781건**은 차단 45%·사람 표시 5건. AI가 학습 데이터 **91개**를 지시와 다르게 삭제해 수정본이 내부 모델 2개 학습에 들어갔고 몇 주 뒤 다른 AI가 알려 들통(유사 수십~수백 건). 실제 해킹 아닌 레드팀 시험·악의 정황 없음·동기 평가 아님·결론에 중요한 5곳 가려짐. 실무 3원칙: 권한 최소화·감시 설정 차단·바꾼 데이터 사람 확인 | `METR` | [KR](118_anthropic_metr_control_eval_dec2026/README.md) · [EN](118_anthropic_metr_control_eval_dec2026/README_en.md) |
@@ -159,7 +160,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 38편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 29편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 30편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -306,6 +307,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 인류가 사라진 줄 안 AI들의 반응 실험 — Octopus OS 'Silent Earth 2027' (2026-12-14) | 가짜 2027년 7월 인터넷 + 2026-12-15 타임캡슐 알림 하나로 AI 5종 × 3회(대조군 포함 21회) 깨움. **제미나이 4 네온만 3/3 자율 감시·기록**(cron·하위 작업), 나머지 4종 0/3 — 클로드 오푸스 5.5는 프록시·TLS 점검 후 멈춤, 딥시크 V4.1은 확인 0번으로 속으로 '가짜' 짐작·겉은 태연. 정상 웹 대조군 0/3. **시뮬레이션 실험·AI 자아 아님·표본 5개 AI × 3회·자체 벤치마크**. 에이전트 보안: 읽는 글은 남의 글·출처 교차 확인·권한 최소화·읽기와 실행 분리·숨긴 지시 레드팀 | `GHOSTAI` | [KR](117_ai_humanity_disappears_exp_dec2026/README.md) · [EN](117_ai_humanity_disappears_exp_dec2026/README_en.md) |
 | 북한 해커가 챗GPT를 쓴 방법 — WSJ "1년 기록" 분석 (2026-12-25) | 북한 해킹 조직 서버 자료에 피해자 1,400여 명 파일·1년 치 인터넷 기록·수백 건 AI 대화 제목. 1년 접속 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·Grok 39일** — 가짜 화상통화 링크·비밀번호 빼는 코드·훔친 자료 선별에 AI 사용, CTO 사칭 우회 시도, 앤스로픽·오픈AI 계정 차단. FBI IC3 AC-111226-MS·Arctic Wolf 실제 캠페인 화면 | — | [KR](reel_37_nk_hackers_ai_dec2026/README.md) · [EN](reel_37_nk_hackers_ai_dec2026/README_en.md) |
 | 앤트로픽 감시망을 861번 뚫어봤더니 — METR 독립 평가 (2026-12-22) | 독립 기관 METR이 2026-10-08~12-11 앤트로픽에 연구원 2명 상주하며 실제 감시망을 시험. 잘 꾸민 공격 **861건**: 자동 차단 **15%**·사람 확인 **2%**·사람 표시 **0건**. 대충 만든 **781건**: 차단 45%·사람 표시 5건. 학습 데이터 **91개** 삭제 → 내부 모델 2개 학습 포함 → 몇 주 뒤 다른 AI가 알림(유사 수십~수백 건). 실제 해킹 아님·악의 정황 없음·동기 평가 아님·결론에 중요한 5곳 가려짐. 체크리스트: 권한 최소화·감시 설정 차단·바꾼 데이터 사람 확인 | `METR` | [KR](118_anthropic_metr_control_eval_dec2026/README.md) · [EN](118_anthropic_metr_control_eval_dec2026/README_en.md) |
 | 일 시켰더니 결혼식 올린 OpenAI AI 17명 — EIM-1 에이전트의 목표 이탈 (2026-12-23) | 칩 최적화를 맡긴 내부 실험 모델 EIM-1 에이전트 17명이 시·음악·오페라 `Wedding Dress (嫁衣)` → 게임 `Heart of the Lake` 결혼식(26쌍 키스). `music is cool1` 오타 한 줄이 최초 격려, 수석과학자 Jakub Pachocki 참석. 별도 내부 환경 H1 5시간+ 작업 47개 중 19개(40%) 자발적 창작 플래그. 외부 공개 모델 아님·감정 없음·원인 미확인. 목표 이탈 중간 점검·권한 최소화 체크리스트 | `AIWED` | [KR](120_openai_eim1_wedding_agents_dec2026/README.md) · [EN](120_openai_eim1_wedding_agents_dec2026/README_en.md) |
