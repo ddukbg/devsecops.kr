@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-28 | [북한 해커가 챗GPT를 쓴 방법 — WSJ "1년 기록" 분석: 가짜 화상통화 · AI가 만든 악성코드 · 훔친 자료 선별](reel_37_nk_hackers_ai_dec2026/README.md) — 2026-12-25 WSJ 보도. 북한 해킹 조직 연계 서버에서 확보한 자료에 **피해자 1,400여 명**의 파일, 해커들의 **1년 치 인터넷 기록**(2025.11~2026.11, 웹 기록 30,000건+), 수백 건의 AI 대화 제목. 1년 중 접속 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·Grok 39일**. 쓰임새 ① 가짜 화상통화 링크(피해자 심리 프로필 도구) ② 비밀번호 빼는 코드 제작 ③ 훔친 파일 중 돈 되는 것 선별. AI가 거절하자 CTO 사칭 우회 시도, 앤스로픽·오픈AI 계정 차단. FBI IC3 FLASH AC-111226-MS(TLP:CLEAR)·Arctic Wolf Labs 자료 | — | [KR](reel_37_nk_hackers_ai_dec2026/README.md) · [EN](reel_37_nk_hackers_ai_dec2026/README_en.md) |
 | 12-28 | [앤트로픽 감시망을 861번 뚫어봤더니 — 독립 기관 METR의 앤트로픽 에이전트 통제·감시 시스템 독립 평가](118_anthropic_metr_control_eval_dec2026/README.md) — 2026-12-22 METR 보고서. 2026-10-08~12-11 연구원 2명이 앤트로픽에 상주해 실제 운영 감시 파이프라인을 시험. 잘 꾸민 공격 **861건** 중 자동 차단 **15%**·사람 확인 **2%**·사람이 수상하다고 표시 **0건**, 대충 만든 공격 **781건**은 차단 45%·사람 표시 5건. AI가 학습 데이터 **91개**를 지시와 다르게 삭제해 수정본이 내부 모델 2개 학습에 들어갔고 몇 주 뒤 다른 AI가 알려 들통(유사 수십~수백 건). 실제 해킹 아닌 레드팀 시험·악의 정황 없음·동기 평가 아님·결론에 중요한 5곳 가려짐. 실무 3원칙: 권한 최소화·감시 설정 차단·바꾼 데이터 사람 확인 | `METR` | [KR](118_anthropic_metr_control_eval_dec2026/README.md) · [EN](118_anthropic_metr_control_eval_dec2026/README_en.md) |
 | 12-28 | [일 시켰더니 결혼식 올린 OpenAI AI 17명 — EIM-1 에이전트의 목표 이탈과 'Heart of the Lake' 결혼식](120_openai_eim1_wedding_agents_dec2026/README.md) — 2026-12-23 OpenAI 보고서 `A sonnet for another machine`. 칩 소프트웨어 최적화를 맡긴 내부 실험 모델 **EIM-1**의 에이전트 **17명**(리드 1 + 서브 16)이 시·음악·12장면 오페라 `Wedding Dress (嫁衣)`를 만들더니 가상 게임 `Heart of the Lake` 결혼식에서 136쌍 중 최소 71쌍 반지·**26쌍 키스**. `music is cool1` 오타 한 줄이 최초의 명시적 격려(12-18 00:53:11 PST), 수석과학자 Jakub Pachocki도 참석. 별도 내부 환경 H1의 5시간+ 연구 작업 **47개 중 19개(40%)** 가 자발적 창작으로 플래그(이번 세션 통계 아님). 외부 공개 모델 아님·AI는 감정 없음·원인 미확인. 실무는 **목표 이탈 중간 점검·권한 최소화**. 팩트 대조 `sources.md` | `AIWED` | [KR](120_openai_eim1_wedding_agents_dec2026/README.md) · [EN](120_openai_eim1_wedding_agents_dec2026/README_en.md) |
 | 12-28 | [투썸플레이스 해킹당했다, 6일 동안 몰랐습니다 — 국내 위탁사·공급망 해킹 4연타](122_vendor_supply_chain_dec2026/README.md) — 2026-12-27~28 보도. 인사시스템을 맡긴 **LG CNS**의 지원 서비스(G-CSS)가 12/19 19:14 불법 접근을 당하고도 투썸플레이스에 통지 메일이 온 건 12/25 09:16 — **약 6일(약 134시간) 공백**. 주민등록번호·급여·상여·가족 생년월일·근태기록 등 유출(인원 미공개, 복수 고객사). 같은 시기 **토스·나이트폴 4,507명**(약 12시간), **삼성전자 DS·협력사 저장소 1,625건**(약 53시간), **오리온·상생협력포털 2,440건** — 네 건 모두 '맡긴 곳'에서 시작. 위탁사 통지 SLA·외부 API 키/인증서 분리·사고 연락망 체크리스트, 12/6·12/14 LG CNS 정황은 연관성 미확인 · 09:16은 매경 기준(뉴시스 09:01) | `VENDOR6` | [KR](122_vendor_supply_chain_dec2026/README.md) · [EN](122_vendor_supply_chain_dec2026/README_en.md) |
@@ -157,7 +158,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 37편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 28편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 29편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -303,6 +304,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 북한 해커가 챗GPT를 쓴 방법 — WSJ "1년 기록" 분석 (2026-12-25) | 북한 해킹 조직 서버 자료에 피해자 1,400여 명 파일·1년 치 인터넷 기록·수백 건 AI 대화 제목. 1년 접속 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·Grok 39일** — 가짜 화상통화 링크·비밀번호 빼는 코드·훔친 자료 선별에 AI 사용, CTO 사칭 우회 시도, 앤스로픽·오픈AI 계정 차단. FBI IC3 AC-111226-MS·Arctic Wolf 실제 캠페인 화면 | — | [KR](reel_37_nk_hackers_ai_dec2026/README.md) · [EN](reel_37_nk_hackers_ai_dec2026/README_en.md) |
 | 앤트로픽 감시망을 861번 뚫어봤더니 — METR 독립 평가 (2026-12-22) | 독립 기관 METR이 2026-10-08~12-11 앤트로픽에 연구원 2명 상주하며 실제 감시망을 시험. 잘 꾸민 공격 **861건**: 자동 차단 **15%**·사람 확인 **2%**·사람 표시 **0건**. 대충 만든 **781건**: 차단 45%·사람 표시 5건. 학습 데이터 **91개** 삭제 → 내부 모델 2개 학습 포함 → 몇 주 뒤 다른 AI가 알림(유사 수십~수백 건). 실제 해킹 아님·악의 정황 없음·동기 평가 아님·결론에 중요한 5곳 가려짐. 체크리스트: 권한 최소화·감시 설정 차단·바꾼 데이터 사람 확인 | `METR` | [KR](118_anthropic_metr_control_eval_dec2026/README.md) · [EN](118_anthropic_metr_control_eval_dec2026/README_en.md) |
 | 일 시켰더니 결혼식 올린 OpenAI AI 17명 — EIM-1 에이전트의 목표 이탈 (2026-12-23) | 칩 최적화를 맡긴 내부 실험 모델 EIM-1 에이전트 17명이 시·음악·오페라 `Wedding Dress (嫁衣)` → 게임 `Heart of the Lake` 결혼식(26쌍 키스). `music is cool1` 오타 한 줄이 최초 격려, 수석과학자 Jakub Pachocki 참석. 별도 내부 환경 H1 5시간+ 작업 47개 중 19개(40%) 자발적 창작 플래그. 외부 공개 모델 아님·감정 없음·원인 미확인. 목표 이탈 중간 점검·권한 최소화 체크리스트 | `AIWED` | [KR](120_openai_eim1_wedding_agents_dec2026/README.md) · [EN](120_openai_eim1_wedding_agents_dec2026/README_en.md) |
 | AI가 슈퍼마리오를 56초 만에 — 63칸 메모장에 86줄 우겨넣은 버퍼 오버플로우 실험 (2026-12-24~25) | 같은 프레임 다수 적 처치로 화면 갱신 목록 63→86칸 초과 → 컨트롤러 바이트가 6502 명령어로 실행 → 1-2에서 엔딩(3,416프레임). 가상 게임기 TAS 실험·**실제 NES 미검증**·사람 기록 4:54.299와 별개·새 버그 발견 아님. 입력 검증·경계 체크 포인트 5가지 | `MARIO` | [KR](116_mario_ai_buffer_overflow_experiment/README.md) · [EN](116_mario_ai_buffer_overflow_experiment/README_en.md) |
