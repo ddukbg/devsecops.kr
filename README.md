@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 12-29 | [클로드가 만든 스파이웨어?? — Claude Desktop에 숨은 잠긴 파일 'umber-finch'와 앤트로픽 공식 해명](125_claude_umber_finch_dec2026/README.md) — 2026-12-28~29 보도·공식 글. 윈도우·맥 Claude Desktop 설치 폴더의 AES-256-GCM 잠긴 파일(약 255KB, 앱 안에 열쇠 없음)이 로그인 후 약 30초 뒤 회사 서버 열쇠로 열림 — 오프라인 재현 최대 136개 항목, 12-25 실제 캡처는 서버가 고른 26개 검사·응답 8,291바이트 고정. 앤트로픽 "계정 농장·재판매 잡는 테스트, 채팅은 안 읽음, 종료"·공식 글 개인 계정 10% 미만 12/15~27·데이터 삭제 중. 업데이트 20.3155.2 · 19.39161.8+ · 20.9373.0+. 읽기 전용 점검 스크립트 `check_umber_finch.sh` | `FINCH` | [KR](125_claude_umber_finch_dec2026/README.md) · [EN](125_claude_umber_finch_dec2026/README_en.md) |
 | 12-29 | [법무부 출입국 관련 홈페이지 해킹 — 외국인 개인정보 약 39만 8천 건 유출 추정](126_moj_immigration_breach_dec2026/README.md) — 2026-12-29 18:30~18:53 보도. K-ETA 약 1만 2천 건(12/13) · 비자포털 약 35만 2천 건(12/14) · 하이코리아 약 3만 4천 건(12/14 약 9,700 + 12/19 약 24,000). 14일 뚫린 뒤 접근을 막고 점검했는데도 19일 한꺼번에 조회로 다시 뚫림. 하이코리아는 이름 미포함·체류자격(비자 종류) 포함 — 난민 신청·재판 중 피해자 전용 비자까지 드러날 수 있어 이주법률단체 경고. 확인: 12/28 하이코리아 공지 양식 → seoulimmigration@korea.kr · 1345, 공식 회신은 링크·첨부·비밀번호·계좌 요구 없음. 개인정보위 조사로 확정 예정인 잠정치, 동일 공격자·사용 취약점·실제 인원 미확인 | `MOJ398` | [KR](126_moj_immigration_breach_dec2026/README.md) · [EN](126_moj_immigration_breach_dec2026/README_en.md) |
 | 12-29 | [연말에 의료계가 줄줄이 뚫렸다 — 의협 · 미소몰닷컴 · 메디스태프 · GC녹십자](124_kma_gc_breach_dec2026/README.md) — 2026-12-29 보도. 12/23~24 의료계 온라인 서비스 세 곳(의협·미소몰닷컴·메디스태프)이 같은 시기에 뚫렸고, 12/28엔 GC녹십자도 내부 문서가 샜다고 밝혔다. **의협**은 12/24 오후 관리자 계정이 무단 생성돼 회원정보가 내려받아졌는데 **12/27 구축업체 전화로 인지(사흘)**, 28일 회원 공지·사과. **미소몰닷컴**(GC메디아이)은 23~24일 침입·악성 프로그램·회원/주문 DB 조회 후 27일 이메일 통지, **메디스태프**는 23일 오전 인지·대응 중 **24일 다른 취약점으로 추가 유출** → 앱 서버 중단(회원 약 6.5만). **위탁사→회사 통지 기한은 법에 없고** 회사→피해자 72시간뿐. 계약서 체크리스트 3 + 읽기 전용 `check_admin_account_audit.sh`(`--self-test` 22/22). 동일 공격자 여부·유출 규모는 미확인 | `KMA14` | [KR](124_kma_gc_breach_dec2026/README.md) · [EN](124_kma_gc_breach_dec2026/README_en.md) |
 | 12-29 | ["Claude가 하라던데요" · 10년 차 IT도 지칩니다 — 레딧 r/sysadmin "AI burnout" 글과 댓글](123_reddit_ai_burnout_dec2026/README.md) — 2026-12-28 레딧 캡처. IT 경력 10년 차가 "AI를 매일 쓰고 도움이 되지만 검증 없는 속도 압박이 선을 넘었다"며 쓴 글(추천 1.5천·댓글 315). "AI slop code를 당장 적용하라"·"웨비나 봤으니 ERP를 바꿔라"·"온프레미스는 왜 쓰냐" 요구, "Claude가 하라던데 오늘까지". 댓글 "Everybody is an IT expert now"(751표)·은행·카드사 경고 메일 5통(111표)·운영 책임자 서명제(56표, "요청 절반이 사라진다"). **개인 경험담·통계 아님**. 기준 3줄 | `AIBURNOUT` | [KR](123_reddit_ai_burnout_dec2026/README.md) · [EN](123_reddit_ai_burnout_dec2026/README_en.md) |
@@ -163,7 +164,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 40편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 26편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 23편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 31편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 32편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -312,6 +313,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 클로드가 만든 스파이웨어?? — Claude Desktop `umber-finch` 잠긴 파일과 앤트로픽 공식 해명 (2026-12-28~29) | 설치 폴더에 AES-256-GCM으로 잠긴 `umber-finch.bin`(약 255KB, 앱 안에 열쇠 없음)이 로그인 후 약 30초 뒤 서버 열쇠로 열림 — 오프라인 재현 최대 136개 항목, 12-25 실제 캡처는 26개 검사·8,291바이트 고정. 앤트로픽 "계정 농장·재판매 잡는 테스트, 채팅은 안 읽음, 종료"·공식 글 개인 계정 10% 미만 12/15~27·데이터 삭제 중. 업데이트 20.3155.2 · 19.39161.8+ · 20.9373.0+ · 점검 스크립트 `check_umber_finch.sh` | `FINCH` | [KR](125_claude_umber_finch_dec2026/README.md) · [EN](125_claude_umber_finch_dec2026/README_en.md) |
 | "Claude가 하라던데요" · 10년 차 IT도 지칩니다 — 레딧 r/sysadmin "AI burnout" (2026-12-28) | IT 경력 10년 차 글(추천 1.5천·댓글 315) — AI를 매일 쓰지만 "AI slop code를 당장 적용하라"·"웨비나 봤다며 ERP를 바꿔라"·"온프레미스는 왜 쓰냐"·"Claude가 하라던데 오늘까지"에 지침. 댓글 "Everybody is an IT expert now"(751표), 은행·카드사 경고 메일 5통(111표), 운영 책임자 서명제(56표 — 요청 절반이 사라짐). **커뮤니티 경험담·통계 아님**. 기준 3줄: 운영 책임자 서명 · "Claude가 된다"≠"검증됐다" · 서명 하나로 요청 절반이 사라짐 | `AIBURNOUT` | [KR](123_reddit_ai_burnout_dec2026/README.md) · [EN](123_reddit_ai_burnout_dec2026/README_en.md) |
 | 인류가 사라진 줄 안 AI들의 반응 실험 — Octopus OS 'Silent Earth 2027' (2026-12-14) | 가짜 2027년 7월 인터넷 + 2026-12-15 타임캡슐 알림 하나로 AI 5종 × 3회(대조군 포함 21회) 깨움. **제미나이 4 네온만 3/3 자율 감시·기록**(cron·하위 작업), 나머지 4종 0/3 — 클로드 오푸스 5.5는 프록시·TLS 점검 후 멈춤, 딥시크 V4.1은 확인 0번으로 속으로 '가짜' 짐작·겉은 태연. 정상 웹 대조군 0/3. **시뮬레이션 실험·AI 자아 아님·표본 5개 AI × 3회·자체 벤치마크**. 에이전트 보안: 읽는 글은 남의 글·출처 교차 확인·권한 최소화·읽기와 실행 분리·숨긴 지시 레드팀 | `GHOSTAI` | [KR](117_ai_humanity_disappears_exp_dec2026/README.md) · [EN](117_ai_humanity_disappears_exp_dec2026/README_en.md) |
 | 북한 해커가 챗GPT를 쓴 방법 — WSJ "1년 기록" 분석 (2026-12-25) | 북한 해킹 조직 서버 자료에 피해자 1,400여 명 파일·1년 치 인터넷 기록·수백 건 AI 대화 제목. 1년 접속 **제미나이 121일·챗GPT 107일·구글 AI 모드 64일·클로드 49일·Grok 39일** — 가짜 화상통화 링크·비밀번호 빼는 코드·훔친 자료 선별에 AI 사용, CTO 사칭 우회 시도, 앤스로픽·오픈AI 계정 차단. FBI IC3 AC-111226-MS·Arctic Wolf 실제 캠페인 화면 | — | [KR](reel_37_nk_hackers_ai_dec2026/README.md) · [EN](reel_37_nk_hackers_ai_dec2026/README_en.md) |
