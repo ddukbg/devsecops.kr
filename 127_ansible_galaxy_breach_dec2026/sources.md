@@ -2,7 +2,7 @@
 
 - 작성·캡처 시각: 2026-12-30 06:07~06:10 KST (Asia/Seoul)
 - 대상: Ansible Galaxy(galaxy.ansible.com) 제로데이 악용 — 2026-12-07 09:02~09:18 UTC, 컬렉션 6개·14개 버전
-- 상태: 제작·검수 완료(자체 검수 `qa/qa.md` 92/100) → 06:00 정규 슬롯 발행 진행
+- 상태: **발행 완료 (2026-12-30 06:34 KST)** — 인스타그램 `https://www.instagram.com/p/DhjDZUPo-WV/` · Threads 1/3 `https://www.threads.com/@devsecops.kr/post/DhjD0xwE2ln` → 2/3 `https://www.threads.com/@devsecops.kr/post/DhjD8rYkw9S` → 3/3 `https://www.threads.com/@devsecops.kr/post/DhjEFDNk5Fn` · GitHub `127_ansible_galaxy_breach_dec2026` 커밋 `eab8440` · `GALAXY` DM 규칙 등록 · 자체 검수 `qa/qa.md` 92/100
 
 ---
 

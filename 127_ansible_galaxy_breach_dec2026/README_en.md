@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-30 06:00 KST · Instagram [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · DM keyword `GALAXY`
+> Published 2026-12-30 06:34 KST · Instagram [@devsecops.kr](https://www.instagram.com/p/DhjDZUPo-WV/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/DhjD0xwE2ln) → [2/3](https://www.threads.com/@devsecops.kr/post/DhjD8rYkw9S) → [3/3](https://www.threads.com/@devsecops.kr/post/DhjEFDNk5Fn) · DM keyword `GALAXY`
 
 A zero-day in **Ansible Galaxy** (galaxy.ansible.com), Ansible's official collection registry, was exploited in the wild. On **7 December 2026, 09:02–09:18 UTC (about 16 minutes)** an attacker uploaded **six collections in 14 versions**. Nobody installed any of them and nobody ran a playbook, yet attacker code executed on Galaxy's production servers. The public **import log** exposed Galaxy's AWS access key pair, production database password, **31 Galaxy API tokens**, **62 GitHub user tokens**, password hashes for four administrators, the GitHub OAuth client secret, the Django secret key and the Redis password.
 

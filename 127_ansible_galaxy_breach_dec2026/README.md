@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> 2026-12-30 06:00 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · DM 키워드 `GALAXY`
+> 2026-12-30 06:34 KST 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/p/DhjDZUPo-WV/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/DhjD0xwE2ln) → [2/3](https://www.threads.com/@devsecops.kr/post/DhjD8rYkw9S) → [3/3](https://www.threads.com/@devsecops.kr/post/DhjEFDNk5Fn) · DM 키워드 `GALAXY`
 
 Ansible 공식 레지스트리 **Ansible Galaxy**(galaxy.ansible.com)의 제로데이 취약점이 실제로 악용됐습니다. 2026년 **12월 7일 09:02~09:18 UTC(약 16분)** 공격자가 컬렉션 **6개·14개 버전**을 업로드했고, 아무도 그 컬렉션을 설치하거나 플레이북을 실행하지 않았는데도 Galaxy 서버에서 공격자 코드가 돌았습니다. 공개 **Import 로그**에 Galaxy의 AWS 액세스 키 쌍, 운영 DB 비밀번호, **Galaxy API 토큰 31개**, **GitHub 사용자 토큰 62개**, 관리자 4명의 비밀번호 해시, GitHub OAuth 클라이언트 시크릿, Django 시크릿 키, Redis 비밀번호가 그대로 남았습니다.
 
