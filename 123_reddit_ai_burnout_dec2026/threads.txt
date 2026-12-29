@@ -34,7 +34,7 @@
 - 원문: https://www.reddit.com/r/sysadmin/comments/1ypfyoy/ai_burnout/ (2026-12-28 14:37~14:52 KST 캡처, 추천 1.5천 · 댓글 315)
 
 라이브 (2026-12-29):
-- 인스타그램 (발행 후 기입)
-- Threads 1/3 (발행 후 기입)
-- Threads 2/3 (발행 후 기입)
-- Threads 3/3 (발행 후 기입)
+- 인스타그램 https://www.instagram.com/p/Dhg27FnI2Cj/ (7장 · 1·3·5번 MP4 재생 확인 · 전 슬라이드 원본 4:5 · 토글 8개 OFF · 첫 시도 성공(약 3분 공유 중) · 게시물 201→202 · 팔로워 301)
+- Threads 1/3 https://www.threads.com/@devsecops.kr/post/Dhg4SxvE0UA (AI Threads 주제 태그 · slide_01.png)
+- Threads 2/3 https://www.threads.com/@devsecops.kr/post/Dhg4-xBk1ab (AI Threads 주제 태그 · slide_03.png · 1/3 답글)
+- Threads 3/3 https://www.threads.com/@devsecops.kr/post/Dhg5JlGk2v_ (AI Threads 주제 태그 · slide_07.png · 2/3 답글 · GitHub 링크·AIBURNOUT CTA · 자동 링크 프리뷰 카드 제거하고 이미지 유지 · 1/3 페이지에서 1/3~3/3 체인 확인 · 팔로워 15)
