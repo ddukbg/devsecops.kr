@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> 2026-12-29 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads `@devsecops.kr` 3/3 타래 · DM 키워드 `MOJ398`
+> 2026-12-29 19:33 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/p/Dhh3w4qI09T/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhh4CZVnyEA) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhh4LdpH-V7) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhh4TZHH2gw) · DM 키워드 `MOJ398`
 
 법무부가 운영하는 출입국 관련 홈페이지 세 곳이 외부 공격을 받아 외국인 개인정보 약 **39만 8천 건**이 유출된 것으로 추정됩니다. **전자여행허가(K-ETA) 약 1만 2천 건(12/13), 비자포털 사증 신청정보 약 35만 2천 건(12/14), 하이코리아 체류정보 약 3만 4천 건(12/14 1차 약 9,700건 + 12/19 2차 약 24,000건)** 입니다. 법무부는 12월 29일 "현재까지 분석한 비정상 접근 기록 등을 토대로"라고 밝혔고, **유출 건수는 잠정치로 개인정보보호위원회 조사 등으로 확정될 예정**입니다.
 

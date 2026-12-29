@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-29 · Instagram [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads `@devsecops.kr` 3-post thread · DM keyword `MOJ398`
+> Published 2026-12-29 19:33 KST · Instagram [@devsecops.kr](https://www.instagram.com/p/Dhh3w4qI09T/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhh4CZVnyEA) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhh4LdpH-V7) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhh4TZHH2gw) · DM keyword `MOJ398`
 
 Three immigration-related websites run by Korea's Ministry of Justice (MOJ) were hit by external attacks, with personal data of about **398,000 foreigners** estimated to have been leaked: **K-ETA (electronic travel authorisation) about 12,000 records (attacked 12/13), Visa Portal about 352,000 (12/14), and HiKorea about 34,000 (about 9,700 on 12/14 plus about 24,000 on 12/19)**. MOJ said on 12/29 the figure is based on abnormal-access records analysed so far and is **provisional until the Personal Information Protection Commission (PIPC) investigation confirms it**.
 
