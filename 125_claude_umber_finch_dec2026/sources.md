@@ -1,7 +1,7 @@
 # 125편 `FINCH` — Claude Desktop `umber-finch.bin` 출처·검증 노트
 
 - 작성·캡처 시각: 2026-12-29 13:04~13:30 KST (Asia/Seoul)
-- 상태: **미리보기 전용** — 인스타그램·Threads 업로드 0, GitHub 푸시 0, `FINCH` DM 규칙 등록 0, `action.md` 수정 0
+- 상태: **발행 완료 (2026-12-29 19:30 정규 슬롯)** — 인스타그램 `https://www.instagram.com/p/Dhh3r5ZI92Z/` · Threads 1/3 `https://www.threads.com/@devsecops.kr/post/Dhh39oyH6T0` → 2/3 `https://www.threads.com/@devsecops.kr/post/Dhh4Eq-Hy0D` → 3/3 `https://www.threads.com/@devsecops.kr/post/Dhh4MdMn0K2` · GitHub `125_claude_umber_finch_dec2026` 커밋 `757f8c5` · `FINCH` DM 규칙 등록
 - 검수 기준 시점의 최신 사실: 2026-12-29 00:52 UTC경(= KST 09:52경) Claude Help Center 공식 글이 게시됨. 브리프("Dec 28 기준 공식 발표 없음")보다 하루 뒤 늦게 나온 공식 입장이므로, 슬라이드 7과 캡션·Threads에 **공식 글을 반영**했다(아래 "브리프와 달라진 점" 참고).
 
 ---
@@ -146,7 +146,7 @@
 - iOS·Android의 "비슷한 테스트" 코드 내용·기간·대상은 공식 글이 "비슷한 테스트"라고만 밝힘.
 - 중국어·영어 외 커뮤니티 주장(예: macOS DeviceCheck/App Attest claim, LiteLoaderCC 탐지 여부)은 1차 확인 부족으로 슬라이드에 미사용.
 - 20.3155.2의 릴리스 노트에는 제거 언급이 없음(steamdb: "This is an update to 20.3155.1.").
-- 본 편은 미리보기 전용이며, `FINCH` 키워드·GitHub 폴더는 발행 시 등록·푸시가 필요하다.
+- 본 편은 2026-12-29 19:30 정규 슬롯에 발행 완료했다(`FINCH` DM 규칙 등록·GitHub 폴더 `125_claude_umber_finch_dec2026` 푸시 완료).
 
 ---
 
