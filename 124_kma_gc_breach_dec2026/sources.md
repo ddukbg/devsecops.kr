@@ -1,6 +1,6 @@
 # 124편 v2 소스·검증 노트 — 의료계 연쇄 해킹 4건 (의협 · 미소몰닷컴 · 메디스태프 · GC녹십자)
 
-- 조사·작성 시각: 2026-12-29 10:05~10:40 KST · **발행 완료: 2026-12-29 11:00 KST** (인스타그램 @devsecops.kr · Threads @devsecops.kr 3/3 타래 `Cybersecurity` · GitHub `ddukbg/devsecops.kr/124_kma_gc_breach_dec2026` · `KMA14` DM 규칙 등록)
+- 조사·작성 시각: 2026-12-29 10:05~10:40 KST · **발행 완료: 2026-12-29 11:07 KST(11:00 슬롯 지정, 공유 1회 실패 뒤 「다시 시도」로 완료)** (인스타그램 @devsecops.kr https://www.instagram.com/p/Dhg-Syuo0gR/ · Threads @devsecops.kr 3/3 타래 `Cybersecurity` 1/3 https://www.threads.com/@devsecops.kr/post/Dhg_WLqE_pN → 2/3 https://www.threads.com/@devsecops.kr/post/Dhg_fJQkw99 → 3/3 https://www.threads.com/@devsecops.kr/post/Dhg_ua5E5Q9 · GitHub `ddukbg/devsecops.kr/124_kma_gc_breach_dec2026` · `KMA14` DM 규칙 등록)
 - v1(2026-12-29 09:15~09:45, 의협+GC녹십자 2건) → **v2**: 사용자 피드백(표지에 실제 기사 헤드라인 캡처·의료 배경 / 말투가 너무 AI 같음) + 한국경제 단독(09:37)으로 추가된 미소몰닷컴·메디스태프 2건 반영. v1 산출물은 `v1_backup/`에 보존.
 - 검증 원칙: 독립 소스 2개 이상 교차. 아래에서 "확인"은 원문을 `web_fetch`로 직접 읽었거나 브라우저로 페이지를 열어 확인한 내용, "미확인"은 어떤 기사에도 없는 내용.
 

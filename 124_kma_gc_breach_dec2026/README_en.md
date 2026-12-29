@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-29 11:00 KST · Instagram [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads `@devsecops.kr` 3/3 · DM keyword `KMA14`
+> Published 2026-12-29 (11:07 KST) · Instagram [@devsecops.kr](https://www.instagram.com/p/Dhg-Syuo0gR/) · Threads `@devsecops.kr` 3/3 · DM keyword `KMA14`
 
 Between Dec 23 and 24, 2026, three Korean healthcare platforms were hit in the same window — and on Dec 28, GC Biopharma (GC녹십자) said internal documents had leaked. The **Korean Medical Association (KMA)** website was breached on the afternoon of **Dec 24**: an attacker created a new admin account and downloaded member data. KMA only found out **three days later, on Dec 27, when its website vendor called**. **Misomall (미소몰닷컴)**, a medical-supply shopping mall run by GC Mediation (GC메디아이, a GC Biopharma group company), was breached on Dec 23–24 and only emailed members on Dec 27. **MediStaff (메디스태프)**, a closed community for doctors and med students, knew on the morning of Dec 23 and was already responding — but a **second vulnerability** on Dec 24 caused another leak, and the company took its app servers down.
 
