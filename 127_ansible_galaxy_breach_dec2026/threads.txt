@@ -1,0 +1,26 @@
+127편 Threads 발행안 (3/3 타래 · 해요체 · 비전공자 눈높이 · 커뮤니티 태그 `Cybersecurity` 1/3~3/3 모두 적용)
+
+첨부: 1/3 slide_01.png · 2/3 slide_04.png · 3/3 slide_08.png
+
+────────────────────────────────
+[1/3]  주제 태그: Cybersecurity
+12월 7일 Ansible Galaxy에서 아무도 설치하지 않은 컬렉션이 서버에서 코드를 실행했어요. 09:02~09:18 UTC, 16분 동안 컬렉션 6개·14개 버전을 올린 게 전부예요.
+
+공격자는 컬렉션을 올리기만 했어요. Galaxy가 문서를 만들려고 돌린 ansible-doc이 문서 조각(doc fragment) 안의 파이썬을 그대로 실행했어요.
+
+---
+
+[2/3]  주제 태그: Cybersecurity
+그 코드는 운영 DB 비밀번호·스토리지 접근·K8s 토큰을 쥔 import 작업자 안에서 돌았어요. 일부러 실패시켜 나온 에러 출력은 공개 Import 로그에 그대로 복사됐고요.
+
+그 로그에 Galaxy API 토큰 31개, GitHub 사용자 토큰 62개, 관리자 4명 비밀번호 해시, AWS 액세스 키 쌍, Django·Redis 비밀번호가 남았어요. 외부 C2 서버는 없었어요. 유출 통로가 Galaxy 자기 웹 화면이었거든요.
+
+---
+
+[3/3]  주제 태그: Cybersecurity
+레드햇은 12월 27일 커밋 8dc9a6b로 run_ansible_doc = False 한 줄을 넣었어요. 같은 importer를 쓰는 Private Automation Hub와 셀프호스티드 galaxy_ng도 점검 대상이에요.
+
+지금 할 일: GitHub OAuth의 "Ansible Galaxy" 앱 해지, 게시용 Galaxy API 토큰 교체, 12월 7일 이후 받은 컬렉션 해시 대조.
+댓글에 GALAXY 남기면 요약과 읽기 전용 점검 스크립트를 보내드려요.
+https://github.com/ddukbg/devsecops.kr/tree/main/127_ansible_galaxy_breach_dec2026
+────────────────────────────────

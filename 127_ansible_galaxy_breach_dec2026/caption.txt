@@ -1,0 +1,13 @@
+아무도 설치 안 해도 Ansible Galaxy 서버에서 코드가 돌았어요. 12월 7일 16분, 컬렉션 14개 버전이 전부예요.
+
+문서 조각(doc fragment)을 읽던 ansible-doc이 파이썬을 실행했어요. 운영 DB·스토리지·K8s 토큰을 쥔 import 작업자가 돌렸고, 에러 출력은 공개 Import 로그에 복사됐어요.
+
+그 로그에 AWS 키·DB 비밀번호·Galaxy API 토큰 31개·GitHub 토큰 62개·관리자 해시 4개가 남았어요. C2 서버는 없었어요.
+
+레드햇은 12월 27일 커밋 8dc9a6b로 run_ansible_doc = False를 넣었어요. GitHub로 로그인한 적 있으면 OAuth 앱을 해지하세요.
+
+댓글에 GALAXY 남기면 요약 + 읽기 전용 점검 스크립트 + 기술 정리를 보내드려요.
+
+문서 생성기나 CI 워커에 운영 시크릿 넣어 둔 곳 있으신가요?
+
+#devsecops #devsecopskr #Ansible #Galaxy #공급망보안
