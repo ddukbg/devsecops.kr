@@ -1,0 +1,27 @@
+128편 Threads 발행안 (3/3 타래 · 해요체 · 비전공자 눈높이 · 1/3 주제 태그 `AI Threads`)
+
+라이브: (발행 후 갱신)
+
+첨부: 1/3 slide_01.png · 2/3 slide_04.png · 3/3 slide_08.png
+
+────────────────────────────────
+[1/3]
+12월 23일 밤, Frappe Cloud에서 수천 개 고객 사이트의 자격증명이 빠져나갔어요. 노린 건 OpenAI·Anthropic API 키였어요.
+
+공격 스크립트는 키를 찾아 공급자별로 정리했고, Frappe는 대부분 AI 에이전트가 처리했다고 밝혔어요. 공격자 신원은 아직 몰라요.
+
+---
+
+[2/3]
+타임라인은 이래요. 23일 22:30~24일 02:37 KST 약 4시간 자동 수집 → 24일 새벽 SSH·세션·스크립트 차단 → 27일 버지니아 서버 f4-virginia 별도 침해 → 30일 00:30 KST 사용자 API 키 일괄 초기화.
+
+사이트 설정 파일·환경변수의 API 키, GitHub 토큰, encryption_key까지 수천 곳에서 내려받았어요.
+
+---
+
+[3/3]
+지금 할 일: AI 공급자(OpenAI·Anthropic·Gemini)부터 키 폐기·재발급, 23일 이후 사용량·청구 확인, 대시보드 Change encryption key, 전체 비밀번호 변경 + 2FA. db_password는 바꾸면 사이트가 깨져요.
+
+댓글에 FRAPPE 남기면 체크리스트를 보내드려요.
+https://github.com/ddukbg/devsecops.kr/tree/main/128_frappe_cloud_ai_api_key_theft_dec2026
+────────────────────────────────

@@ -1,0 +1,11 @@
+12월 23일 밤 Frappe Cloud에서 수천 개 고객 사이트의 자격증명이 빠져나갔어요. 노린 건 OpenAI·Anthropic API 키였어요.
+
+AI 에이전트가 스크립트를 돌려 설정 파일과 환경변수에서 키를 찾아 공급자별로 정리했어요. GitHub 토큰과 사이트 encryption_key도 수천 곳에서 내려갔어요.
+
+사이트에서 키를 지워도 키는 안 죽어요. 공급자 대시보드에서 직접 폐기해야 해요. Change encryption key도 돌리고, db_password는 바꾸면 사이트가 깨져요.
+
+댓글에 FRAPPE 남기면 요약 + 실무 체크리스트를 보내드려요.
+
+우리 사이트 설정 파일에 어떤 AI 키가 들어 있나요?
+
+#devsecops #devsecopskr #AI보안 #API키 #클라우드보안
