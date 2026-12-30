@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-30 KST · Instagram [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads [@devsecops.kr](https://www.threads.com/@devsecops.kr) · DM keyword `K8SAPI`
+> Published 2026-12-30 19:55 KST · Instagram [https://www.instagram.com/p/DhkfJ4yI7-U/](https://www.instagram.com/p/DhkfJ4yI7-U/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/DhkfiN-k8HI) → [2/3](https://www.threads.com/@devsecops.kr/post/DhkfrJqkyiR) → [3/3](https://www.threads.com/@devsecops.kr/post/DhkfznykyrM) · DM keyword `K8SAPI`
 
 This is a summary of the Kubernetes blog post **"Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations"** (Marek Siarkowicz, Jeffrey Ying — Google, **December 29, 2026**). When a large cluster slows down, people usually blame `etcd`; the post shows the real bottleneck is **`kube-apiserver` hitting a hard Go GC allocation wall (≈6–8 GB/s)**. v1.38 cuts allocations per request and lifts the healthy write ceiling of Pod objects **2.7×, from 1,800 to 4,800 QPS, without changing `etcd`**.
 

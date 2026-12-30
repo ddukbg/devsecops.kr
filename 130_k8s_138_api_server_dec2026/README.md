@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> 2026-12-30 19:xx KST 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads [@devsecops.kr](https://www.threads.com/@devsecops.kr) · DM 키워드 `K8SAPI`
+> 2026-12-30 19:55 KST 발행 · 인스타그램 [https://www.instagram.com/p/DhkfJ4yI7-U/](https://www.instagram.com/p/DhkfJ4yI7-U/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/DhkfiN-k8HI) → [2/3](https://www.threads.com/@devsecops.kr/post/DhkfrJqkyiR) → [3/3](https://www.threads.com/@devsecops.kr/post/DhkfznykyrM) · DM 키워드 `K8SAPI`
 
 쿠버네티스 공식 블로그가 2026년 **12월 29일** 올린 **"Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations"**(Marek Siarkowicz·Jeffrey Ying, Google)를 정리했습니다. 대형 클러스터가 느려지면 보통 `etcd` 탓부터 하지만, 글은 실제 병목이 **`kube-apiserver`의 Go GC 할당 벽(≈6~8 GB/s)** 이라고 짚습니다. v1.38은 요청당 할당을 줄여 `etcd`를 바꾸지 않고도 Pod 객체의 건강한 쓰기 상한을 **1,800 → 4,800 QPS(2.7배)** 로 올렸습니다.
 

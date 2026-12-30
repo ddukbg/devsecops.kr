@@ -6,3 +6,9 @@ v1.38은 요청당 할당을 30% 줄였어요(update·patch -40%, watch -73%). 3
 
 ## 3/3 (첨부: slide_06.png)
 업그레이드만 해도 WatchCacheStallResume(KEP-6268, watcher 강제 종료 100배 감소)과 ConsistentGetFromCache가 기본으로 켜져요. 12월 블로그에는 Workload-Aware Scheduling Core Beta(전부 opt-in), Seccomp OCI 프로필 Alpha, Per-Pod PID Limit Alpha, Dynamic Pods Alpha도 올라왔어요. 정리본과 점검 스크립트는 프로필 GitHub의 130_k8s_138_api_server_dec2026 폴더에 있어요. https://github.com/ddukbg/devsecops.kr/tree/main/130_k8s_138_api_server_dec2026 댓글에 K8SAPI 남기시면 DM으로 보내드릴게요.
+
+## 라이브 URL (2026-12-30 20:01 KST 확인)
+1/3 https://www.threads.com/@devsecops.kr/post/DhkfiN-k8HI
+2/3 https://www.threads.com/@devsecops.kr/post/DhkfrJqkyiR
+3/3 https://www.threads.com/@devsecops.kr/post/DhkfznykyrM
+인스타그램 https://www.instagram.com/p/DhkfJ4yI7-U/
