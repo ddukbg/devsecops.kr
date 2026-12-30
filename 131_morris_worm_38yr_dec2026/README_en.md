@@ -2,8 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Draft — scheduled for the 2026-12-31 06:00 KST slot (prepared locally on 2026-12-30; not published yet).**
-> Instagram / Threads live URLs and commit hashes are added after publishing. Comment DM keyword **`MORRIS`** (pending registration).
+> **Published in the 06:00 KST slot on 2026-12-31** — Instagram: <https://www.instagram.com/p/DhlmTpJI1Ll/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhlnC81EziZ) → [2/3](https://www.threads.com/@devsecops.kr/post/DhlnWjyEySp) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhlnv8mE3Q8) · comment DM keyword **`MORRIS`**.
 
 On 2 November 1988 the Morris Worm knocked out the Internet. For 38 years, no researcher and no textbook had ever seen its **original source code**. On 28 December 2026, **Sebastian Garcia (`eldraco`)** of Stratosphere Laboratory presented the original source and files at 40C3 (40th Chaos Communication Congress) and released them through the Internet Archive: a package of roughly 300 files, including six backup versions of the worm. This is the companion write-up for card-news post 131.
 

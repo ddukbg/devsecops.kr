@@ -2,8 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **초안 — 2026-12-31 06:00 KST 슬롯 발행 예정 (2026-12-30 저녁 사전 제작 완료 · 아직 발행 안 함)**
-> 인스타그램 · Threads 라이브 URL과 커밋 해시는 발행 후 이 줄에 추가한다. 댓글 DM 키워드 **`MORRIS`** (등록 예정, 아직 미등록).
+> **2026-12-31 06:00 KST 정규 슬롯 발행 완료** — 인스타그램: <https://www.instagram.com/p/DhlmTpJI1Ll/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhlnC81EziZ) → [2/3](https://www.threads.com/@devsecops.kr/post/DhlnWjyEySp) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhlnv8mE3Q8) · 댓글 DM 키워드 **`MORRIS`**.
 
 1988년 11월 2일 인터넷을 마비시킨 최초의 인터넷 웜, **모리스 웜**. 38년 동안 어느 연구자도, 어느 교과서도 그 **원본 소스 코드**를 본 적이 없었습니다. 2026년 12월 28일, Stratosphere Laboratory의 **Sebastian Garcia(`eldraco`)**가 40C3(40th Chaos Communication Congress)에서 원본 소스와 파일 약 300개, 웜 백업 6개 버전을 발표하고 Internet Archive에 공개했습니다. 131편 카드뉴스의 상세 정리본입니다.
 

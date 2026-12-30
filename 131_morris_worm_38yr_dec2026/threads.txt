@@ -1,4 +1,4 @@
-# 131편 MORRIS · Threads 3타래 (해요체 · 06:00 슬롯 예정, 아직 미발행)
+# 131편 MORRIS · Threads 3타래 (해요체 · 2026-12-31 06:00 KST 슬롯 발행 완료)
 # 1/3 작성창 '커뮤니티 또는 주제' 태그: Cybersecurity (1/3~3/3 모두 태그 확인 권장)
 
 ## 1/3 (첨부: slide_01.png · 주제 태그: Cybersecurity)
@@ -12,7 +12,10 @@ Stratosphere Lab의 Sebastian Garcia가 1988년 관계자 30여 명에게 메일
 
 정리본과 재시도·종료 점검 체크리스트는 프로필 GitHub의 131_morris_worm_38yr_dec2026 폴더에 있어요. 댓글에 MORRIS 남기시면 DM으로 보내드릴게요.
 
-## 발행 메모 (미발행)
-- 2026-12-31 06:00 슬롯에서 발행 예정 — 2026-12-30 KST 저녁 사전 제작만 완료(인스타·Threads 업로드 없음).
+## 발행 완료 (2026-12-31 06:20~06:31 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/DhlnC81EziZ — `slide_01.png` 첨부, `Cybersecurity` 주제 태그, 144자, 유령 게시물 OFF
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhlnWjyEySp — `slide_03.png` 첨부(1/3 답글), `Cybersecurity` 태그, 202자
+- 3/3 https://www.threads.com/@devsecops.kr/post/Dhlnv8mE3Q8 — `slide_08.png` 첨부(2/3 답글), `Cybersecurity` 태그, 232자(줄바꿈 2), URL 없음이라 자동 미리보기 카드 없음
+- 라이브 확인: 1/3 페이지에서 1/3→2/3→3/3 체인·`Cybersecurity` 태그 3곳·이미지 3장 확인. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(2/3→3/3), `live_threads_3of3.png`(2/3 페이지) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`
 - 본문에 .kr URL 삽입하지 않음 — 3/3은 폴더명(131_morris_worm_38yr_dec2026)만 표기.
-- 발행 후 라이브 URL을 이 아래에 기록할 것.
