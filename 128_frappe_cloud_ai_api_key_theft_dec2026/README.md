@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> 2026-12-30 10:00 KST 슬롯 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads @devsecops.kr · DM 키워드 `FRAPPE`
+> 2026-12-30 10:38 KST 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/p/DhjfPu3o0EK/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhjgd9Ek654) → [2/3](https://www.threads.com/@devsecops.kr/post/DhjguRok9kp) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhjg8CwExYb) · DM 키워드 `FRAPPE`
 
 2026년 **12월 23일**, Frappe Cloud가 대규모 자동 공격을 받았습니다. 공격자는 Frappe 소프트웨어의 취약점으로 내부 시스템·Frappe Cloud 서버·고객 사이트에 접근한 뒤, 여러 리전의 고객 사이트 데이터베이스를 훑어 저장된 자격증명을 모았습니다. 노린 것은 **OpenAI·Anthropic 같은 LLM 공급자의 API 키**였습니다. Frappe는 공격이 "크게 자동화됐고 대부분 AI 에이전트가 처리했다"고 밝혔습니다. 사고 문서는 **2026-12-30**에 갱신됐습니다.
 

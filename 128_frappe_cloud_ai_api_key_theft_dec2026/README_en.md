@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-30 10:00 KST · Instagram [@devsecops.kr](https://www.instagram.com/devsecops.kr/) · Threads @devsecops.kr · DM keyword `FRAPPE`
+> Published 2026-12-30 10:38 KST · Instagram [@devsecops.kr](https://www.instagram.com/p/DhjfPu3o0EK/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhjgd9Ek654) → [2/3](https://www.threads.com/@devsecops.kr/post/DhjguRok9kp) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhjg8CwExYb) · DM keyword `FRAPPE`
 
 On **23 December 2026**, Frappe Cloud suffered a large, automated attack. The attacker exploited vulnerabilities in Frappe's software to reach internal systems, Frappe Cloud servers and customer sites, then scanned customer site databases across multiple regions and collected the credentials stored there. The target was **API keys for LLM providers such as OpenAI and Anthropic**. Frappe says the attack was highly automated and "largely driven by AI agents". The incident document was last updated on **30 December 2026**.
 

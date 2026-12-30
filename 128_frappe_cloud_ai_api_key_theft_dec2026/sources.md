@@ -2,7 +2,7 @@
 
 - 작성·캡처 시각: 2026-12-30 10:05~10:15 KST (Asia/Seoul)
 - 대상: Frappe Cloud 보안 사고 — 2026-12-23 19:00~23:07 IST(약 4시간) 자동 자격증명 수집, 수천 고객 사이트
-- 상태: **제작·검수 완료, 발행 진행 중** (발행 후 갱신 예정)
+- 상태: **발행 완료 (2026-12-30 10:38 KST)** — 인스타그램 `https://www.instagram.com/p/DhjfPu3o0EK/` · Threads 1/3 `https://www.threads.com/@devsecops.kr/post/Dhjgd9Ek654` → 2/3 `https://www.threads.com/@devsecops.kr/post/DhjguRok9kp` → 3/3 `https://www.threads.com/@devsecops.kr/post/Dhjg8CwExYb` · GitHub `128_frappe_cloud_ai_api_key_theft_dec2026` 커밋 `0c5b933` · `FRAPPE` DM 규칙 등록 · 자체 검수 `qa/qa.md` 92/100
 
 ---
 
