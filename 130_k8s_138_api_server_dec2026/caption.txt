@@ -1,0 +1,9 @@
+클러스터가 느려지면 etcd 탓부터 하는데요. 공식 블로그는 병목이 kube-apiserver의 Go GC 할당 벽이라고 짚었어요. Pod 상태 한 줄에도 객체 전체를 decode·merge·validate·encode 하느라 원본의 최대 150배를 할당해요.
+
+v1.38은 요청당 할당을 30% 줄여(update·patch -40%, watch -73%) etcd는 그대로 두고 쓰기 상한을 1,800 → 4,800 QPS로 2.7배 올렸어요. 1,000 writes/s에서 CPU도 54% 줄어요.
+
+12월 블로그: Workload-Aware Scheduling Beta(opt-in), Seccomp OCI·Per-Pod PID·Dynamic Pods Alpha.
+
+업그레이드 전에 API 서버 지표부터 찍어 두시나요? 댓글에 K8SAPI 남기면 점검 스크립트·정리본을 DM으로 보내드려요.
+
+#devsecops #devsecopskr #Kubernetes #K8s138 #클라우드네이티브
