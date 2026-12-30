@@ -1,0 +1,30 @@
+129편 Threads 발행안 (3/3 타래 · 해요체 · 비전공자 눈높이 · 1/3~3/3 주제 태그 `Cybersecurity`)
+
+라이브(2026-12-30 KST): (발행 후 기록)
+인스타그램: (발행 후 기록)
+
+첨부: 1/3 slide_01.png · 2/3 slide_04.png · 3/3 slide_08.png
+
+────────────────────────────────
+[1/3]
+12월 30일 새벽 2시 42분부터 13분 동안, npm과 PyPI에 가짜 MCP 서버 패키지 8종이 올라왔어요. 이름은 모두 mcp-*-kit.
+
+공식 @modelcontextprotocol/server-*를 따라 지은 이름인데, 실행하거나 임포트하는 순간 숨은 로더가 먼저 돌아요. Vigilance 스캐너가 게시 2분 39초 뒤에 잡았고, 1시간 만에 전부 제거됐어요.
+
+---
+
+[2/3]
+패키지 이름은 이래요. npm은 mcp-everything-kit, mcp-filesystem-kit, mcp-memory-kit, mcp-sequential-thinking-kit. PyPI는 mcp-duckduckgo-kit, mcp-fetch-kit, mcp-git-kit, mcp-time-kit이에요. 계정 meetgoran이 20개 버전을 한꺼번에 올렸어요.
+
+설치만으로는 터지지 않아요. 패키지를 실행하거나 임포트할 때 compat.js·_compat.py가 먼저 불려서 숨은 로더를 띄우고, 외부 주소에서 지갑 탈취기를 받아 와요.
+
+---
+
+[3/3]
+노린 지갑은 MetaMask, Exodus, Electrum, Ledger Live, Trezor Suite, Bitcoin Core, Binance예요. 탈취기는 OS 기본 파일 이름을 빌려 macOS coreservicesd, Windows Templates/svchost.exe, Linux libexec/system-utility에 숨어요.
+
+오늘 package.json, lockfile, pip list, claude_desktop_config.json에서 mcp-*-kit를 찾아 지우고 공식 서버로 바꿔 주세요. 실행한 적 있으면 깨끗한 기기에서 지갑을 옮기고 토큰을 재발급하세요.
+
+댓글에 MCPKIT 남기면 점검 스크립트와 공식 근거 링크를 보내드려요.
+https://github.com/ddukbg/devsecops.kr/tree/main/129_mcp_kit_wallet_stealer_dec2026
+────────────────────────────────

@@ -1,0 +1,11 @@
+12월 30일 새벽, npm과 PyPI에 가짜 MCP 서버 패키지 8종이 올라왔어요. 이름은 mcp-*-kit. 공식 @modelcontextprotocol/server-*를 따라 지었고 1시간 만에 전부 내려갔어요.
+
+실행하거나 임포트하는 순간 compat.js·_compat.py가 먼저 돌아 숨은 로더를 띄우고, 외부에서 지갑 탈취기를 받아 와요. 노린 건 MetaMask·Exodus·Electrum·Ledger Live·Trezor Suite·Bitcoin Core·Binance예요.
+
+오늘 mcp-*-kit를 지우고 공식 서버로 바꾸세요. package.json·lockfile·pip list·claude_desktop_config.json을 한 번씩 봐 주세요.
+
+댓글에 MCPKIT 남기면 요약 + 점검 스크립트를 보내드려요.
+
+MCP 플러그인 깔 때 패키지 이름이 공식인지 먼저 확인하고 계신가요?
+
+#devsecops #devsecopskr #MCP #공급망보안 #지갑탈취
