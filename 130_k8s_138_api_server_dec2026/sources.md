@@ -69,6 +69,6 @@
 
 ## 6. 발행 정보 (발행 후 갱신)
 
-- 인스타그램: https://www.instagram.com/p/DhkfJ4yI7-U/ (2026-12-30 19:55 KST, 게시물 211, 8장 캐러셀)
+- 인스타그램: https://www.instagram.com/p/DhkfJ4yI7-U/ (2026-12-30 19:55 KST, 8장 캐러셀)
 - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhkfiN-k8HI → 2/3 https://www.threads.com/@devsecops.kr/post/DhkfrJqkyiR → 3/3 https://www.threads.com/@devsecops.kr/post/DhkfznykyrM (Tech Threads 태그)
 - GitHub: `ddukbg/devsecops.kr/130_k8s_138_api_server_dec2026` — 커밋 `6c96200` (초기) → 라이브 URL 커밋
