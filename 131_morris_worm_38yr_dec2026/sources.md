@@ -1,8 +1,12 @@
 # 131편 MORRIS — 출처·팩트 대조·미확인 사항
 
-- 제작: 2026-12-30 22:15~22:45 KST (사전 제작 전용 · **발행 안 함**)
+- 제작: 2026-12-30 22:15~22:45 KST (사전 제작) · 2026-12-31 03:45 KST 4·5번 오브 여백 패치
 - 대상 슬롯: 2026-12-31(목) 06:00 KST `📰-오전-데브섹옵스-카드뉴스-제작-발행`
-- 상태: 로컬 완성 (`slides/` 8장 + 1·3·5번 5.0초 무음 MP4, `caption.txt`, `threads.txt`, `github_draft/`, `qa/`) — 인스타·Threads·GitHub push·DM 규칙 수정 없음
+- 상태: **2026-12-31 06:00 KST 정규 슬롯 발행 완료** (인스타그램 06:18 공유 완료 · Threads 3타래 06:31 완료 · GitHub `ddukbg/devsecops.kr/131_morris_worm_38yr_dec2026` 푸시 완료 · DM 규칙 `MORRIS` 등록)
+  - 인스타그램: https://www.instagram.com/p/DhlmTpJI1Ll/ (8장 캐러셀, 게시물 212, 팔로워 323)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhlnC81EziZ → 2/3 https://www.threads.com/@devsecops.kr/post/DhlnWjyEySp → 3/3 https://www.threads.com/@devsecops.kr/post/Dhlnv8mE3Q8
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/131_morris_worm_38yr_dec2026 (커밋 `93a2268` → `0494307` 라이브 URL 반영)
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=모리스웜` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음).
 
 ## 1. 원문(1차) — Stratosphere Laboratory 블로그
 
