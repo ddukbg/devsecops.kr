@@ -1,5 +1,7 @@
 # 129편 `MCPKIT` — 출처·교차검증 기록 (2026-12-30 14:05~14:40 KST 직접 확인)
 
+**발행 완료(2026-12-30 14:35~14:44 KST)**: 인스타그램 https://www.instagram.com/p/Dhj6tuRowOv/ (8장 캐러셀, 14:35 공유 완료·14:38 라이브 확인) · Threads 1/3 https://www.threads.com/@devsecops.kr/post/Dhj7bO8k-Av → 2/3 https://www.threads.com/@devsecops.kr/post/Dhj7b88Ew_p → 3/3 https://www.threads.com/@devsecops.kr/post/Dhj7cvmE0LD (Cybersecurity 태그 3/3) · GitHub `129_mcp_kit_wallet_stealer_dec2026` 커밋 `912419b` → (발행 URL 반영 커밋) · 자체 검수 93/100 · DM 키워드 `MCPKIT` · 뉴스픽 파트너스 `login?ref=NO_LOGIN` 재시도 없이 스킵.
+
 **주제**: npm·PyPI에 올라온 가짜 MCP 서버 패키지 8종(`mcp-*-kit`) — 계정 `meetgoran`이 20개 악성 릴리즈를 올려 약 1시간 만에 전량 제거. 공식 `@modelcontextprotocol/server-*`를 사칭하고, 실행·임포트 시 숨은 네이티브 로더를 띄워 Go 언어로 만든 지갑 탈취기를 내려받아 실행하는 공급망 공격.
 
 **교차 확인된 독립 소스 (2026-12-30 14:06~14:30 KST 직접 열람·캡처)**

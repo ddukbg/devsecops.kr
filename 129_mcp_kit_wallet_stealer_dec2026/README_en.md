@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> Published 2026-12-30 KST · Instagram @devsecops.kr · Threads 3-post thread · DM keyword `MCPKIT`
+> Published 2026-12-30 14:35 KST · Instagram [@devsecops.kr](https://www.instagram.com/p/Dhj6tuRowOv/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhj7bO8k-Av) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhj7b88Ew_p) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhj7cvmE0LD) · DM keyword `MCPKIT`
 
 Between **17:42 and 17:55 UTC on 29 December 2026 (02:42–02:55 KST on 30 December)**, **eight packages with 20 releases**, all named `mcp-*-kit`, appeared on npm and PyPI at once. They impersonate the official Model Context Protocol (MCP) servers (`@modelcontextprotocol/server-*`) but are fake. **When executed or imported**, a bundled native loader runs first and downloads a Go wallet stealer from an external host. Vigilance's cloud scanner flagged `mcp-everything-kit 1.0.1` **2 minutes 39 seconds after publication** (17:48:53 UTC), before any OSV or GHSA entry existed. npm unpublished all four npm packages at **18:54 UTC (03:54 KST)** and PyPI removed all four PyPI packages at **18:55 UTC (03:55 KST)** — about an hour later.
 

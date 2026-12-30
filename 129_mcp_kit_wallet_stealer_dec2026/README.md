@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> 2026-12-30 KST 발행 · 인스타그램 @devsecops.kr · Threads 3타래 · DM 키워드 `MCPKIT`
+> 2026-12-30 14:35 KST 발행 · 인스타그램 [@devsecops.kr](https://www.instagram.com/p/Dhj6tuRowOv/) · Threads [1/3](https://www.threads.com/@devsecops.kr/post/Dhj7bO8k-Av) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhj7b88Ew_p) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhj7cvmE0LD) · DM 키워드 `MCPKIT`
 
 2026년 **12월 29일 17:42~17:55 UTC(12월 30일 02:42~02:55 KST)**, npm과 PyPI에 `mcp-*-kit` 이름의 패키지 **8종·20개 릴리즈**가 한꺼번에 올라왔습니다. 모두 공식 Model Context Protocol(MCP) 서버 `@modelcontextprotocol/server-*`를 사칭한 가짜입니다. 패키지를 **실행하거나 임포트하면** 숨은 네이티브 로더가 먼저 돌아 외부 주소에서 Go로 만든 지갑 탈취기를 내려받아 실행합니다. Vigilance 스캐너가 `mcp-everything-kit 1.0.1`을 게시 **2분 39초 뒤**(17:48:53 UTC)에 탐지했고, npm은 **18:54 UTC(03:54 KST)**, PyPI는 **18:55 UTC(03:55 KST)** 에 4종씩 전부 내려갔습니다. 약 1시간 만입니다.
 
