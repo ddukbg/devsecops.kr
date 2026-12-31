@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published in the 19:30 KST slot on 2026-12-31** — Instagram and Threads live links are added right after publishing · GitHub: `136_domestic_breach_3pack_dec2026` · DM keyword `DEC31`
+> **Published in the 19:30 KST slot on 2026-12-31** — Instagram: <https://www.instagram.com/p/DhnCmWeo968/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhnC7KJn9WE) → [2/3](https://www.threads.com/@devsecops.kr/post/DhnDB5kn-7K) → [3/3](https://www.threads.com/@devsecops.kr/post/DhnDIP9H3DO) · GitHub: `136_domestic_breach_3pack_dec2026` · DM keyword `DEC31`
 
 > Three Korean personal-data breaches surfaced on the last day of December.
 > KFC Korea was **an unauthorized groupware login with account credentials**, Sono International was **not a hack but an internal permission misconfiguration**, and Yonsei University had **the same portal breached again two months later**.

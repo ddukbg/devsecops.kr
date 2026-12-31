@@ -1,6 +1,11 @@
 # 136편 DEC31 — 출처·팩트 대조·미확인 사항 (국내 보안 사고 3건 묶음)
 
-- 제작: 2026-12-31 KST (사전 제작 전용 — 인스타그램·Threads·GitHub·DM 규칙·memory 미변경)
+- 제작: 2026-12-31 KST
+- 상태: **2026-12-31 19:30 KST 정규 슬롯 발행 완료** (인스타그램 19:43 공유 완료 · Threads 3타래 19:46~19:48 완료 · GitHub `ddukbg/devsecops.kr/136_domestic_breach_3pack_dec2026` 커밋 `87f0a1e` → 라이브 URL 반영 커밋)
+  - 인스타그램: https://www.instagram.com/p/DhnCmWeo968/ (8장 캐러셀, 게시물 215→216, 팔로워 351)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhnC7KJn9WE → 2/3 https://www.threads.com/@devsecops.kr/post/DhnDB5kn-7K → 3/3 https://www.threads.com/@devsecops.kr/post/DhnDIP9H3DO
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/136_domestic_breach_3pack_dec2026
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=개인정보유출` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음)
 - 대상 슬롯: 2026-12-31(목) 19:30 KST
 - 주제: 12월 마지막 날 국내 보안 사고 3건 — ① KFC코리아 ② 소노인터내셔널 ③ 연세대학교
 - 검증 방법: 아래 원문을 2026-12-31 17:16~17:25 KST `web_fetch`로 직접 열어 문장·수치 대조, 보도 헤드라인은 브라우저로 직접 화면 캡처 후 헤드라인 텍스트 영역만 크롭.

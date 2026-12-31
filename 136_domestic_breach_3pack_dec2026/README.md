@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2026-12-31 19:30 KST 정규 슬롯 발행** — 인스타그램·Threads 라이브 링크는 발행 직후 반영 · GitHub: `136_domestic_breach_3pack_dec2026` · DM 키워드 `DEC31`
+> **2026-12-31 19:30 KST 정규 슬롯 발행 완료** — 인스타그램: <https://www.instagram.com/p/DhnCmWeo968/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhnC7KJn9WE) → [2/3](https://www.threads.com/@devsecops.kr/post/DhnDB5kn-7K) → [3/3](https://www.threads.com/@devsecops.kr/post/DhnDIP9H3DO) · GitHub: `136_domestic_breach_3pack_dec2026` · DM 키워드 `DEC31`
 
 > 12월 마지막 날 하루에 드러난 국내 개인정보 유출 사고 세 건입니다.
 > KFC코리아는 **계정정보로 그룹웨어 무단 접속**, 소노인터내셔널은 **해킹이 아닌 내부 권한 설정 오류**, 연세대는 **두 달 만에 같은 포털이 다시 침해**됐습니다.

@@ -1,4 +1,4 @@
-# 136편 DEC31 · Threads 3타래 (해요체 · 2026-12-31 19:30 KST 슬롯 사전 제작 — 미발행)
+# 136편 DEC31 · Threads 3타래 (해요체 · 2026-12-31 19:30 KST 슬롯 발행 완료)
 # 1타래 작성창 '커뮤니티 또는 주제' 태그: Cybersecurity (1~3타래 모두 같은 태그 · 표기 1/3 · 2/3 · 3/3)
 # .kr URL 본문 미삽입 · 수동 1/3 라벨 없음 · 2타래는 1타래의 답글, 3타래는 2타래의 답글로 연결
 
@@ -23,8 +23,11 @@ KFC코리아는 26일부터 28일까지 외부인이 계정정보로 사내 그�
 
 정리본은 프로필 GitHub의 136_domestic_breach_3pack_dec2026 폴더에 있어요. 댓글에 DEC31 남기시면 DM으로 보내드릴게요. 이 세 건 중에 본인 정보가 걸린 곳 있나요?
 
-## 라이브 URL (발행 후 기입 — 사전 제작 단계에서는 미발행)
-- 타래 1: 미발행
-- 타래 2: 미발행
-- 타래 3: 미발행
-- 인스타그램: 미발행
+## 발행 완료 (2026-12-31 19:46~19:49 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/DhnC7KJn9WE — `slide_01.png` 첨부, `Cybersecurity` 주제 태그, 328자, 유령 게시물 OFF
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhnDB5kn-7K — `slide_05.png` 첨부(1/3 답글), `Cybersecurity` 태그, 363자
+- 3/3 https://www.threads.com/@devsecops.kr/post/DhnDIP9H3DO — `slide_08.png` 첨부(2/3 답글), `Cybersecurity` 태그, 365자, 폴더명 `136_domestic_breach_3pack_dec2026` 안내 + DEC31 CTA, URL 없음이라 자동 미리보기 카드 없음
+- 인스타그램 https://www.instagram.com/p/DhnCmWeo968/ (8장 캐러셀, 게시물 215→216, 팔로워 351)
+- 라이브 확인: 1/3 페이지에서 1/3→2/3→3/3 체인·`Cybersecurity` 태그 3곳·이미지 3장 확인. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(2/3→3/3), `live_threads_3of3.png`(3/3) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`
+- 본문에 .kr URL 삽입하지 않음 — 3/3은 폴더명(136_domestic_breach_3pack_dec2026)만 표기.
