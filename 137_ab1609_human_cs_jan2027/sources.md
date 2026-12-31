@@ -1,6 +1,12 @@
 # 137편 AB1609 v2 — 출처·원문 대조·범위 주의사항 (AI 챗 UI 목업형)
 
-- 제작: 2027-01-01 KST (v2 · 사전 제작 전용 — 인스타그램·Threads·GitHub·DM 규칙·memory 미변경)
+- 제작: 2027-01-01 KST
+- 상태: **2027-01-01 06:00 KST 정규 슬롯 발행 완료** (인스타그램 06:13 공유 완료 · Threads 3타래 06:20~06:22 완료 · GitHub `ddukbg/devsecops.kr/137_ab1609_human_cs_jan2027` 커밋 `1a21775` → 라이브 URL 반영 커밋)
+  - 인스타그램: https://www.instagram.com/p/DhoKqYMI2jV/ (8장 캐러셀 — 1·3·5번 MP4, 2·4·6·7·8번 PNG, 게시물 216→217, 팔로워 358)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhoLT3qE6lg → 2/3 https://www.threads.com/@devsecops.kr/post/DhoLfDjE84A → 3/3 https://www.threads.com/@devsecops.kr/post/DhoLsnrk74b (`AI Threads` 태그 3곳)
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/137_ab1609_human_cs_jan2027
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=AB1609` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음)
+  - DM 키워드 `AB1609` → `137_ab1609_human_cs_jan2027` 등록 완료(`scheduled-actions/💬-인스타-댓글-확인-및-dm-발송/action.md`)
 - 이 폴더는 v1(`downloads/post_137_ab1609_human_cs_20270101/`, 오브 미니멀 지그재그)을 그대로 보존한 채 **새 템플릿(AI 챗 UI 목업형)**으로 다시 만든 로컬 미리보기 v2다. 팩트·출처 범위는 v1과 동일하며, 아래 0·4·5절에 v2에서 달라진 점만 적었다.
 - 주제: 미국 캘리포니아 **AB 1609 — Customer service chatbots (상업·직업법 §§ 22625–22628, "Right to Human Customer Service Act")**, **2027-01-01 시행**
 - 법령 상태: Stats. 2026, Ch. 733, Sec. 1. **Approved by Governor September 28, 2026 / Filed with Secretary of State September 28, 2026 / Effective January 1, 2027**
@@ -113,6 +119,6 @@
 ## 5. 기타 (v2)
 - 템플릿: **AI 챗 UI 목업형 (신규)** — 슬라이드 전체가 다크 모드 고객센터 메신저 화면(헤더 상태 배지 `AI BOT` → `WAIT 15:00` → `HUMAN CONNECTED` / `PENALTY`, 봇/사용자 말풍선, 시스템 알림 필, 첨부된 원문 근거 카드, 하단 입력창). v1의 오브 미니멀 지그재그(둥근 그라데이션 오브)는 **사용하지 않음**.
 - 모션(v2): `slide_01.mp4`(표지 — AB 1609·훅·$10,000 등장 → 챗봇 루프 말풍선 → '사람 상담원 연결' 버튼 펄스·탭 리플), `slide_03.mp4`('사람 상담원 연결' 버튼 탭 → 헤더 배지 `AI BOT`→`WAIT 15:00` 전환 → 우측 타이머·진행바 `00:00`→`15:00` → 알림 말풍선 2개 순차 등장), `slide_05.mp4`(경고 필 → 과징금 카드 `$5,000`·`$10,000` 카운트업 + 글로우 → 집행 말풍선 → 원문 발췌 카드 → § 22628(c) 필). 모두 5.0초 무음·1080×1350·30fps·150프레임·H.264 High·yuv420p·+faststart.
-- 댓글 키워드 CTA: **`AB1609`** (원문 조항 링크·요약본 DM 약속 — 발행 시 댓글→DM 자동화 규칙에 키워드 등록 필요. 이번 사전 제작에서는 어떤 `scheduled-actions` 파일도 수정하지 않음).
+- 댓글 키워드 CTA: **`AB1609`** (원문 조항 링크·요약본 DM 약속 — 발행 시 댓글→DM 자동화 규칙 `scheduled-actions/💬-인스타-댓글-확인-및-dm-발송/action.md`에 `AB1609` → `137_ab1609_human_cs_jan2027` 등록 완료).
 - GitHub 정리본 폴더명(초안): `137_ab1609_human_cs_jan2027`
 - v1 → v2 폴더명: v1 `downloads/post_137_ab1609_human_cs_20270101/`(변경 없음) / v2 `downloads/post_137_ab1609_human_cs_20270101_v2/`

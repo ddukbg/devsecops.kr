@@ -2,6 +2,8 @@
 
 [한국어](README.md) | [English](README_en.md)
 
+> **2027-01-01 06:00 KST 정규 슬롯 발행 완료 (06:13 공유)** — 인스타그램: <https://www.instagram.com/p/DhoKqYMI2jV/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhoLT3qE6lg) → [2/3](https://www.threads.com/@devsecops.kr/post/DhoLfDjE84A) → [3/3](https://www.threads.com/@devsecops.kr/post/DhoLsnrk74b) · GitHub: `137_ab1609_human_cs_jan2027` · DM 키워드 `AB1609`
+
 > 캘리포니아 상업·직업법(Business & Professions Code) §§ 22625–22628 · Stats. 2026, Ch. 733 (AB 1609) · Gov. 승인 2026-09-28 · **시행 2027-01-01**
 > 정리: @devsecops.kr · 137편 · 원문 확인 2027-01-01 KST
 > 카드뉴스 v2(AI 챗 UI 목업형)는 `slides/` 8장과 5초 무음 모션 3개(1·3·5번)로 구성된다. 아래 원문 인용은 leginfo 공식 페이지 인쇄본(PDF)에서 문구 그대로 발췌했다.
@@ -115,8 +117,7 @@
 
 - `slides/slide_01.png`–`slide_08.png` (1080×1350 · AI 챗 UI 목업형)
 - `slides/slide_01.mp4`, `slide_03.mp4`, `slide_05.mp4` (5.0s 무음 모션 · 1080×1350 · 30fps · H.264 High)
-- `evidence/crops/` — leginfo 조문·Zbur 보도자료 텍스트 크롭 11종(v1 재사용) + 공식 PDF 인쇄본에서 발췌한 고해상도 인용 크롭 3종(`10_quote_22627_e1.png`, `11_quote_22628_b.png`, `12_quote_22628_d.png`)
-- `sources.md` — v2 슬라이드↔원문 대조표·범위 주의사항
-- `qa/` — `contact_sheet.png` · `phone_all_390.png` · `mp4_frames_137_v2.png` · `metrics_137_v2.json` · `qa.md`
+- `sources.md` — v2 슬라이드↔원문 대조표·범위 주의사항 (원문 인용 크롭은 leginfo 공식 인쇄 PDF에서 발췌)
+- `caption.txt` · `threads.txt` · `bgm.txt` — 인스타그램 캡션(422자) · Threads 3타래 원고 · BGM 추천 2곡
 
 > 본 문서는 법률 자문이 아니다. 실제 적용·컴플라이언스 판단은 변호사 검토를 거쳐야 한다.

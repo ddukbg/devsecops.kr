@@ -2,6 +2,8 @@
 
 [한국어](README.md) | [English](README_en.md)
 
+> **Published in the 06:00 KST slot on 2027-01-01 (shared 06:13)** — Instagram: <https://www.instagram.com/p/DhoKqYMI2jV/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhoLT3qE6lg) → [2/3](https://www.threads.com/@devsecops.kr/post/DhoLfDjE84A) → [3/3](https://www.threads.com/@devsecops.kr/post/DhoLsnrk74b) · GitHub: `137_ab1609_human_cs_jan2027` · DM keyword `AB1609`
+
 > California Business & Professions Code §§ 22625–22628 · Stats. 2026, Ch. 733 (AB 1609) · Governor approved 2026-09-28 · **Effective 2027-01-01**
 > Compiled by @devsecops.kr · Post 137 · Primary sources checked 2027-01-01 KST
 > Card news v2 (AI chat UI mock-up) consists of 8 slides in `slides/` and three 5-second silent motion clips (slides 1, 3, 5). The quoted passages below are taken verbatim from the official leginfo page print-outs (PDF).
