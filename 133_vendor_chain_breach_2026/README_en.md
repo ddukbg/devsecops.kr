@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published in the 14:00 KST slot on 2026-12-31** — Instagram: (backfilled after publish) · Threads: 1/3 → 2/3 → 3/3 · GitHub: `133_vendor_chain_breach_2026` · DM keyword `VENDOR26`
+> **Published in the 14:00 KST slot on 2026-12-31** — Instagram: <https://www.instagram.com/p/DhmdcUnowO2/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dhmd3Whn9Yb) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhmd-rSnxo0) → [3/3](https://www.threads.com/@devsecops.kr/post/DhmeEr0H9VF) · GitHub: `133_vendor_chain_breach_2026` · DM keyword `VENDOR26`
 
 > **1,508** personal-data breach reports in Jan–Nov 2026 — **3.4×** the 447 reports of all 2025 (Personal Information Protection Commission, Dec 30).
 > Over the same year NHN Cloud, LG CNS, NAVER Cloud, Kakao Cloud and Korea Credit Card Payment were breached in turn, confirming a pattern where **one breach at a vendor or cloud provider spills over to every customer company**.

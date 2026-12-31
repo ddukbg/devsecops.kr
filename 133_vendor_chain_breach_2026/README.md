@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2026-12-31 14:00 KST 정규 슬롯 발행 완료** — 인스타그램: (발행 후 기입) · Threads: 1/3 → 2/3 → 3/3 · GitHub: `133_vendor_chain_breach_2026` · DM 키워드 `VENDOR26`
+> **2026-12-31 14:00 KST 정규 슬롯 발행 완료** — 인스타그램: <https://www.instagram.com/p/DhmdcUnowO2/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dhmd3Whn9Yb) → [2/3](https://www.threads.com/@devsecops.kr/post/Dhmd-rSnxo0) → [3/3](https://www.threads.com/@devsecops.kr/post/DhmeEr0H9VF) · GitHub: `133_vendor_chain_breach_2026` · DM 키워드 `VENDOR26`
 
 > 2026년 1~11월 개인정보 유출 신고 **1,508건** — 2025년 연간 447건의 **3.4배**(개인정보보호위원회, 12.30).
 > 같은 해 NHN클라우드·LG CNS·네이버클라우드·카카오클라우드·한국신용카드결제가 잇따라 뚫리며, **위탁사·클라우드 한 곳의 사고가 고객사 전체로 번지는 구조**가 확인됐습니다.

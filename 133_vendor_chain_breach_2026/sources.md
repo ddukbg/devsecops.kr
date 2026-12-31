@@ -1,6 +1,11 @@
 # 133편 VENDOR26 — 출처·팩트 대조·미확인 사항
 
-- 제작: 2026-12-31 KST (사전 제작 전용, 인스타그램·Threads·GitHub 미발행)
+- 제작: 2026-12-31 KST
+- 상태: **2026-12-31 14:00 KST 정규 슬롯 발행 완료** (인스타그램 14:19 공유 완료 · Threads 3타래 14:24~14:25 완료 · GitHub `ddukbg/devsecops.kr/133_vendor_chain_breach_2026` 커밋 `ca2c76f` → 라이브 URL 반영 커밋)
+  - 인스타그램: https://www.instagram.com/p/DhmdcUnowO2/ (8장 캐러셀, 게시물 214→215, 팔로워 337)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/Dhmd3Whn9Yb → 2/3 https://www.threads.com/@devsecops.kr/post/Dhmd-rSnxo0 → 3/3 https://www.threads.com/@devsecops.kr/post/DhmeEr0H9VF
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/133_vendor_chain_breach_2026
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=개인정보유출` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음)
 - 대상 슬롯: 2026-12-31(목) 14:00 KST `📰-오후-데브섹옵스-카드뉴스-제작-발행`
 - 주제: 2026년 개인정보 유출 신고 3.4배 폭증 & 위탁사·클라우드 연쇄 피해 결산
 - 검증 방법: 아래 6개 기사 원문을 2026-12-31 08:15~08:35 KST `web_fetch`로 직접 열어 본문 문장·수치 대조 (보도사진·로고는 미사용)
@@ -57,7 +62,7 @@
 - **법무부 39만 8천 건**: "건" 단위 원문 그대로(명·건 혼용 주의). 슬라이드 5 "39만 8천 건 유출 · 12.13~19".
 - **슬라이드 7의 72시간 통지·로그 90일 이상**: 국내 실무 기준(개인정보 유출 통지는 지체 없이, 72시간 내 통지를 기준으로 한 실무 체크)으로서 편집부 권고이며, 이번 기사의 사실 주장이 아님.
 - **슬라이드 8 "매일 4번"**: 현재 @devsecops.kr 정기 발행 슬롯(06:00·10:00·14:00·19:30) 기준.
-- **뉴스픽 파트너스**: 이번 사전 제작 런에서는 링크 조회·삽입을 하지 않음(발행 런에서 별도 확인 필요).
+- **뉴스픽 파트너스**: 2026-12-31 14:05 KST 발행 런에서 `partners.newspic.kr/search/searchWord?word=개인정보유출` 1회 조회 → `login?ref=NO_LOGIN` 리다이렉트로 로그인 필요 — 재시도 없이 스킵. 뉴스픽 링크·문구·Threads 꼬리 답글 없음.
 
 ---
 
