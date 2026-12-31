@@ -1,7 +1,7 @@
 # 133편 VENDOR26 — 출처·팩트 대조·미확인 사항
 
 - 제작: 2026-12-31 KST
-- 상태: **2026-12-31 14:00 KST 정규 슬롯 발행 완료** (인스타그램 14:19 공유 완료 · Threads 3타래 14:24~14:25 완료 · GitHub `ddukbg/devsecops.kr/133_vendor_chain_breach_2026` 커밋 `ca2c76f` → 라이브 URL 반영 커밋)
+- 상태: **2026-12-31 14:00 KST 정규 슬롯 발행 완료** (인스타그램 14:19 공유 완료 · Threads 3타래 14:24~14:25 완료 · GitHub `ddukbg/devsecops.kr/133_vendor_chain_breach_2026` 커밋 `ca2c76f` → `e9f1edd` 라이브 URL 반영)
   - 인스타그램: https://www.instagram.com/p/DhmdcUnowO2/ (8장 캐러셀, 게시물 214→215, 팔로워 337)
   - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/Dhmd3Whn9Yb → 2/3 https://www.threads.com/@devsecops.kr/post/Dhmd-rSnxo0 → 3/3 https://www.threads.com/@devsecops.kr/post/DhmeEr0H9VF
   - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/133_vendor_chain_breach_2026
