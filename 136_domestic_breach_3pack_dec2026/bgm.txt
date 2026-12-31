@@ -1,0 +1,8 @@
+# 136편 BGM 수동 추천 (인스타그램 앱에서 직접 삽입 — 1·2·5번 MP4는 무음)
+
+1. tense investigative pulse / dark newsroom underscore / minimal ticking percussion
+   - 표지(1번)의 헤드라인 스트립 드롭인, 2번의 원인 비교 컬러 바, 5번의 타임라인 점등처럼 정보가 하나씩 켜지는 모션에 어울리는 긴장감 위주의 저음 베이스 트랙. 보컬·효과음이 섞이지 않은 트랙으로 고르세요.
+2. low-key lo-fi beat / evening news recap / muted piano loop
+   - 속보 묶음이지만 톤은 차분한 정리물이라, 카드뉴스 스와이프(BGM)에는 과하게 튀지 않는 담백한 비트가 맞아요. 3·4·6·7·8번 정지 슬라이드에 특히 잘 맞습니다.
+
+볼륨은 원본 대비 15~25% 낮추고, 5초 모션 3개는 음악 앞부분만 쓰거나 컷 전환에 맞춰 끊으세요.
