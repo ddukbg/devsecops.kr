@@ -5,7 +5,7 @@
 - 상태: **2026-12-31 10:00 KST 정규 슬롯 발행 완료** (인스타그램 10:45 공유 완료 · Threads 3타래 10:55 완료 · GitHub `ddukbg/devsecops.kr/132_playstation_ai_policy_dec2026` 푸시 완료 · DM 규칙 `PSAI` 등록)
   - 인스타그램: https://www.instagram.com/p/DhmE-kTI2sd/ (8장 캐러셀, 게시물 212→213, 팔로워 326)
   - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhmFp2zn2p7 → 2/3 https://www.threads.com/@devsecops.kr/post/DhmFx9xnwui → 3/3 https://www.threads.com/@devsecops.kr/post/DhmF-MvH5MY
-  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/132_playstation_ai_policy_dec2026 (커밋 `01c19ff` → 라이브 URL 반영 커밋)
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/132_playstation_ai_policy_dec2026 (커밋 `01c19ff` → `e3ef9fc` 라이브 URL 반영)
   - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=PlayStation` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음).
 - 아래 캡처는 2026-12-30 22:19~22:22 KST에 브라우저로 직접 촬영한 화면입니다.
 
