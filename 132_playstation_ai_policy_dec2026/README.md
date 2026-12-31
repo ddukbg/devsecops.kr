@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **사전 제작 초안 (2026-12-31 10:00 KST 슬롯 예정)** · 발행 후 인스타그램·Threads 라이브 URL을 이 줄에 기입 · DM 키워드 `PSAI`
+> **2026-12-31 10:00 KST 정규 슬롯 발행 완료** — 인스타그램: <https://www.instagram.com/p/DhmE-kTI2sd/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhmFp2zn2p7) → [2/3](https://www.threads.com/@devsecops.kr/post/DhmFx9xnwui) → [3/3](https://www.threads.com/@devsecops.kr/post/DhmF-MvH5MY) · 댓글 DM 키워드 **`PSAI`**.
 
 소니가 **2026년 9월 29일**자로 PlayStation 개인정보 처리방침을 개정해, 수집한 개인정보를 **"AI·머신러닝 모델을 개발하고 학습"**하는 데 쓸 수 있다는 문구를 넣었습니다. 그런데 이용자에게 메일이 간 건 **크리스마스가 지난 12월 26일**이었고, 메일에는 **"No action is needed from you for these changes to take effect."** 라고만 적혀 있었습니다. The Verge와 The Record(Recorded Future News)가 12월 29일 나란히 보도했고, 이 글은 두 기사와 playstation.com 정책 원문을 대조해 정리한 것입니다.
 

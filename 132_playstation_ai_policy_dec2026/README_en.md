@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Pre-production draft (scheduled for the 2026-12-31 10:00 KST slot)** · Add live Instagram / Threads URLs here after publishing · DM keyword `PSAI`
+> **Published in the 2026-12-31 10:00 KST slot** — Instagram: <https://www.instagram.com/p/DhmE-kTI2sd/> · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhmFp2zn2p7) → [2/3](https://www.threads.com/@devsecops.kr/post/DhmFx9xnwui) → [3/3](https://www.threads.com/@devsecops.kr/post/DhmF-MvH5MY) · comment DM keyword **`PSAI`**.
 
 Sony revised its PlayStation Privacy Policy effective **September 29, 2026**, adding wording that lets it use personal information (PI) to **"develop and train artificial intelligence and machine learning models."** Players were only emailed about it **after Christmas, on December 26** — and the email said, in so many words, **"No action is needed from you for these changes to take effect."** The Verge and The Record (Recorded Future News) reported the story on December 29. This repository summarizes everything cross-checked against both articles and the live policy text on playstation.com.
 

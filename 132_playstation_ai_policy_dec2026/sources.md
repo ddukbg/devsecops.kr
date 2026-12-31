@@ -1,6 +1,13 @@
-# 132편 PSAI — 출처·팩트 대조표 (사전 제작 2026-12-30 · 발행 예정 2026-12-31 10:00 슬롯)
+# 132편 PSAI — 출처·팩트 대조표 (제작 2026-12-30 · 2026-12-31 10:00 KST 슬롯 발행)
 
-> 사전 제작 단계: 인스타그램·Threads·GitHub public push 모두 미실행. 아래 캡처는 2026-12-30 22:19~22:22 KST에 브라우저로 직접 촬영한 화면입니다.
+- 제작: 2026-12-30 22:05~22:30 KST (사전 제작)
+- 대상 슬롯: 2026-12-31(목) 10:00 KST `📰-오전-데브섹옵스-카드뉴스-제작-발행`
+- 상태: **2026-12-31 10:00 KST 정규 슬롯 발행 완료** (인스타그램 10:45 공유 완료 · Threads 3타래 10:55 완료 · GitHub `ddukbg/devsecops.kr/132_playstation_ai_policy_dec2026` 푸시 완료 · DM 규칙 `PSAI` 등록)
+  - 인스타그램: https://www.instagram.com/p/DhmE-kTI2sd/ (8장 캐러셀, 게시물 212→213, 팔로워 326)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhmFp2zn2p7 → 2/3 https://www.threads.com/@devsecops.kr/post/DhmFx9xnwui → 3/3 https://www.threads.com/@devsecops.kr/post/DhmF-MvH5MY
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/132_playstation_ai_policy_dec2026 (커밋 `01c19ff` → 라이브 URL 반영 커밋)
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=PlayStation` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음).
+- 아래 캡처는 2026-12-30 22:19~22:22 KST에 브라우저로 직접 촬영한 화면입니다.
 
 ## 1. 원문 소스
 
