@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published**: 2027-01-01 10:00 KST slot (Instagram / Threads links updated after publishing)
+> **Published in the 10:00 KST slot on 2027-01-01** (Instagram shared 10:50 · Threads 3 posts 10:58–11:04) — Instagram: <https://www.instagram.com/p/DhoqdCtoxnZ/> (8-slide carousel, clips on 1/3/5) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh) → [2/3](https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF) (`Cybersecurity` topic on all three) · GitHub commit `6aa8a62` → live-URL follow-up commit
 
 > NIST CSRC 2026-12-30 · CISA/USG joint statement 2026-12-30 · Android Developers' Blog 2026-12-29 · The Hacker News 2026-12-31
 > Compiled by @devsecops.kr · Post 138 · Primary sources checked 2027-01-01 KST

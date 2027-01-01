@@ -1,12 +1,12 @@
 # 138편 PQC27 — 출처·원문 대조·범위 주의사항 (터미널 Diff · 코드 포커스형)
 
 - 제작: 2027-01-01 KST
-- 상태: **제작·검수 완료 (자체 검수 94/100) — 2027-01-01 10:00 KST 슬롯 발행 예정/완료 기록은 아래 '발행 정보' 참조**
-  - 인스타그램: (발행 후 기입)
-  - Threads: (발행 후 기입)
+- 상태: **2027-01-01 10:00 KST 정규 슬롯 발행 완료** (인스타그램 10:50 공유 완료 — 1·2차 실패 후 3차 「다시 시도」 성공 · Threads 3타래 10:58~11:04 완료 · GitHub `ddukbg/devsecops.kr/138_pqc_2027_android_tls_jan2027` 커밋 `6aa8a62` → 라이브 URL 반영 커밋)
+  - 인스타그램: https://www.instagram.com/p/DhoqdCtoxnZ/ (8장 캐러셀 — 1·3·5번 MP4, 2·4·6·7·8번 PNG, 전 슬라이드 원본 4:5, 게시물 218→219, 팔로워 359, 캡션 497자·`<br>` 8개(빈 줄 4쌍)·해시태그 5개 `#devsecops #devsecopskr #PQC #TLS #양자암호`, AI 레이블·콘텐츠 예약·Threads 동시공유·Facebook 공유 + 고급 설정 4개 총 8개 토글 OFF)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh (`slide_01.png` 첨부, `Cybersecurity` 주제 태그, 299자) → 2/3 https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy (`slide_03.png` 첨부, 1/3 답글, `Cybersecurity` 태그, 298자) → 3/3 https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF (`slide_08.png` 첨부, 2/3 답글, `Cybersecurity` 태그, 395자, 폴더명 `138_pqc_2027_android_tls_jan2027` 안내 + `PQC27` CTA · URL 없음이라 자동 미리보기 카드 없음 · 1/3 페이지에서 1/3→2/3→3/3 체인·태그 3곳·이미지 3장 확인, Threads 팔로워 16 · 꼬리 답글 없음)
   - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/138_pqc_2027_android_tls_jan2027
-  - 뉴스픽 파트너스: (발행 시 확인)
-  - DM 키워드 `PQC27` → `138_pqc_2027_android_tls_jan2027`
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=양자암호` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음)
+  - DM 키워드 `PQC27` → `138_pqc_2027_android_tls_jan2027` 등록 완료(`scheduled-actions/💬-인스타-댓글-확인-및-dm-발송/action.md`)
 - 주제: **미국 정부(NIST·CISA 등 5개 기관)가 P-256·Ed25519 등 384비트 미만 타원곡선 전환 기한을 8년 앞당김 + Google Android 12+ 2027년 1월 하이브리드 PQC TLS(X25519MLKEM768) 기본화**
 - 검증 방법: 2027-01-01 10:04~10:08 KST, 브라우저(Chrome 원격 세션)로 1차 출처 3곳을 직접 열어 본문을 확인하고 화면 캡처(`evidence/raw/*.png`)와 PDF 인쇄본(`evidence/raw/*.pdf`)을 보관했다. 인용 크롭은 PDF 텍스트를 720dpi로 렌더해 문구를 그대로 잘랐다(`make_crops_138.py`). 보도사진·인물사진·로고·기관 문장(seal) 사용 0건, AI 생성 이미지 0장. 배경·터미널 창·diff는 전부 자체 코드(`build_post_138.py`, `build_motion_138.py`)로 렌더했다.
 

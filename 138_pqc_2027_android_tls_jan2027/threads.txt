@@ -21,10 +21,10 @@ Android의 새 순서는 X25519, P-256, P-384에서 X25519MLKEM768, P-384, X2551
 
 오늘 서버에서 openssl s_client로 X25519MLKEM768 협상 여부부터 확인해 보세요. 정리본과 점검 스크립트는 프로필 GitHub의 138_pqc_2027_android_tls_jan2027 폴더에 있어요. 댓글에 PQC27을 남기면 DM으로도 보내드려요.
 
-## 발행 완료 (2027-01-01 KST)
-- 1/3 (대기)
-- 2/3 (대기)
-- 3/3 (대기)
-- 인스타그램 (대기)
-- 라이브 확인: (대기)
-- 스크린샷: live_threads.png · live_threads_chain.png · live_threads_3of3.png
+## 발행 완료 (2027-01-01 10:58~11:04 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh — `slide_01.png` 첨부, `Cybersecurity` 주제 태그, 299자, 유령 게시물 OFF
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy — `slide_03.png` 첨부(1/3 답글), `Cybersecurity` 태그(답글 작성창에 상속 표시), 298자
+- 3/3 https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF — `slide_08.png` 첨부(2/3 답글), `Cybersecurity` 태그, 395자, 폴더명 `138_pqc_2027_android_tls_jan2027` 안내 + `PQC27` CTA, URL 없음이라 자동 미리보기 카드 없음
+- 인스타그램 https://www.instagram.com/p/DhoqdCtoxnZ/ (8장 캐러셀, 게시물 218→219, 팔로워 359, 497자·해시태그 5개)
+- 라이브 확인: 1/3 페이지에서 1/3→2/3→3/3 체인·`Cybersecurity` 태그 3곳·이미지 3장 확인. 조회 10회. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(1/3→2/3), `live_threads_3of3.png`(3/3+이미지) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`
