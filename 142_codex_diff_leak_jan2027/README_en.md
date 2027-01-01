@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published in the 2027-01-02 06:00 KST slot** — 8-slide carousel (MP4 on slides 1·3·5), posted to Instagram and Threads. Live URLs are added right below after posting. (Built 2027-01-01 KST)
+> **Published in the 2027-01-02 06:00 KST slot** (Instagram 06:19 KST · Threads 06:25~06:30) — Instagram: <https://www.instagram.com/p/DhqwIOfI7lF/> (8-slide carousel, MP4 on slides 1·3·5) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhqxFS2k-i3) → [2/3](https://www.threads.com/@devsecops.kr/post/DhqxXU2E-om) → [3/3](https://www.threads.com/@devsecops.kr/post/DhqxhsRk0_A) (`AI Threads` topic tag, attached `slide_01.png`·`slide_05.png`·`slide_08.png`)
 >
 > Sources: mooth.ai hands-on report (Clark Holton, 2026-12-31) · GitHub `openai/codex` issue #71902 (jimmykane, 2026-12-31) · The Decoder (Matthias Bastian, 2027-01-01) · OpenAI's Tibo Sottiaux on X (2027-01-01 03:33 KST) · awfulaitools.com Codex CLI test (2026-12-31)
 > Compiled by @devsecops.kr · Post 142 · sources checked 2027-01-01 KST

@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2027-01-02 06:00 KST 정기 슬롯 발행** — 8장 캐러셀(1·3·5번 MP4), Instagram·Threads 게시. 라이브 URL은 발행 직후 아래에 갱신한다. (2027-01-01 KST 제작)
+> **2027-01-02 06:00 KST 슬롯 발행 완료** (인스타그램 06:19 KST · Threads 3타래 06:25~06:30) — Instagram: <https://www.instagram.com/p/DhqwIOfI7lF/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhqxFS2k-i3) → [2/3](https://www.threads.com/@devsecops.kr/post/DhqxXU2E-om) → [3/3](https://www.threads.com/@devsecops.kr/post/DhqxhsRk0_A) (`AI Threads` 주제 태그, 첨부 `slide_01.png`·`slide_05.png`·`slide_08.png`)
 >
 > 출처: mooth.ai 실측 글(Clark Holton, 2026-12-31) · GitHub `openai/codex` 이슈 #71902(jimmykane, 2026-12-31) · The Decoder 보도(Matthias Bastian, 2027-01-01) · OpenAI Tibo Sottiaux X 게시물(2027-01-01 03:33 KST) · awfulaitools.com Codex CLI 실측(2026-12-31)
 > 정리: @devsecops.kr · 142편 · 원문 확인 2027-01-01 KST
