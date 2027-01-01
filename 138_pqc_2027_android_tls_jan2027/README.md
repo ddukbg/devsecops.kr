@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2027-01-01 10:00 KST 슬롯 발행 완료** (인스타그램 10:50 공유 완료 · Threads 3타래 10:58~11:04) — Instagram: <https://www.instagram.com/p/DhoqdCtoxnZ/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh) → [2/3](https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF) (`Cybersecurity` 태그 3곳) · GitHub 커밋 `6aa8a62` → 라이브 URL 반영 커밋
+> **2027-01-01 10:00 KST 슬롯 발행 완료** (인스타그램 10:50 공유 완료 · Threads 3타래 10:58~11:04) — Instagram: <https://www.instagram.com/p/DhoqdCtoxnZ/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh) → [2/3](https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy) → [3/3](https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF) (`Cybersecurity` 태그 3곳) · GitHub 커밋 `6aa8a62` → `76a1f78`
 
 > NIST CSRC 2026-12-30 · CISA/USG 합동 성명 2026-12-30 · Android Developers' Blog 2026-12-29 · The Hacker News 2026-12-31
 > 정리: @devsecops.kr · 138편 · 원문 확인 2027-01-01 KST

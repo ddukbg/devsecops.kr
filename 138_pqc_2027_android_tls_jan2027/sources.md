@@ -1,7 +1,7 @@
 # 138편 PQC27 — 출처·원문 대조·범위 주의사항 (터미널 Diff · 코드 포커스형)
 
 - 제작: 2027-01-01 KST
-- 상태: **2027-01-01 10:00 KST 정규 슬롯 발행 완료** (인스타그램 10:50 공유 완료 — 1·2차 실패 후 3차 「다시 시도」 성공 · Threads 3타래 10:58~11:04 완료 · GitHub `ddukbg/devsecops.kr/138_pqc_2027_android_tls_jan2027` 커밋 `6aa8a62` → 라이브 URL 반영 커밋)
+- 상태: **2027-01-01 10:00 KST 정규 슬롯 발행 완료** (인스타그램 10:50 공유 완료 — 1·2차 실패 후 3차 「다시 시도」 성공 · Threads 3타래 10:58~11:04 완료 · GitHub `ddukbg/devsecops.kr/138_pqc_2027_android_tls_jan2027` 커밋 `6aa8a62` → `76a1f78`)
   - 인스타그램: https://www.instagram.com/p/DhoqdCtoxnZ/ (8장 캐러셀 — 1·3·5번 MP4, 2·4·6·7·8번 PNG, 전 슬라이드 원본 4:5, 게시물 218→219, 팔로워 359, 캡션 497자·`<br>` 8개(빈 줄 4쌍)·해시태그 5개 `#devsecops #devsecopskr #PQC #TLS #양자암호`, AI 레이블·콘텐츠 예약·Threads 동시공유·Facebook 공유 + 고급 설정 4개 총 8개 토글 OFF)
   - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/Dhorepvk2jh (`slide_01.png` 첨부, `Cybersecurity` 주제 태그, 299자) → 2/3 https://www.threads.com/@devsecops.kr/post/DhorrRcnzMy (`slide_03.png` 첨부, 1/3 답글, `Cybersecurity` 태그, 298자) → 3/3 https://www.threads.com/@devsecops.kr/post/Dhorz1OH-lF (`slide_08.png` 첨부, 2/3 답글, `Cybersecurity` 태그, 395자, 폴더명 `138_pqc_2027_android_tls_jan2027` 안내 + `PQC27` CTA · URL 없음이라 자동 미리보기 카드 없음 · 1/3 페이지에서 1/3→2/3→3/3 체인·태그 3곳·이미지 3장 확인, Threads 팔로워 16 · 꼬리 답글 없음)
   - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/138_pqc_2027_android_tls_jan2027
