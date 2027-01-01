@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **발행 정보**: 2027-01-01 13:xx KST 즉시 발행 (인스타그램·Threads 링크는 발행 후 갱신)
+> **2027-01-01 13:29 KST 즉시 발행 완료** (인스타그램 13:29 공유 완료 · Threads 3타래 13:32~13:34) — Instagram: <https://www.instagram.com/p/Dho8ixoo93_/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dho83EJH-Ca) → [2/3](https://www.threads.com/@devsecops.kr/post/Dho8_HtH5VZ) → [3/3](https://www.threads.com/@devsecops.kr/post/Dho9Gjanxn6) (`AI Threads` 주제 태그 3개 모두) · GitHub commit `bc1c38a`
 > 정리: @devsecops.kr · 139편 · 원문 확인 2027-01-01 KST
 > 1차 출처: Claude Help Center 문서 `19350237` · `19289096` · X `@AnthropicAI` (Rahul Patil, Anthropic 엔지니어링 총괄) 2027-01-01 02:24 UTC
 

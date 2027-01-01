@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Publication info**: Published immediately on 2027-01-01 at 13:xx KST (Instagram and Threads links updated after publishing)
+> **Published immediately on 2027-01-01 at 13:29 KST** (Instagram shared 13:29 · Threads 3 posts 13:32–13:34) — Instagram: <https://www.instagram.com/p/Dho8ixoo93_/> (8-slide carousel, clips on 1/3/5) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/Dho83EJH-Ca) → [2/3](https://www.threads.com/@devsecops.kr/post/Dho8_HtH5VZ) → [3/3](https://www.threads.com/@devsecops.kr/post/Dho9Gjanxn6) (`AI Threads` topic on all three) · GitHub commit `bc1c38a`
 
 > Compiled by @devsecops.kr · Post 139 · Primary sources checked 2027-01-01 KST
 > Primary sources: Claude Help Center articles `19350237` · `19289096` · X `@AnthropicAI` (Rahul Patil, Anthropic's Head of Engineering) 2027-01-01 02:24 UTC
