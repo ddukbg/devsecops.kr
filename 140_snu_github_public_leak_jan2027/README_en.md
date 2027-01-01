@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published in the 2027-01-01 14:00 KST slot** — Instagram: (filled after publishing) · Threads: (filled after publishing) · GitHub commit: (filled after committing)
+> **Published in the 2027-01-01 14:00 KST slot** (Instagram shared 14:37 KST · Threads 3-post thread 14:43–14:49) — Instagram: <https://www.instagram.com/p/DhpEWPaI4kn/> (8-slide carousel, MP4 on 1·3·5) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhpFJPfH3Mf) → [2/3](https://www.threads.com/@devsecops.kr/post/DhpFd_cnwnB) → [3/3](https://www.threads.com/@devsecops.kr/post/DhpFrlEn9XU) (`Cybersecurity` tag on all three) · GitHub commit `2317cc7`
 >
 > Seoul National University College of Liberal Studies official notice 2026-12-31 · The Korea Herald 2026-12-29 · Seoul Shinmun 2027-01-01 · DFIR Wire 2026-12-29
 > Prepared by @devsecops.kr · Post 140 · Sources checked 2027-01-01 KST

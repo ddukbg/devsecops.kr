@@ -1,7 +1,11 @@
 # 140편 GHLEAK — 출처·팩트 대조·미확인 사항
 
 - 제작: 2027-01-01 KST
-- 상태: **2027-01-01 14:00 KST 정규 슬롯 — 발행 진행 중** (인스타그램·Threads·GitHub 링크는 발행 후 이 문서 하단에 기록)
+- 상태: **2027-01-01 14:00 KST 정규 슬롯 발행 완료** (인스타그램 14:37 공유 완료 · Threads 3타래 14:43~14:49 완료 · GitHub `ddukbg/devsecops.kr/140_snu_github_public_leak_jan2027` 커밋 `2317cc7` → 라이브 URL 반영 커밋)
+  - 인스타그램: https://www.instagram.com/p/DhpEWPaI4kn/ (8장 캐러셀, 게시물 221→222, 팔로워 370)
+  - Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhpFJPfH3Mf → 2/3 https://www.threads.com/@devsecops.kr/post/DhpFd_cnwnB → 3/3 https://www.threads.com/@devsecops.kr/post/DhpFrlEn9XU
+  - GitHub: https://github.com/ddukbg/devsecops.kr/tree/main/140_snu_github_public_leak_jan2027
+  - 뉴스픽 파트너스: `partners.newspic.kr/search/searchWord?word=개인정보유출` → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(뉴스픽 문구·Threads 꼬리 답글 없음)
 - 대상 슬롯: 2027-01-01(금) 14:00 KST `📰-오후-데브섹옵스-카드뉴스-제작-발행`
 - 주제: 서울대 학부대학 자유전공학부 학생 1,974명 정보가 GitHub `public` 저장소에 약 23개월 노출
 - 주제 태그(Threads): `Cybersecurity` (1~3타래 모두)
@@ -113,8 +117,8 @@
 - 자체 검수: `qa/qa.md`, `qa/contact_sheet.png`, `qa/phone_all_390.png`, `qa/preview_all.png`, `qa/mp4_frames_140.png`, `qa/metrics_140.json`
 - 점검 스크립트: `github_draft/check_public_repo_pii.sh` — `bash -n` 통과, `--self-test` 6/6
 
-## 5. 발행 기록 (발행 후 갱신)
+## 5. 발행 기록
 
-- 인스타그램: (발행 후)
-- Threads: (발행 후)
-- GitHub: (커밋 후)
+- 인스타그램: https://www.instagram.com/p/DhpEWPaI4kn/ — 2027-01-01 14:37 KST 공유 완료, 8장 캐러셀(1·3·5번 MP4, 2·4·6·7·8번 PNG, 전 슬라이드 원본 4:5), 캡션 485자·<br> 10개(빈 줄 5쌍)·해시태그 5개, 토글 8개 OFF, 게시물 221→222·팔로워 370, 첫 시도 성공
+- Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhpFJPfH3Mf (211자, slide_01.png, Cybersecurity) → 2/3 https://www.threads.com/@devsecops.kr/post/DhpFd_cnwnB (186자, slide_03.png, Cybersecurity) → 3/3 https://www.threads.com/@devsecops.kr/post/DhpFrlEn9XU (311자, slide_08.png, Cybersecurity, 폴더명 안내 + GHLEAK CTA, URL 없음)
+- GitHub: 커밋 `2317cc7` (폴더 19파일 + 루트 README 2종, 국내 보안사고 42→43편) → 라이브 URL 반영 2차 커밋(이 문서·threads.txt·README 2종)

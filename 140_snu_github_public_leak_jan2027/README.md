@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2027-01-01 14:00 KST 슬롯 발행** — Instagram: (발행 후 반영) · Threads: (발행 후 반영) · GitHub 커밋: (커밋 후 반영)
+> **2027-01-01 14:00 KST 슬롯 발행 완료** (인스타그램 14:37 공유 완료 · Threads 3타래 14:43~14:49) — Instagram: <https://www.instagram.com/p/DhpEWPaI4kn/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhpFJPfH3Mf) → [2/3](https://www.threads.com/@devsecops.kr/post/DhpFd_cnwnB) → [3/3](https://www.threads.com/@devsecops.kr/post/DhpFrlEn9XU) (`Cybersecurity` 태그 3곳) · GitHub 커밋 `2317cc7`
 >
 > 서울대학교 학부대학 공식 공지 2026-12-31 · The Korea Herald 2026-12-29 · 서울신문 2027-01-01 · DFIR Wire 2026-12-29
 > 정리: @devsecops.kr · 140편 · 원문 확인 2027-01-01 KST

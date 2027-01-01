@@ -19,3 +19,12 @@
 GitHub 공개 저장소는 링크만 알면 누구나 보고 내려받을 수 있어요. csv·xlsx·sql 덤프를 그대로 커밋하거나 gitignore에 규칙이 빠졌거나, 삭제 없이 private 전환만 해 커밋 이력에 남는 경우가 흔해요.
 
 확인할 건 세 가지예요. 내 public 저장소 목록과 데이터 파일 검색, 커밋 이력 확인, gitignore와 secret·개인정보 스캔 자동화요. 정리본과 점검 스크립트는 프로필 GitHub의 140_snu_github_public_leak_jan2027 폴더에 있어요. 댓글에 GHLEAK 남기시면 DM으로 보내드릴게요.
+
+## 발행 완료 (2027-01-01 14:43~14:49 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/DhpFJPfH3Mf — `slide_01.png` 첨부, `Cybersecurity` 주제 태그, 211자, 유령 게시물 OFF
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhpFd_cnwnB — `slide_03.png` 첨부(1/3 답글), `Cybersecurity` 태그(상속), 186자
+- 3/3 https://www.threads.com/@devsecops.kr/post/DhpFrlEn9XU — `slide_08.png` 첨부(2/3 답글), `Cybersecurity` 태그(상속), 311자, 폴더명 `140_snu_github_public_leak_jan2027` 안내 + GHLEAK CTA, URL 없음이라 자동 미리보기 카드 없음
+- 인스타그램 https://www.instagram.com/p/DhpEWPaI4kn/ (8장 캐러셀, 게시물 221→222, 팔로워 370)
+- 라이브 확인: 1/3 페이지에서 1/3→2/3→3/3 체인·`Cybersecurity` 태그 3곳·이미지 3장(`slide_01`·`slide_03`·`slide_08`) 확인. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(2/3→3/3), `live_threads_3of3.png`(3/3) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`
+- 본문에 .kr URL 삽입하지 않음 — 3/3은 폴더명(140_snu_github_public_leak_jan2027)만 표기.
