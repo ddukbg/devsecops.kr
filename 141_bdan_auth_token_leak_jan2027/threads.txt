@@ -19,3 +19,12 @@
 아직 확인되지 않은 것도 있어요. 운영 DB 직접 접근 정황은 없고, 실제 반출이나 부정거래 피해도 확인된 바 없어요. 124만 명은 전체 누적회원이지 피해 인원이 아니에요.
 
 개발자라면 비밀번호가 바뀔 때 기존 세션과 리프레시 토큰을 서버에서 폐기하고, 액세스 토큰 수명은 짧게 가져가는지 확인해 보세요. 정리본과 점검 스크립트는 프로필 GitHub의 141_bdan_auth_token_leak_jan2027 폴더에 있어요. 댓글에 BDAN 남기시면 DM으로도 보내드릴게요.
+
+## 발행 완료 (2027-01-01 20:07~20:10 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/DhppBLVH-Pw — `slide_01.png` 첨부, `Cybersecurity` 주제 태그, 194자, 유령 게시물 OFF
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhppNR6H28X — `slide_03.png` 첨부(1/3 답글), `Cybersecurity` 태그(상속), 164자
+- 3/3 https://www.threads.com/@devsecops.kr/post/DhppVQyn03r — `slide_08.png` 첨부(2/3 답글), `Cybersecurity` 태그(상속), 267자, 폴더명 `141_bdan_auth_token_leak_jan2027` 안내 + BDAN CTA, URL 없음이라 자동 미리보기 카드 없음
+- 인스타그램 https://www.instagram.com/p/DhpolPqIzvE/ (8장 캐러셀, 게시물 222→223, 팔로워 372)
+- 라이브 확인: 1/3 페이지에서 1/3→2/3→3/3 체인·`Cybersecurity` 태그 3곳·이미지 3장(`slide_01`·`slide_03`·`slide_08`) 확인. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(2/3→3/3), `live_threads_3of3.png`(3/3) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`
+- 본문에 .kr URL·.sh 파일명 삽입하지 않음 — 3/3은 폴더명(141_bdan_auth_token_leak_jan2027)만 표기.

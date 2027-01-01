@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **Published for the 2027-01-01 19:30 KST slot** — Instagram: (added after publish) · Threads: 1/3 → 2/3 → 3/3 (added after publish) · GitHub commit (added after publish)
+> **Published for the 2027-01-01 19:30 KST slot** (Instagram 19:53 KST · Threads 20:07–20:10) — Instagram: <https://www.instagram.com/p/DhpolPqIzvE/> (8-slide carousel, MP4 on 1·3·5) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhppBLVH-Pw) → [2/3](https://www.threads.com/@devsecops.kr/post/DhppNR6H28X) → [3/3](https://www.threads.com/@devsecops.kr/post/DhppVQyn03r) (`Cybersecurity` tag on all three) · GitHub commit `6c8772e`
 >
 > Bdan Gold official notice 2026-12-31 (`b-dan.kr/notice/863`) · Password notice 2027-01-01 (`/notice/865`) · DailySecu exclusive 2027-01-01 13:07 KST · LainyZine 2027-01-01 14:40 KST · TMC Insight 2027-01-01 · CyberSIXT 2027-01-01
 > Curated by @devsecops.kr · Post 141 · Sources checked 2027-01-01 KST

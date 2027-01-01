@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README_en.md)
 
-> **2027-01-01 19:30 KST 슬롯 발행** — Instagram: (발행 후 반영) · Threads: 1/3 → 2/3 → 3/3 (발행 후 반영) · GitHub 커밋 (발행 후 반영)
+> **2027-01-01 19:30 KST 슬롯 발행 완료** (인스타그램 19:53 KST · Threads 3타래 20:07~20:10) — Instagram: <https://www.instagram.com/p/DhpolPqIzvE/> (8장 캐러셀, 1·3·5번 MP4) · Threads: [1/3](https://www.threads.com/@devsecops.kr/post/DhppBLVH-Pw) → [2/3](https://www.threads.com/@devsecops.kr/post/DhppNR6H28X) → [3/3](https://www.threads.com/@devsecops.kr/post/DhppVQyn03r) (`Cybersecurity` 태그 3곳) · GitHub 커밋 `6c8772e`
 >
 > 비단골드 공식 공지 2026-12-31(`b-dan.kr/notice/863`) · 비밀번호 안내 2027-01-01(`/notice/865`) · 데일리시큐 단독 2027-01-01 13:07 · LainyZine 2027-01-01 14:40 · TMC Insight 2027-01-01 · CyberSIXT 2027-01-01
 > 정리: @devsecops.kr · 141편 · 원문 확인 2027-01-01 KST
