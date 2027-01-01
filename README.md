@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 01-01 | [PQC27 — NIST가 P-256·Ed25519 기한을 8년 앞당겼다 + Android 12+ 2027년 1월 X25519MLKEM768 기본화](138_pqc_2027_android_tls_jan2027/README.md) — NIST CSRC(2026-12-30): 384비트 미만 타원곡선(**P-256·Ed25519 포함**) 지금 deprecated, **2027-12-31 이후 금지**(새 서명·키 설정, 이미 보호된 데이터의 서명 검증·키 재계산은 허용), 2028-12-31 이후 RSA·P-384+ deprecated, 2032-12-31 이후 전반 금지 예정 — SP 800-131A·IR 8547 대체, 10월 계획보다 **8년 앞당김**. CISA/USG 5개 기관 성명(DSA·DH 22/23/24·pairing 즉시, P-256·Ed25519 가속). Google Android Developers' Blog(2026-12-29): 2027년 1월부터 **Android 12+ Conscrypt 기본 순서 `X25519, P-256, P-384` → `X25519MLKEM768, P-384, X25519, P-256`**(Google Play 시스템 업데이트), 멀티 패킷 ClientHello·큰 QUIC Initial에서 구형 LB·방화벽·봇/DoS 장비 주의, 2027년 3월 Chrome 전환(3/15) 직후 P-256 공개 CA 루트·중간 신뢰 중단(리프 허용). 미국 기관 지침이라 일괄 법 아님. 터미널 Diff·코드 포커스형 8장 + 5초 무음 모션 3개(1·3·5번), 읽기 전용 `check_pqc_readiness.sh`(`--self-test` 39/39) | `PQC27` | [KR](138_pqc_2027_android_tls_jan2027/README.md) · [EN](138_pqc_2027_android_tls_jan2027/README_en.md) |
 | 01-01 | [미국 캘리포니아 AB 1609 — '사람 상담원 연결' 법 (2027-01-01 시행)](137_ab1609_human_cs_jan2027/README.md) — 캘리포니아 상업·직업법 §§ 22625–22628 (Stats. 2026, Ch. 733, 2026-09-28 승인, **2027-01-01 시행**). 미국 전역 연매출 **$500M 초과** + 캘리포니아 거주 고객(계정 주소) 대상. **AI 챗봇 금지법이 아니다** — 챗봇이면 AI라고 밝히고(§ 22626), 정규 업무시간 '상담원 연결' 요청에 **15분 내 연결 또는 1영업일 내 콜백 예약**을 성실히 노력(§ 22627(b)), 연결 후 1회 15분·누적 1시간 대기 상한(§ 22627(c)). 공공 검사만 집행, 첫 위반 최대 **$5,000**·이후 위반마다 최대 **$10,000**(§ 22628), 개인 소송권 없음. 이메일·웹 문의 폼·음성사서함·비상 상황·병원·CPUC·FCRA 등 예외. AI 챗 UI 목업형 8장 + 5초 무음 모션 3개(1·3·5번) | `AB1609` | [KR](137_ab1609_human_cs_jan2027/README.md) · [EN](137_ab1609_human_cs_jan2027/README_en.md) |
 | 12-31 | [12월 마지막 날 국내 보안 사고 3건 — KFC코리아·소노인터내셔널·연세대 (2026-12-31)](136_domestic_breach_3pack_dec2026/README.md) — KFC코리아: 12.26~28 외부인이 계정정보로 사내 그룹웨어에 무단 접속, 임직원 주민등록번호 일부·급여·계좌번호·협력사 연락처까지(규모 미공개). 소노인터내셔널: 해킹이 아닌 내부 권한 설정 오류로 이름·입퇴실일·차량번호 일부 등 외부 조회 가능(인증정보 미유출·규모 미공개). 연세대: 두 달 만에 대표 홈페이지·연세포털 재침해(12.24 10:51~13:06), 주민등록번호·계좌번호 포함 11개 항목 유출(규모 미공개), 1.1 00:00~1.4 08:00 일부 시스템 선제 중단. 세 건 모두 원인은 계정·권한, 2차 피해는 사칭 연락. 오늘 점검 3: 문자 링크 금지·공식 주소 직접 입력 / 주민번호 유출 시 명의도용 조회 / 담당자는 외부 접근 차단·퇴사자 계정 정리·관리자 MFA. 일본 KFC·옵소프트 연관성 미확인 | `DEC31` | [KR](136_domestic_breach_3pack_dec2026/README.md) · [EN](136_domestic_breach_3pack_dec2026/README_en.md) |
 | 12-31 | [2026 개인정보 유출 3.4배 폭증 & 위탁사·클라우드 연쇄 피해 결산 (2026-12-31)](133_vendor_chain_breach_2026/README.md) — 개인정보보호위원회 12.30: 2026년 1~11월 개인정보 유출 신고 **1,508건** — 2025년 연간 447건의 **3.4배**. NHN클라우드→NHN페이코 개인 회원 약 570만·가맹점 회원 약 36만 명, LG CNS→투썸플레이스 등 임직원 주민번호·급여·근태(인원 비공개), 네이버클라우드 공공 고객사 200여 곳 관리자 계정, 카카오클라우드 관리자 계정 탈취 정황, 한국신용카드결제 스마트RPA→신한카드·케이뱅크 카드번호. 네오위즈 피망 5만 6,926명(접근키 차단 18일 뒤 공지), 티빙 과태료 1,125만 원, 법무부 39만 8천 건→2027~2029 320억 원 통합 플랫폼. 정부: 보안 특화 AI 6개월 단축(2027.01 중간 버전)·33개 기관·오픈웨이트, 전담인력 430→832명. 공통점은 관리자 계정·접근키. 점검 3: 연동 키·MFA 전수 확인 / CI·DI 취급자 최소화·72시간 통지 / 이상탐지·로그 90일 이상 | `VENDOR26` | [KR](133_vendor_chain_breach_2026/README.md) · [EN](133_vendor_chain_breach_2026/README_en.md) |
@@ -173,7 +174,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 42편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 27편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 24편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 37편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 38편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -366,6 +367,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| PQC27 — NIST P-256·Ed25519 기한 8년 앞당김 + Android 12+ X25519MLKEM768 기본화 (2027년 1월) | 384비트 미만 곡선 P-256·Ed25519는 지금 deprecated, 2027-12-31 이후 새 서명·키 교환 금지(기존 서명 검증·키 재계산은 허용), 2028-12-31 이후 RSA·P-384+ deprecated, 2032-12-31 이후 전반 금지 예정. Android 12+ Conscrypt 기본 순서가 2027년 1월 `X25519MLKEM768, P-384, X25519, P-256`으로(Google Play 시스템 업데이트), 2027년 3월 Chrome 전환 뒤 P-256 공개 CA 루트·중간 신뢰 중단(리프 허용). 멀티 패킷 ClientHello·구형 LB·방화벽·봇/DoS 장비·하드코딩 핀 확인. `check_pqc_readiness.sh`(`--self-test` 39/39) | `PQC27` | [KR](138_pqc_2027_android_tls_jan2027/README.md) · [EN](138_pqc_2027_android_tls_jan2027/README_en.md) |
 | MORRIS — 모리스 웜 원본 소스, 38년 만에 발굴 (1988 → 2026) | 38년간 교과서가 본 건 Purdue 디컴파일본 하나뿐(`crypt()`·함수 2개 비움, 내장 비밀번호 432개 중 11개 누락). 1988년 관계자 30여 명 → 재판 기록 테이프 2개에서 **약 300개 파일·백업 6개 버전**(1988-10-15~11-02)을 받아 Internet Archive에 공개. "1/7 버그"는 틀렸고(6만 호스트를 0/7로 고쳐도 마비) 진짜 원인은 죽기로 표시된 웜이 **약 23분**(15.5분+2~7분) 더 공격한 것. 오늘의 대응은 graceful shutdown·retry storm·백업 복원·기본 비밀번호 → `retry-storm-checklist.md` | `MORRIS` | [KR](131_morris_worm_38yr_dec2026/README.md) · [EN](131_morris_worm_38yr_dec2026/README_en.md) |
 | "채팅창 나온 AI" 2026년 12월 빅3 — Antigravity Mobile · Voyager/GPT-Ada · Claude Conjectures (2026-12-17~21) | 폰에서 에이전트 승인(Antigravity Mobile: Enterprise 미지원·EEA/영국/스위스 제외·생체인증 기본 ON), 초청 전용 칩 설계 모델(Voyager·GPT-Ada: Plus/Pro/Business 불포함·RISC-V 90%·5.0배), 실험 전 유전체 가설 수백 건과 최대 $1억 그랜트(Claude Conjectures) — 실무·보안·검증 체크리스트 포함 | `AIBIG3` | [KR](111_ai_beyond_chat_big3_dec2026/README.md) · [EN](111_ai_beyond_chat_big3_dec2026/README_en.md) |
 | GPT-6.3 Astra 실전 사용 사례·공식 데모 5종 (2026-12-11) | 테니스 랠리 소리로 3D 궤적(타격 18·바운스 17), 3D→2D 기술 도면, 8층 PCB, 플렉시블 회로 CAD, 60초 런칭 영상 — 재현 프롬프트 4종과 가드레일 점검(`--self-test` 34/34). 토큰 44.6k→83.5k, 경고 미준수 29.3%, 사이버 Critical | `ASTRAUSE` | [KR](83_gpt63_astra_use_cases_dec2026/README.md) · [EN](83_gpt63_astra_use_cases_dec2026/README_en.md) |
@@ -404,6 +406,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# PQC27 — NIST P-256·Ed25519 기한 8년 앞당김 + Android 12+ X25519MLKEM768 기본화 (2027-01-01) — 호스트 TLS 1.3 협상 그룹(X25519MLKEM768)과 제시된 체인의 P-256 여부를 읽기만 하는 점검, --path로 Android 저장소의 핀·커스텀 TLS·OkHttp 버전 문자열 스캔 (읽기 전용)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/138_pqc_2027_android_tls_jan2027/check_pqc_readiness.sh
+bash check_pqc_readiness.sh --self-test      # 자체 점검 39건
+bash check_pqc_readiness.sh example.com www.example.com
+bash check_pqc_readiness.sh --path ./android-app --json
+```
 
 ```bash
 # K-클라우드 3사 연쇄 침해 · 카카오클라우드 관리자 계정 탈취 (2026-12-28) — 장기 클라우드 인증키(AccessKey·SecretKey·API 키 등)가 로컬 파일·환경변수·git에 남아 있는지, 권한이 600보다 넓은 자격증명 파일·오래된 키(기본 90일)·kubeconfig 평문 토큰까지 점검 (읽기 전용 · 값 마스킹)
