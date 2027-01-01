@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 01-02 | [ChatGPT·Codex 데스크톱, 학습·분석 스위치를 다 꺼도 미커밋 Git diff를 전송](142_codex_diff_leak_jan2027/README.md) — mooth.ai 실측(2026-12-31)·openai/codex 이슈 #71902: ChatGPT·Codex 데스크톱 `26.1218.102019`이 계정 모델 학습 OFF + `[analytics] enabled = false` 상태에서도 로컬 Git 저장소 안 대화 한 번("hi")에 미커밋 변경과 `.gitignore` 밖 미추적 파일을 평문 Git diff로 **최대 1 MiB** `codex_turn_diff_event`에 실어 전송(HTTP 200). Rust 엔진은 옵트아웃을 지켰고 Electron 화면 쪽 별도 경로가 `is_zdr === false`만 확인. OpenAI(2026-12-31): 6월 버그, 기능 비활성화·서버 측 폐기 배포. HTTP 200은 요청 수락까지만 증명·보관/학습 재사용은 미확인. 민감한 저장소는 단독 `codex` CLI·API 키 모드, `.gitignore`·`~/.codex/turn-diff-snapshots/` 점검, 읽기 전용 `check_codex_privacy.sh`(`--self-test` 13/13). 다크 에디토리얼 증거 보드 8장 + 5초 무음 모션 3개(1·3·5번) | `CODEX` | [KR](142_codex_diff_leak_jan2027/README.md) · [EN](142_codex_diff_leak_jan2027/README_en.md) |
 | 01-01 | [비단(Bdan) 해킹 정황 — 로그인 인증 토큰까지 유출 가능 항목에 포함](141_bdan_auth_token_leak_jan2027/README.md) — 비단골드 공지(2026-12-31): 외부 불법 접근으로 일부 고객 개인정보 유출 가능성, 12-28 발생 추정·같은 날 인지, 운영 DB 직접 접근 정황 없음, KISA·경찰 신고. 유출 가능 8개 항목에 로그인 상태를 유지하는 인증 토큰 포함 — 비밀번호를 바꿔도 서버가 토큰을 폐기하지 않으면 다른 사본이 통할 수 있음(OWASP 세션 관리). 124만 명·2조 원은 전체 누적회원·플랫폼 실적(2026-09-30 기준)이며 피해 규모 아님, 지갑 비밀번호·생체인증 분리로 과장 금지. 이용자 4단계 + 서버 체크 3 + 읽기 전용 `check_session_token_hygiene.sh`(`--self-test` 8/8). 오브 미니멀 지그재그 8장 + 5초 무음 모션 3개(1·3·5번) | `BDAN` | [KR](141_bdan_auth_token_leak_jan2027/README.md) · [EN](141_bdan_auth_token_leak_jan2027/README_en.md) |
 | 01-01 | [서울대 자유전공학부 1,974명 정보, GitHub 공개 저장소에 약 23개월 노출 — 학생이 두 번 발견](140_snu_github_public_leak_jan2027/README.md) — 서울대 학부대학 12-31 공지: 성명·학번·전공 선택·취소 내역·학적 변동(휴학 사유 포함), 2025-01-24~2026-12-17(약 23개월), 전 학사지도교수가 웹 프로그램을 만들다 공개 저장소에 게시. 3월에도 같은 교수 다른 저장소에서 졸업생 1,200여 명 추정 자료가 학생 제보로 발견돼 비공개 전환만·학생회 미통보, 12-17 재학생이 또 발견. 중복·제3자 다운로드 미확인, 개인정보위 12-29 신고 접수 없음(1,000명 이상·민감·고유식별·해킹은 신고 대상, 72시간 통지·신고). 공개 저장소는 링크만 알면 누구나 내려받음 — 30초 점검 3단계와 읽기 전용 `check_public_repo_pii.sh`(`--self-test` 6/6). 12-30 구글 메일 유출은 별개 사건. 키노트 빅 넘버형 8장 + 5초 무음 모션 3개(1·3·5번) | `GHLEAK` | [KR](140_snu_github_public_leak_jan2027/README.md) · [EN](140_snu_github_public_leak_jan2027/README_en.md) |
 | 01-01 | [앤트로픽이 2년 6개월간 내 채팅 제목을 넘겼어요 — Claude 채팅 제목·위치정보가 Sift로 간 사건 (2024.06~2026.12)](139_claude_sift_leak_jan2027/README.md) — 앤트로픽 공식 문서(19350237, 2027-01-01): **채팅·프로젝트·아티팩트 제목**을 가짜 계정·부정 탐지 벤더 **Sift**로 전송. 기간 **2024-06~2026-12(2년 6개월)**, 대상 **Claude 웹·Desktop 전 요금제**. 함께 나간 것: 페이지 주소(미리 채워진 프롬프트 링크·Console 검색어·사용 필터·공유 Playground 링크의 프롬프트 시작부분)와 일부 모바일 위치(2025-09~2026-07 출시 앱, 위치 권한 시). **대화 전문·API 요청/응답은 안 감**. 제목은 프롬프트 원문을 그대로 인용하거나 사용자가 직접 수정 가능. 제외: API·Bedrock·Vertex AI·Foundry·Claude Code CLI·Desktop 3P·Government. 같은 날 11:24 KST Rahul Patil 사과문·4가지 약속. 지금 할 일: 앱 **1.260709 이상** 업데이트, 웹·Desktop 탭 새로고침·Desktop 재시작, 제목·공유 링크 점검. 풀블리드 헤드라인·속보형 8장 + 5초 무음 모션 3개(1·3·5번) | `SIFT` | [KR](139_claude_sift_leak_jan2027/README.md) · [EN](139_claude_sift_leak_jan2027/README_en.md) |
@@ -177,7 +178,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 44편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 27편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 24편
-- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 39편
+- [🤖 AI 보안 · 실무 가이드](#ai-guide) — 40편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
 <a id="kr-breach" name="kr-breach"></a>
@@ -333,6 +334,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| ChatGPT·Codex 데스크톱, 학습·분석 스위치를 다 꺼도 미커밋 Git diff를 전송 (2026-12-31 실측) | 계정 모델 학습 OFF + `[analytics] enabled = false`인데도 로컬 Git 저장소 대화 한 번에 미커밋 변경·`.gitignore` 밖 미추적 파일을 평문 Git diff로 **최대 1 MiB** `codex_turn_diff_event`에 실어 `chatgpt.com/backend-api/wham/analytics-events/events`로 전송(HTTP 200). Rust 엔진은 옵트아웃을 지켰고 **Electron 화면 쪽 별도 경로**가 `is_zdr === false`만 확인. OpenAI: 6월 버그, 기능 비활성화·서버 측 폐기 배포. **HTTP 200은 수락까지만 증명**·보관/학습 재사용은 미확인. 민감한 저장소는 단독 `codex` CLI·API 키 모드, `.gitignore`·`~/.codex/turn-diff-snapshots/checkpoints/` 점검, 읽기 전용 `check_codex_privacy.sh`(`--self-test` 13/13) | `CODEX` | [KR](142_codex_diff_leak_jan2027/README.md) · [EN](142_codex_diff_leak_jan2027/README_en.md) |
 | 앤트로픽이 2년 6개월간 내 채팅 제목을 넘겼어요 — Claude 채팅 제목·위치정보가 Sift로 간 사건 (2024-06~2026-12) | **채팅·프로젝트·아티팩트 제목**이 가짜 계정·부정 탐지 벤더 **Sift**로 전송(공식 문서 19350237, 2027-01-01). 기간 **2024-06~2026-12(2년 6개월)**, **Claude 웹·Desktop 전 요금제**. 페이지 주소(프리필 프롬프트 링크·Console 검색어·공유 Playground 링크)와 일부 모바일 위치(2025-09~2026-07 출시 앱)도 함께 감. **대화 전문·API 요청/응답은 안 감**. 제목은 프롬프트 원문 인용·사용자 수정 가능. 제외: API·Bedrock·Vertex AI·Foundry·CLI·Desktop 3P·Government. 11:24 KST Rahul Patil 사과·4가지 약속. 지금: 앱 **1.260709 이상** 업데이트·탭 새로고침·Desktop 재시작·제목·공유 링크 점검 | `SIFT` | [KR](139_claude_sift_leak_jan2027/README.md) · [EN](139_claude_sift_leak_jan2027/README_en.md) |
 | 미국 캘리포니아 AB 1609 — '사람 상담원 연결' 법 (2027-01-01 시행) | 연매출 **$500M 초과** 대기업이 캘리포니아 고객(계정 주소)에게 서비스할 때 — 챗봇이면 AI 고지(§ 22626), 정규 업무시간 '상담원 연결' 요청에 **15분 내 연결 또는 1영업일 내 콜백 예약** 성실 노력(§ 22627(b)), 연결 후 1회 15분·누적 1시간 대기 상한(§ 22627(c)). 집행은 공공 검사만, 첫 위반 최대 **$5,000**·이후 최대 **$10,000**(§ 22628), 개인 소송권 없음. **AI 챗봇 금지법 아님** | `AB1609` | [KR](137_ab1609_human_cs_jan2027/README.md) · [EN](137_ab1609_human_cs_jan2027/README_en.md) |
 | PlayStation, 9월에 AI 학습 약관 넣고 12월 26일에야 알렸다 — 거부 버튼은 없다 (2026-12-29 보도) | 2026-09-29 효력 개정에 "AI·머신러닝 모델을 개발·학습" 문구 추가 → 크리스마스 지난 **12-26** 메일에 "No action is needed from you…"(88일 뒤). 옵트아웃 없음, 학습 대상 데이터·실제 학습 여부 미공개, 소니 무응답. 완화 설정 3(기기 데이터 Limited Data·맞춤형 광고 끄기·음성 녹취 수집 거부)만 가능, AI 학습 차단 여부 미확인. 체크리스트 `ai-privacy-optout-checklist.md` | `PSAI` | [KR](132_playstation_ai_policy_dec2026/README.md) · [EN](132_playstation_ai_policy_dec2026/README_en.md) |
@@ -412,6 +414,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# CODEX — ChatGPT·Codex 데스크톱이 학습·분석 OFF에도 미커밋 Git diff를 보냄 (2026-12-31) — .gitignore 밖 위험 파일(.env*·*.pem·*.key·*secret* 등), 미커밋 변경, ~/.codex/config.toml [analytics], 7일 turn-diff-snapshots, 앱 번들·확장의 codex_turn_diff_event 문자열 점검 (읽기 전용 · 네트워크 없음 · 파일 수정 없음)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/142_codex_diff_leak_jan2027/check_codex_privacy.sh
+bash check_codex_privacy.sh --self-test      # 자체 점검 13건
+bash check_codex_privacy.sh                  # 현재 저장소 + ~/.codex
+bash check_codex_privacy.sh --root ./my-app --json
+```
 
 ```bash
 # PQC27 — NIST P-256·Ed25519 기한 8년 앞당김 + Android 12+ X25519MLKEM768 기본화 (2027-01-01) — 호스트 TLS 1.3 협상 그룹(X25519MLKEM768)과 제시된 체인의 P-256 여부를 읽기만 하는 점검, --path로 Android 저장소의 핀·커스텀 TLS·OkHttp 버전 문자열 스캔 (읽기 전용)

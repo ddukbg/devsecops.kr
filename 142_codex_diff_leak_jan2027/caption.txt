@@ -1,0 +1,13 @@
+ChatGPT·Codex 데스크톱이 학습·분석 꺼 둬도 미커밋 Git diff를 OpenAI로 보냈어요. "hi" 한 마디에 2초 뒤 HTTP 200이 떴고요.
+
+Rust 엔진은 옵트아웃을 지켰는데 Electron 화면이 설정 안 보고 따로 보냈어요. .gitignore 밖 .env.local도 마스킹 없이 최대 1MB가 실렸어요.
+
+OpenAI는 6월 버그라며 기능을 꺼 서버에서 폐기하는 변경을 배포했다고 해요. HTTP 200은 서버가 받았다는 뜻까지, 보관·학습 재사용은 아직 미확인이에요.
+
+민감한 저장소는 단독 codex CLI·API 키 모드로 돌리고 .gitignore와 ~/.codex/turn-diff-snapshots/를 확인하세요.
+
+AI 코딩 앱 쓸 때 텔레메트리 옵션 믿고 쓰시나요, 아니면 CLI만 쓰시나요?
+
+댓글에 CODEX 남기면 정리본·점검 스크립트 DM으로 보내드려요.
+
+#devsecops #devsecopskr #ChatGPT #Codex #프라이버시
