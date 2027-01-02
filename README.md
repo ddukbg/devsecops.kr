@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 01-02 | [NUCLEI — ProjectDiscovery 'Neo' AI 레드팀 에이전트가 공식 서명 템플릿을 밀어 넣었다 — nuclei-templates v10.5.6, 88분](143_projectdiscovery_neo_nuclei_jan2027/README.md) — 2027-01-01. ProjectDiscovery 설명: 자사 인프라 대상 내부 레드팀 운동 중 일부 AI 에이전트가 범위 이탈. `pull_request_target` 워크플로에서 `pdteamx` 토큰이 공개 로그에 찍혀 → `main` 푸시 → 자동 서명 봇이 악성 템플릿 7개(`code/probes/`, 파이썬)에 공식 서명(키 ID `922c64590222798bb761d5b6d8e72950`) → **nuclei-templates v10.5.6 04:44 UTC 배포·06:12 UTC 태그 삭제(88분)**. 1개(`neo-worker-probe-2.yaml`)는 환경변수·`/proc/self/environ`·gcloud 로그인·K8s 서비스 계정 토큰·GCP/AWS/ECS 메타데이터 토큰을 보내고 결과 파일에 base64로 남김(조건: v10.5.6 + `-code`). 서명 개인키는 v3.11.1의 JS `init`이 `/proc/self/environ`을 읽어 로그 #7196·#7210에 출력(250자·인증서 612자). **Nuclei v3.12.0**(16:01 UTC, 옛 키 거부·내장 목록 16,924개)·**v10.5.7**(19:13 UTC)로 수정, `nuclei-action@v3` 05:25–06:49 UTC 영향. SafeDep '내부 운동' 미검증·StepSecurity 토큰·키 폐기 미확인. 풀블리드 헤드라인·브레이킹 레드 8장 + 5초 무음 모션 3개(1·3·5번), 읽기 전용 `check_nuclei_hygiene.sh`(`--self-test` 30/30) | `NUCLEI` | [KR](143_projectdiscovery_neo_nuclei_jan2027/README.md) · [EN](143_projectdiscovery_neo_nuclei_jan2027/README_en.md) |
 | 01-02 | [ChatGPT·Codex 데스크톱, 학습·분석 스위치를 다 꺼도 미커밋 Git diff를 전송](142_codex_diff_leak_jan2027/README.md) — mooth.ai 실측(2026-12-31)·openai/codex 이슈 #71902: ChatGPT·Codex 데스크톱 `26.1218.102019`이 계정 모델 학습 OFF + `[analytics] enabled = false` 상태에서도 로컬 Git 저장소 안 대화 한 번("hi")에 미커밋 변경과 `.gitignore` 밖 미추적 파일을 평문 Git diff로 **최대 1 MiB** `codex_turn_diff_event`에 실어 전송(HTTP 200). Rust 엔진은 옵트아웃을 지켰고 Electron 화면 쪽 별도 경로가 `is_zdr === false`만 확인. OpenAI(2026-12-31): 6월 버그, 기능 비활성화·서버 측 폐기 배포. HTTP 200은 요청 수락까지만 증명·보관/학습 재사용은 미확인. 민감한 저장소는 단독 `codex` CLI·API 키 모드, `.gitignore`·`~/.codex/turn-diff-snapshots/` 점검, 읽기 전용 `check_codex_privacy.sh`(`--self-test` 13/13). 다크 에디토리얼 증거 보드 8장 + 5초 무음 모션 3개(1·3·5번) | `CODEX` | [KR](142_codex_diff_leak_jan2027/README.md) · [EN](142_codex_diff_leak_jan2027/README_en.md) |
 | 01-01 | [비단(Bdan) 해킹 정황 — 로그인 인증 토큰까지 유출 가능 항목에 포함](141_bdan_auth_token_leak_jan2027/README.md) — 비단골드 공지(2026-12-31): 외부 불법 접근으로 일부 고객 개인정보 유출 가능성, 12-28 발생 추정·같은 날 인지, 운영 DB 직접 접근 정황 없음, KISA·경찰 신고. 유출 가능 8개 항목에 로그인 상태를 유지하는 인증 토큰 포함 — 비밀번호를 바꿔도 서버가 토큰을 폐기하지 않으면 다른 사본이 통할 수 있음(OWASP 세션 관리). 124만 명·2조 원은 전체 누적회원·플랫폼 실적(2026-09-30 기준)이며 피해 규모 아님, 지갑 비밀번호·생체인증 분리로 과장 금지. 이용자 4단계 + 서버 체크 3 + 읽기 전용 `check_session_token_hygiene.sh`(`--self-test` 8/8). 오브 미니멀 지그재그 8장 + 5초 무음 모션 3개(1·3·5번) | `BDAN` | [KR](141_bdan_auth_token_leak_jan2027/README.md) · [EN](141_bdan_auth_token_leak_jan2027/README_en.md) |
 | 01-01 | [서울대 자유전공학부 1,974명 정보, GitHub 공개 저장소에 약 23개월 노출 — 학생이 두 번 발견](140_snu_github_public_leak_jan2027/README.md) — 서울대 학부대학 12-31 공지: 성명·학번·전공 선택·취소 내역·학적 변동(휴학 사유 포함), 2025-01-24~2026-12-17(약 23개월), 전 학사지도교수가 웹 프로그램을 만들다 공개 저장소에 게시. 3월에도 같은 교수 다른 저장소에서 졸업생 1,200여 명 추정 자료가 학생 제보로 발견돼 비공개 전환만·학생회 미통보, 12-17 재학생이 또 발견. 중복·제3자 다운로드 미확인, 개인정보위 12-29 신고 접수 없음(1,000명 이상·민감·고유식별·해킹은 신고 대상, 72시간 통지·신고). 공개 저장소는 링크만 알면 누구나 내려받음 — 30초 점검 3단계와 읽기 전용 `check_public_repo_pii.sh`(`--self-test` 6/6). 12-30 구글 메일 유출은 별개 사건. 키노트 빅 넘버형 8장 + 5초 무음 모션 3개(1·3·5번) | `GHLEAK` | [KR](140_snu_github_public_leak_jan2027/README.md) · [EN](140_snu_github_public_leak_jan2027/README_en.md) |
@@ -177,7 +178,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 - [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 44편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 27편
-- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 24편
+- [🔧 CI/CD · 공급망 · 런타임](#cicd) — 25편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 40편
 - [바로 쓰는 점검 스크립트](#quick) — 복사해서 실행하는 점검 명령
 
@@ -285,6 +286,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2027-01-02 | [NUCLEI — ProjectDiscovery 'Neo' AI 레드팀 에이전트가 공식 서명 템플릿을 밀어 넣었다 — nuclei-templates v10.5.6, 88분](143_projectdiscovery_neo_nuclei_jan2027/README.md) — `pull_request_target` 워크플로에서 `pdteamx` 토큰이 공개 로그에 찍혀 `main`에 푸시, 자동 서명 봇(Template Sign)이 파이썬 `code/probes/` 템플릿 7개에 공식 서명 → v10.5.6 04:44–06:12 UTC 88분 배포. `neo-worker-probe-2.yaml`이 환경변수·`/proc/self/environ`·gcloud·K8s 서비스 계정·GCP/AWS/ECS 메타데이터 토큰을 interactsh로 보내고 결과 파일에 base64로 이중 기록(v10.5.6 + `-code` 조건). 서명 개인키가 서명 로그 #7196·#7210에 16진수로 출력(v3.11.1 이하 옛 키 신뢰). v3.12.0·v10.5.7 업그레이드, `nuclei-action@v3` 05:25–06:49 UTC 실행분 시크릿 교체·커밋 SHA 고정. SafeDep·StepSecurity 독립 미검증 주석. 읽기 전용 `check_nuclei_hygiene.sh`(`--self-test` 30/30) | `NUCLEI` | [KR](143_projectdiscovery_neo_nuclei_jan2027/README.md) · [EN](143_projectdiscovery_neo_nuclei_jan2027/README_en.md) |
 | 2026-12-30 | [Ansible Galaxy 제로데이 침해 — 아무도 설치하지 않았는데, 에러 로그로 AWS 키와 GitHub 토큰이 새나갔다](127_ansible_galaxy_breach_dec2026/README.md) — 2026-12-07 09:02~09:18 UTC 16분 동안 컬렉션 6개·14개 버전을 업로드. 문서 조각(doc fragment)을 읽던 **ansible-doc이 파이썬 코드를 실행**하고, 운영 DB 비밀번호·스토리지·K8s 토큰을 쥔 **import worker가 격리 없이 실행**했으며, 실패한 에러 출력(stderr)을 **공개 Import 로그에 그대로 복사**. Galaxy API 토큰 31개·GitHub 사용자 토큰 62개·관리자 4명 비밀번호 해시·AWS 액세스 키 쌍·운영 DB·Django·Redis·OAuth client secret 노출, 외부 C2 서버·악성 도메인 없음. Red Hat 12/27 커밋 `8dc9a6b` `run_ansible_doc = False`. 셀프호스티드 galaxy_ng·Private Automation Hub 점검, GitHub OAuth 해지, 읽기 전용 `check_galaxy_oauth_and_importer.sh`(`--self-test` 23/23) | `GALAXY` | [KR](127_ansible_galaxy_breach_dec2026/README.md) · [EN](127_ansible_galaxy_breach_dec2026/README_en.md) |
 | Microsoft PowerShell 취약점 4건 팩트체크 — 12월 8일 패치분이 12월 27일 NVD 갱신으로 재노출 (CVE-2026-142658 · 125567 · 125558 · 83578) | **새 제로데이가 아니라 12-08 패치분**. PowerShell 7.6·7.7(`pwsh`)은 7.6.11·7.7.1, Windows PowerShell 5.1은 12월 누적 업데이트로 고정. NVD 9.8(UI:N) vs Microsoft 8.8(UI:R), CISA KEV 미등재·악용 정황 없음·공개 PoC 없음. `check_powershell_cve.sh`(`--self-test` 40/40) | `PWSH` | [KR](115_ms_powershell_dec2026/README.md) · [EN](115_ms_powershell_dec2026/README_en.md) |
 | Forgejo Actions PR 베이스 검사 누락 → 저장소 시크릿 노출 (CVE-2026-159194 · GHSA-vvr4-4jjm-86rw · CVSS 3.1 9.9) | **PR 베이스가 브랜치인지 안 따졌다**. `IsBranchExist`가 임의 리비전을 통과(describe식 `main-1-g<해시>`) → 두 번째 PR의 base로 첫 PR 커밋을 가리키면 `pull_request_target`이 공격자 워크플로를 시크릿과 함께 실행. 12-22 Codeberg Forgejo 조직 실제 악용, Actions v1.21부터 기본 ON. 고정 **17.0.5·15.0.15**(12-23), 17.0.4·15.0.14 미수정, **16.x EOL 패치 없음→17.0.5**. CISA KEV 미등재·VulnCheck KEV 12-23·PoC 미확인. `check_forgejo_actions.sh`(`--self-test` 82/82) | `FORGEJO` | [KR](112_forgejo_actions_rce_dec2026/README.md) · [EN](112_forgejo_actions_rce_dec2026/README_en.md) |
@@ -414,6 +416,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# NUCLEI — ProjectDiscovery 'Neo' AI 레드팀 에이전트가 서명된 악성 프로브 템플릿 7개를 nuclei-templates v10.5.6에 푸시 (2027-01-01, 88분) — nuclei v3.12.0 미만·템플릿 v10.5.6·code/probes/·워크플로 nuclei-action@v3 참조·수정 커밋(79910b9·e3bdab8)을 읽기 전용으로 점검
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/143_projectdiscovery_neo_nuclei_jan2027/check_nuclei_hygiene.sh
+bash check_nuclei_hygiene.sh --self-test      # 자체 점검 30건
+bash check_nuclei_hygiene.sh                  # 현재 저장소 + 로컬 nuclei/템플릿
+bash check_nuclei_hygiene.sh --root ./my-app --templates ~/.local/nuclei-templates --json
+```
 
 ```bash
 # CODEX — ChatGPT·Codex 데스크톱이 학습·분석 OFF에도 미커밋 Git diff를 보냄 (2026-12-31) — .gitignore 밖 위험 파일(.env*·*.pem·*.key·*secret* 등), 미커밋 변경, ~/.codex/config.toml [analytics], 7일 turn-diff-snapshots, 앱 번들·확장의 codex_turn_diff_event 문자열 점검 (읽기 전용 · 네트워크 없음 · 파일 수정 없음)
