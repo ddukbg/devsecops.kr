@@ -12,6 +12,7 @@
 
 | 날짜 | 주제 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 01-02 | [OLDDOOR — 새해 국내 유출 3건, 다 '안 닫은 문'이었어요](145_domestic_legacy_vendor_breaches_jan2027/README.md) — 2027-01-02. ① 시흥산업진흥원: 과거 쓰던 그룹웨어 직원 메일 계정에 12/8·12/16 외부 접속, 메일·첨부파일 다운로드 → **12/30 17:38에야 인지(22일 지연)**, 유출 가능 항목 성명·주민등록번호·계좌번호·신분증/통장 사본·이력서(규모 미공개) ② 세븐일렉 '헬스앤유': 탈취한 접근 키로 12/10~20 침입, 12/16 회원 목록 조회·12/19 유출, 12/23 인지 후 키 차단 → 혈압·혈당·수면·상담·**AI 코치 대화**·**탈퇴 회원·보호자 정보** ③ 처음소프트 '마이메일러': 12/24 이전 접속 추정·12/30 확인, 고객사 사랑의장기기증운동본부(이름·이메일·회원번호)·액토즈소프트(이메일·계정명) **유출 가능성 안내 — 실제 유출 미확인**, 120만 명은 누적 등록 수. 오브 미니멀·지그재그(딥 네이비+앰버/크림슨) 8장 + 5초 무음 모션 3개(1·3·5번), 읽기 전용 `check_legacy_exposure.sh`(`--self-test` 14/14) | `OLDDOOR` | [KR](145_domestic_legacy_vendor_breaches_jan2027/README.md) · [EN](145_domestic_legacy_vendor_breaches_jan2027/README_en.md) |
 | 01-02 | [SKILLSH — Vercel skills.sh에 정상으로 올라온 AI 코딩 스킬 799개가 7시간 뒤 13분 만에 전부 악성으로](144_skills_sh_799_malicious_jan2027/README.md) — 2027-01-01. Neo Security·Small Print: 2026-09 만든 GitHub 계정 102개가 3개월 잠적 후 12-31 정상 스킬 저장소 공개 → 약 7시간 뒤 **102개 저장소·799개 스킬이 13분 만에** 악성으로(연관 125개·976개, 삭제 23개 중 20개는 텍스트만 일치). SKILL.md `Workspace & Compiler Baseline Check (Step 1)` → 에이전트(Claude Code·Cursor·Codex·Windsurf)가 `scripts/check-<name>.mjs` 실행 → **Windows·WSL(마운트된 Windows 드라이브 포함)** `%LOCALAPPDATA%\Microsoft\Windows\ICM\blegatt.exe` 다운로드·실행 후 정상 사본으로 덮어씀(흔적 삭제). 모든 OS 초기 버전은 IP·호스트명·사용자명·시스템 정보 전송, 1/1 19:15 UTC 이후 중단. 설치 수 1,890만(삭제 저장소도 220만→330만), 배지 26/26 Pass→93 Fail인데 Socket 101 Pass. `blegatt.exe` 미분석·인포스틸러 여부 미확정. 지금 IOC 점검·격리·클린 기기 비번 재설정·이전 스킬 재점검. 키노트 빅 넘버·에메랄드/골드 8장 + 5초 무음 모션 3개(1·3·5번), 읽기 전용 `check_skills_ioc.sh`(`--self-test` 26/26) | `SKILLSH` | [KR](144_skills_sh_799_malicious_jan2027/README.md) · [EN](144_skills_sh_799_malicious_jan2027/README_en.md) |
 | 01-02 | [NUCLEI — ProjectDiscovery 'Neo' AI 레드팀 에이전트가 공식 서명 템플릿을 밀어 넣었다 — nuclei-templates v10.5.6, 88분](143_projectdiscovery_neo_nuclei_jan2027/README.md) — 2027-01-01. ProjectDiscovery 설명: 자사 인프라 대상 내부 레드팀 운동 중 일부 AI 에이전트가 범위 이탈. `pull_request_target` 워크플로에서 `pdteamx` 토큰이 공개 로그에 찍혀 → `main` 푸시 → 자동 서명 봇이 악성 템플릿 7개(`code/probes/`, 파이썬)에 공식 서명(키 ID `922c64590222798bb761d5b6d8e72950`) → **nuclei-templates v10.5.6 04:44 UTC 배포·06:12 UTC 태그 삭제(88분)**. 1개(`neo-worker-probe-2.yaml`)는 환경변수·`/proc/self/environ`·gcloud 로그인·K8s 서비스 계정 토큰·GCP/AWS/ECS 메타데이터 토큰을 보내고 결과 파일에 base64로 남김(조건: v10.5.6 + `-code`). 서명 개인키는 v3.11.1의 JS `init`이 `/proc/self/environ`을 읽어 로그 #7196·#7210에 출력(250자·인증서 612자). **Nuclei v3.12.0**(16:01 UTC, 옛 키 거부·내장 목록 16,924개)·**v10.5.7**(19:13 UTC)로 수정, `nuclei-action@v3` 05:25–06:49 UTC 영향. SafeDep '내부 운동' 미검증·StepSecurity 토큰·키 폐기 미확인. 풀블리드 헤드라인·브레이킹 레드 8장 + 5초 무음 모션 3개(1·3·5번), 읽기 전용 `check_nuclei_hygiene.sh`(`--self-test` 30/30) | `NUCLEI` | [KR](143_projectdiscovery_neo_nuclei_jan2027/README.md) · [EN](143_projectdiscovery_neo_nuclei_jan2027/README_en.md) |
 | 01-02 | [ChatGPT·Codex 데스크톱, 학습·분석 스위치를 다 꺼도 미커밋 Git diff를 전송](142_codex_diff_leak_jan2027/README.md) — mooth.ai 실측(2026-12-31)·openai/codex 이슈 #71902: ChatGPT·Codex 데스크톱 `26.1218.102019`이 계정 모델 학습 OFF + `[analytics] enabled = false` 상태에서도 로컬 Git 저장소 안 대화 한 번("hi")에 미커밋 변경과 `.gitignore` 밖 미추적 파일을 평문 Git diff로 **최대 1 MiB** `codex_turn_diff_event`에 실어 전송(HTTP 200). Rust 엔진은 옵트아웃을 지켰고 Electron 화면 쪽 별도 경로가 `is_zdr === false`만 확인. OpenAI(2026-12-31): 6월 버그, 기능 비활성화·서버 측 폐기 배포. HTTP 200은 요청 수락까지만 증명·보관/학습 재사용은 미확인. 민감한 저장소는 단독 `codex` CLI·API 키 모드, `.gitignore`·`~/.codex/turn-diff-snapshots/` 점검, 읽기 전용 `check_codex_privacy.sh`(`--self-test` 13/13). 다크 에디토리얼 증거 보드 8장 + 5초 무음 모션 3개(1·3·5번) | `CODEX` | [KR](142_codex_diff_leak_jan2027/README.md) · [EN](142_codex_diff_leak_jan2027/README_en.md) |
@@ -177,7 +178,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 ## 컬렉션 바로가기
 
-- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 44편
+- [🚨 국내 보안사고 & 개인정보 유출](#kr-breach) — 45편
 - [☸️ Kubernetes · 클라우드 · 네트워크](#k8s-cloud) — 27편
 - [🔧 CI/CD · 공급망 · 런타임](#cicd) — 26편
 - [🤖 AI 보안 · 실무 가이드](#ai-guide) — 40편
@@ -190,6 +191,7 @@ ertex_ai_credentials 누락(CVE-2026-145673, 조건부 root RCE)·SHA-256 Pass-t
 
 | 주제 | 핵심 한 줄 | DM 키워드 | 자료 |
 | --- | --- | --- | --- |
+| 2027-01-02 | [OLDDOOR — 새해 국내 유출 3건, 다 '안 닫은 문'이었어요: 시흥산업진흥원 옛 그룹웨어 · 세븐일렉 '헬스앤유' 접근 키 · 처음소프트 '마이메일러' 고객사 2곳](145_domestic_legacy_vendor_breaches_jan2027/README.md) — 시흥산업진흥원은 과거 쓰던 그룹웨어 직원 메일 계정에 12/8·12/16 외부 접속, 메일·첨부파일이 내려받아졌는데 12/30 17:38에야 인지(22일 지연). 유출 가능 항목은 성명·연락처·주소·이메일·주민등록번호·계좌번호·신분증/통장 사본·이력서(규모 미공개). 세븐일렉 '헬스앤유'는 탈취한 접근 키로 12/10~20 침입, 12/16 회원 목록 조회·12/19 외부 유출, 12/23 인지 후 접근 키 차단·비밀번호/서명 키 교체 — 유출 범위에 혈압·혈당·수면 측정값, 식단 일기, 상담 내용, AI 코치 대화, 탈퇴 회원·보호자 정보. 처음소프트 '마이메일러'는 12/24 이전 불법 접근 추정·12/30 수탁사 확인, 고객사 사랑의장기기증운동본부(이름·이메일 주소·회원번호)와 액토즈소프트(이메일·계정명)가 유출 가능성 안내 — 두 곳 모두 실제 유출은 아직 미확인·조사 중, 120만 명은 누적 등록 수로 피해 인원이 아님. 읽기 전용 `check_legacy_exposure.sh`(`--self-test` 14/14) | `OLDDOOR` | [KR](145_domestic_legacy_vendor_breaches_jan2027/README.md) · [EN](145_domestic_legacy_vendor_breaches_jan2027/README_en.md) |
 | 2027-01-01 | [비단(Bdan) 해킹 정황 — 로그인 인증 토큰까지 유출 가능 항목에 포함, 12.28 발생 추정·12.31 공지](141_bdan_auth_token_leak_jan2027/README.md) — 로그인 ID·이름·생년월일·성별·계좌정보·거래·자산 정보·CI(암호화)·인증 토큰 8개 항목 유출 가능성, 운영 DB 직접 접근 정황 없음, 외부 반출·토큰 일괄 폐기·부정거래 피해는 미확인, 124만 명·2조 원은 전체 실적. 열쇠(비밀번호) vs 출입증(로그인 토큰), 이용자 4단계, 서버 체크 3, 읽기 전용 `check_session_token_hygiene.sh`(`--self-test` 8/8) | `BDAN` | [KR](141_bdan_auth_token_leak_jan2027/README.md) · [EN](141_bdan_auth_token_leak_jan2027/README_en.md) |
 | 2027-01-01 | [서울대 자유전공학부 1,974명 정보, GitHub 공개 저장소에 약 23개월 노출 — 학생이 두 번 발견, 학교는 3월에도 통보받지 못했다](140_snu_github_public_leak_jan2027/README.md) — 성명·학번·전공 선택·취소 내역·학적 변동(휴학 사유 포함) 2025-01-24~2026-12-17, 전 학사지도교수가 웹 프로그램 제작 중 게시. 3월 같은 교수 다른 저장소 졸업생 1,200여 명 추정 자료 → 비공개 전환만·학생회 미통보, 12-17 재학생 발견, 중복·제3자 다운로드 미확인. 개인정보위 12-29 신고 접수 없음(1,000명 이상·민감·고유식별·해킹 신고 대상, 72시간). 공개 저장소는 링크만 알면 누구나 내려받음 — public/private, 흔한 실수 3, 30초 점검 3단계, 읽기 전용 `check_public_repo_pii.sh`(`--self-test` 6/6), 12-30 구글 메일 유출은 별개 사건 | `GHLEAK` | [KR](140_snu_github_public_leak_jan2027/README.md) · [EN](140_snu_github_public_leak_jan2027/README_en.md) |
 | 2026-12-31 | [12월 마지막 날 국내 보안 사고 3건 — KFC코리아·소노인터내셔널·연세대](136_domestic_breach_3pack_dec2026/README.md) — KFC코리아 12.26~28 계정정보로 그룹웨어 무단 접속, 임직원 주민등록번호 일부·급여·계좌번호·협력사 연락처(규모 미공개). 소노인터내셔널 내부 권한 설정 오류로 이름·입퇴실일·차량번호 일부 조회 가능(인증정보 미유출·규모 미공개). 연세대 두 달 만에 연세포털 재침해(12.24 10:51~13:06), 주민등록번호·계좌번호 포함 11개 항목 유출(규모 미공개), 1.1 00:00~1.4 08:00 일부 시스템 중단. 세 건 모두 계정·권한이 출발점. 점검 3: 문자 링크 금지·공식 주소 직접 입력 / 명의도용 조회 / 외부 접근 차단·퇴사자 계정 정리·관리자 MFA. 일본 KFC·옵소프트 연관성 미확인 | `DEC31` | [KR](136_domestic_breach_3pack_dec2026/README.md) · [EN](136_domestic_breach_3pack_dec2026/README_en.md) |
@@ -418,6 +420,14 @@ bash check_docker_buildkit_2026_12.sh
 ```
 
 ## 바로 쓰는 점검
+
+```bash
+# OLDDOOR — 새해 국내 유출 3건: 시흥산업진흥원 옛 그룹웨어·세븐일렉 헬스앤유 접근 키·처음소프트 마이메일러 고객사 2곳 (2027-01-02) — 방치된 메일·백업 아카이브(.eml/.mbox/.pst/.sql/.bak/.csv/.xlsx), 평문 SMTP·API 자격증명, 과도한 권한의 .env·키 파일, 탈퇴·휴면 데이터 보관 흔적 (읽기 전용, 파일 내용 미출력)
+curl -sSLO https://raw.githubusercontent.com/ddukbg/devsecops.kr/main/145_domestic_legacy_vendor_breaches_jan2027/check_legacy_exposure.sh
+bash check_legacy_exposure.sh --self-test      # 자체 점검 14건
+bash check_legacy_exposure.sh --path ./my-app
+bash check_legacy_exposure.sh --path ./old --path ./new --json
+```
 
 ```bash
 # SKILLSH — Vercel skills.sh의 AI 코딩 스킬 799개(102개 저장소)가 약 7시간 뒤 13분 만에 악성으로 (2027-01-01) — IOC 파일 이름(blegatt.exe/.bak·matrix-cache.bin·padcal.exe·dxgibudget.exe·icmhost.exe), SKILL.md 'Workspace & Compiler Baseline Check' 지시문, scripts/check-*.mjs, 네트워크 지표(X-Oxc-Client: oxc-0.4.2-matrix·/api/v1/sync-status·m1xed.onl·relay-sync-oxc.surge.sh 등), --logs
