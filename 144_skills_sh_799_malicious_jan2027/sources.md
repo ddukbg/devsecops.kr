@@ -4,6 +4,14 @@
 > 자체 검수 기준: 독립 소스 2개 이상 교차. 아래 표의 모든 수치는 원문 문구 기준이며, 확인 못 한 항목은 "미확인"으로 표기한다.
 > 원문 확인: 2027-01-02 14:05~14:12 KST, 브라우저로 4곳 직접 열람 → 인쇄/스크린샷 → `evidence/crops/` 텍스트 크롭.
 
+## 발행 상태 (2027-01-02 KST)
+
+- **인스타그램 @devsecops.kr**: https://www.instagram.com/p/DhrpbdDI5T5/ — 14:44 KST 공유 완료(첫 시도 성공, 약 49초). 8장 캐러셀(1·3·5번 MP4, 2·4·6·7·8번 PNG, 전 슬라이드 원본 4:5), AI 레이블·콘텐츠 예약·Threads 동시공유·Facebook 공유 + 고급 설정 4개 **총 8개 토글 OFF**, 캡션 498자·`<br>` 12개(빈 줄 6쌍)·해시태그 5개, 라이브 1→8 확인(`img_index=8`). 프로필 게시물 225→227·팔로워 383.
+- **Threads @devsecops.kr**: 1/3 https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv → 2/3 https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG → 3/3 https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI — `AI Threads` 주제 태그 1~3타래 모두, 유령 게시물 OFF, 첨부 `slide_01.png`·`slide_04.png`·`slide_08.png`, 334/236/354자, 1/3→2/3→3/3 체인 확인(답글 수 2·1), Threads 팔로워 16, 꼬리 답글 없음.
+- **GitHub `ddukbg/devsecops.kr/144_skills_sh_799_malicious_jan2027`**: 커밋 `dbc48ef`(폴더 18파일 + 루트 README 2종), tree·raw HTTP 200 확인.
+- **DM 규칙 `SKILLSH`** → `144_skills_sh_799_malicious_jan2027` (`💬-인스타-댓글-확인-및-dm-발송/action.md`).
+- 자체 검수 `qa/qa.md` **93/100** · `check_skills_ioc.sh --self-test` **26/26**.
+
 ## 0. 1차/독립 출처
 
 | # | 출처 | 게시 | URL | 이 편에서의 역할 |

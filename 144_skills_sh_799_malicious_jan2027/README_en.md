@@ -5,7 +5,7 @@
 > Sources: Neo Security 2027-01-01 <https://www.neo.ai/blog/799-ai-agent-skills-turned-malicious-within-hours/> · Small Print `SP-2027-0001` <https://smallprint.dev/advisory/SP-2027-0001> · GitHub `vercel-labs/skills` issue #3499 <https://github.com/vercel-labs/skills/issues/3499> · TMC Insight 2027-01-01 <https://insight.tmcnet.com/insight/799-ai-coding-skills-turned-malicious-hours-after-release-d87fe1>
 > Compiled by @devsecops.kr · Post 144 · Sources checked 2027-01-02 KST
 > The card news (Keynote Big Number · emerald/gold) is 8 slides (1080×1350) plus three 5-second silent clips (slides 1, 3, 5) in `slides/`.
-> **Publishing pending** — Instagram and Threads live URLs will be added to this document, `threads.txt` and `sources.md` after publishing.
+> **Published: 2027-01-02 14:44 KST (Instagram) · Threads 14:46–14:49 KST.** Instagram <https://www.instagram.com/p/DhrpbdDI5T5/> · Threads <https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv> → <https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG> → <https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI>
 
 ## At a glance
 
@@ -145,8 +145,8 @@ bash check_skills_ioc.sh --path ~/projects --path ~/.claude --logs ~/logs/proxy 
 
 ## 8. Publishing
 
-- Instagram: _(pending)_
-- Threads: _(pending)_
+- Instagram: https://www.instagram.com/p/DhrpbdDI5T5/ (2027-01-02 14:44 KST, posts 225→227, followers 383, 8-slide carousel · motion on 1·3·5, original 4:5, all 8 toggles OFF, caption 498 chars · 12 `<br>` · 5 hashtags)
+- Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv (`slide_01.png`, `AI Threads`, 334 chars) → 2/3 https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG (`slide_04.png`, 236 chars) → 3/3 https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI (`slide_08.png`, 354 chars, folder `144_skills_sh_799_malicious_jan2027` + SKILLSH CTA)
 - Slides: `slides/slide_01.png` … `slide_08.png` (1080×1350), motion `slide_01.mp4` · `slide_03.mp4` · `slide_05.mp4` (5.0s silent, 30fps, H.264 High)
 - Self-review: `qa/qa.md` (out of 100)
 - Newspic Partners: `search?word=AI` → `login?ref=NO_LOGIN`, skipped without retry (no affiliate links or footer reply)

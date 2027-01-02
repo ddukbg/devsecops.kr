@@ -28,3 +28,11 @@ blegatt.exe는 아직 확보·분석하지 못해서 12월 LeaderboardCoup 인�
 - 본문에 `.kr` URL·`.sh` 파일명 없음. 3/3은 GitHub 폴더명(`144_skills_sh_799_malicious_jan2027`)만 표기.
 - 1/3 작성창 다이얼로그가 완전히 닫힌 것을 확인한 뒤 2/3, 3/3 답글을 단다. 발행 후 라이브 체인·태그 3곳·이미지 3장을 확인하고 아래에 URL을 기록한다.
 - 댓글 키워드 `SKILLSH` DM 규칙은 `💬-인스타-댓글-확인-및-dm-발송/action.md`에 등록한다.
+
+## 발행 완료 (2027-01-02 14:46~14:49 KST)
+- 1/3 https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv — `slide_01.png` 첨부, `AI Threads` 주제 태그, 334자, 유령 게시물 OFF, 답글 2
+- 2/3 https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG — `slide_04.png` 첨부(1/3 답글), `AI Threads` 태그(상속), 236자, 답글 1
+- 3/3 https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI — `slide_08.png` 첨부(2/3 답글), `AI Threads` 태그(상속), 354자, 폴더명 `144_skills_sh_799_malicious_jan2027` 안내 + SKILLSH CTA
+- 1/3 페이지에서 1/3→2/3→3/3 체인·`AI Threads` 태그 3곳·이미지 3장(`slide_01`·`slide_04`·`slide_08`)·답글 수(2·1) 확인. Threads 팔로워 16. 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵).
+- 인스타그램 https://www.instagram.com/p/DhrpbdDI5T5/ (8장 캐러셀, 게시물 225→227, 팔로워 383)
+- 스크린샷: `live_threads.png`(1/3), `live_threads_chain.png`(2/3), `live_threads_3of3.png`(3/3 체인) · 작성창 `qa/threads_composer_1of3.png`·`2of3`·`3of3`

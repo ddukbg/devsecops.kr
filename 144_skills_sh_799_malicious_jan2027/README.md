@@ -5,7 +5,7 @@
 > 출처: Neo Security 2027-01-01 <https://www.neo.ai/blog/799-ai-agent-skills-turned-malicious-within-hours/> · Small Print `SP-2027-0001` <https://smallprint.dev/advisory/SP-2027-0001> · GitHub `vercel-labs/skills` issue #3499 <https://github.com/vercel-labs/skills/issues/3499> · TMC Insight 2027-01-01 <https://insight.tmcnet.com/insight/799-ai-coding-skills-turned-malicious-hours-after-release-d87fe1>
 > 정리: @devsecops.kr · 144편 · 원문 확인 2027-01-02 KST
 > 카드뉴스(키노트 빅 넘버 · 에메랄드/골드)는 `slides/` 8장(1080×1350)과 5초 무음 모션 3개(1·3·5번)로 구성된다.
-> **발행 대기** — 인스타그램·Threads 라이브 URL은 발행 뒤 이 문서와 `threads.txt`·`sources.md`에 추가한다.
+> **발행 완료: 2027-01-02 14:44 KST 인스타그램 공유 · Threads 3타래 14:46~14:49 KST.** 인스타그램 <https://www.instagram.com/p/DhrpbdDI5T5/> · Threads <https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv> → <https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG> → <https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI>
 
 ## 한눈에
 
@@ -146,8 +146,8 @@ bash check_skills_ioc.sh --path ~/projects --path ~/.claude --logs ~/logs/proxy 
 
 ## 8. 발행 정보
 
-- 인스타그램: _(발행 후 기입)_
-- Threads: _(발행 후 기입)_
+- 인스타그램: https://www.instagram.com/p/DhrpbdDI5T5/ (2027-01-02 14:44 KST, 게시물 225→227, 팔로워 383, 8장 캐러셀·1·3·5번 MP4·2·4·6·7·8번 PNG, 원본 4:5, 토글 8개 OFF, 캡션 498자·`<br>` 12개·해시태그 5개)
+- Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhrqHoRk2Sv (`slide_01.png`, `AI Threads`, 334자) → 2/3 https://www.threads.com/@devsecops.kr/post/DhrqQ99k_PG (`slide_04.png`, 236자) → 3/3 https://www.threads.com/@devsecops.kr/post/DhrqZgAE7CI (`slide_08.png`, 354자, 폴더명 `144_skills_sh_799_malicious_jan2027` 안내 + SKILLSH CTA)
 - 슬라이드: `slides/slide_01.png` … `slide_08.png` (1080×1350), 모션 `slide_01.mp4`·`slide_03.mp4`·`slide_05.mp4` (5.0초 무음, 30fps, H.264 High)
 - 자체 검수: `qa/qa.md` (100점 만점)
 - 뉴스픽 파트너스: `search?word=AI` → `login?ref=NO_LOGIN` 확인, 재시도 없이 스킵(제휴 문구·꼬리 답글 없음)
