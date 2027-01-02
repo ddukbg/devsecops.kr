@@ -119,3 +119,14 @@
 - 개인정보침해신고센터 118, 개인정보분쟁조정위원회 1833-6972 (donor.or.kr 공지)
 - 실무자 3가지(퇴역 시스템·옛 메일 폐쇄 / 접근 키 회수·탈퇴 정보 파기 / 수탁사 비상연락·데이터 최소화)는 세 사건의 원인·조사 쟁점(과거 그룹웨어, 탈취한 접근 키, 탈퇴 회원 보관·파기 절차, 이메일 발송 수탁사)에서 도출한 일반 지침. 특정 기관의 공식 권고문이 아님을 밝힌다.
 - 점검 스크립트 `check_legacy_exposure.sh`는 휴리스틱이며 파일이 없다고 안전이 보장되지 않는다. `--self-test` 14/14 통과.
+
+---
+
+## 발행·검증 기록 (2027-01-02 19:30 KST 슬롯, 19:45~20:05 완료)
+
+- **인스타그램**: https://www.instagram.com/p/DhsNgKYo4zn/ — 8장 캐러셀(1·3·5번 MP4, 2·4·6·7·8번 PNG), 전 슬라이드 원본(4:5), 토글 8개 OFF(aria-checked=false 8개), 캡션 499자·`<br>` 14개(빈 줄 7쌍)·해시태그 5개, 19:55 공유, 첫 시도 성공, 게시물 228·팔로워 386. 라이브 `?img_index=1`~`8` 전 슬라이드 확인(`live_instagram.png`, `live_instagram_s1~s8.png`).
+- **Threads**: 1/3 https://www.threads.com/@devsecops.kr/post/DhsN6Cjk3kF (204자, `slide_01.png`, `Cybersecurity`) → 2/3 https://www.threads.com/@devsecops.kr/post/DhsODvmE11r (299자, `slide_05.png`, 태그 상속) → 3/3 https://www.threads.com/@devsecops.kr/post/DhsOLpgE-hJ (389자, `slide_08.png`, 태그 상속, 폴더명 `145_domestic_legacy_vendor_breaches_jan2027` 안내). 유령 게시물 OFF, 꼬리 답글 없음(뉴스픽 `login?ref=NO_LOGIN` 스킵). `live_threads.png`·`live_threads_chain.png`·`live_threads_3of3.png`.
+- **GitHub**: `ddukbg/devsecops.kr/145_domestic_legacy_vendor_breaches_jan2027` 초기 커밋 `c1d755d`(국·영문 README, `check_legacy_exposure.sh` 14/14, `sources.md`, `caption.txt`, `threads.txt`, `bgm.txt`, `slides/` 11점, 루트 README 국내 44→45편). 라이브 URL 반영 2차 커밋은 저장소 로그 참고.
+- **뉴스픽 파트너스**: `partners.newspic.kr/search/searchWord?word=개인정보유출` → `login?ref=NO_LOGIN` 리다이렉트 확인 후 재시도 없이 스킵. 제휴 문구·Threads 꼬리 답글 없음.
+- **자체 검수**: `qa/qa.md` 93/100 통과. `qa/contact_sheet.png`·`qa/phone_all_390.png`·`qa/mp4_frames_145.png`·`qa/metrics_145.json`.
+- **점검 스크립트**: `bash check_legacy_exposure.sh --self-test` → `self-test: 14/14 통과`(exit 0). `--json`에서 `line` -1 처리 수정 후 재검증.

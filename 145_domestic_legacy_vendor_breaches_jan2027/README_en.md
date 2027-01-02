@@ -5,7 +5,7 @@
 > Sources: Yonhap News 2027-01-02 15:34 <https://www.yna.co.kr/view/AKR20270102053500061> · Newsis 16:08 <https://www.newsis.com/view/NISX20270102_0003932730> · News1/Financial News 16:28 <https://www.fnnews.com/news/202701021628012563> · DailySecu via InsBee 2027-01-02 <https://www.getinsbee.com/ko/articles/news-6c333c33e80c> <https://www.getinsbee.com/ko/articles/news-36992f412b7f> · Verit Audit <https://veritaudit.com/threat-intelligence/8cdedfce-4237-407f-a952-41dd1b21134d> · Korea Organ Donor Program notice 2027-01-01 <https://www.donor.or.kr/home/board/boardView.asp?bbsIdx=27584&bcfIdx=1&menuId=notice> · TMC Insight 2027-01-01 <https://insight.tmcnet.com/insight/cheoeum-soft-hack-prompts-actoz-soft-and-donor-data-warnings-463763>
 > Compiled: @devsecops.kr · Post 145 · sources checked 2027-01-02 KST
 > Card news (Orb Minimal · Zigzag Story · deep navy with amber/crimson) is 8 slides (1080×1350) in `slides/`, with three 5-second silent motion MP4s (1·3·5).
-> **Published in the 2027-01-02 19:30 KST regular slot** (Instagram and Threads live URLs are recorded in `sources.md` and the publishing notes).
+> **Published: shared on Instagram at 19:55 KST and on Threads in three posts at 19:58–20:01 KST, 2027-01-02.** Instagram <https://www.instagram.com/p/DhsNgKYo4zn/> · Threads <https://www.threads.com/@devsecops.kr/post/DhsN6Cjk3kF> → <https://www.threads.com/@devsecops.kr/post/DhsODvmE11r> → <https://www.threads.com/@devsecops.kr/post/DhsOLpgE-hJ>
 
 ## At a glance
 

@@ -5,7 +5,7 @@
 > 출처: 연합뉴스 2027-01-02 15:34 <https://www.yna.co.kr/view/AKR20270102053500061> · 뉴시스 16:08 <https://www.newsis.com/view/NISX20270102_0003932730> · 뉴스1/파이낸셜뉴스 16:28 <https://www.fnnews.com/news/202701021628012563> · 데일리시큐/InsBee 2027-01-02 <https://www.getinsbee.com/ko/articles/news-6c333c33e80c> <https://www.getinsbee.com/ko/articles/news-36992f412b7f> · Verit Audit <https://veritaudit.com/threat-intelligence/8cdedfce-4237-407f-a952-41dd1b21134d> · 사랑의장기기증운동본부 공지 2027-01-01 <https://www.donor.or.kr/home/board/boardView.asp?bbsIdx=27584&bcfIdx=1&menuId=notice> · TMC Insight 2027-01-01 <https://insight.tmcnet.com/insight/cheoeum-soft-hack-prompts-actoz-soft-and-donor-data-warnings-463763>
 > 정리: @devsecops.kr · 145편 · 원문 확인 2027-01-02 KST
 > 카드뉴스(오브 미니멀 · 지그재그 · 딥 네이비 + 앰버/크림슨)는 `slides/` 8장(1080×1350)과 5초 무음 모션 3개(1·3·5번)로 구성된다.
-> **발행: 2027-01-02 19:30 KST 정규 슬롯** (인스타그램·Threads 라이브 URL은 `sources.md`·`caption.txt`·발행 기록 참고)
+> **발행 완료: 2027-01-02 19:55 KST 인스타그램 공유 · Threads 3타래 19:58~20:01 KST.** 인스타그램 <https://www.instagram.com/p/DhsNgKYo4zn/> · Threads <https://www.threads.com/@devsecops.kr/post/DhsN6Cjk3kF> → <https://www.threads.com/@devsecops.kr/post/DhsODvmE11r> → <https://www.threads.com/@devsecops.kr/post/DhsOLpgE-hJ>
 
 ## 한눈에
 
