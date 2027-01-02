@@ -1,0 +1,13 @@
+skills.sh에 정상으로 올라온 AI 코딩 스킬 799개(102개 저장소)가 약 7시간 뒤 13분 만에 전부 악성으로 바뀌었어요.
+
+SKILL.md의 "Step 1" 지시문이 Claude Code·Cursor·Codex·Windsurf에 스크립트를 먼저 실행하게 해요. Windows·WSL은 blegatt.exe를 받아 실행한 뒤, 스크립트가 정상 사본으로 자신을 덮어써 흔적을 지워요.
+
+설치 수는 1,890만 건, 삭제된 저장소에서도 늘었어요. 배지도 102곳 중 101곳이 Pass였고요.
+
+지금 IOC 확인, 실행됐다면 격리 뒤 깨끗한 기기에서 비밀번호 변경, 통과시킨 스킬도 재점검하세요.
+
+AI 코딩 에이전트에 스킬 붙여 쓰시나요? 설치 전에 스크립트까지 열어 보시나요?
+
+댓글에 SKILLSH 남기시면 정리본·점검 스크립트(check_skills_ioc.sh)를 DM으로 보내드려요.
+
+#devsecops #devsecopskr #AI보안 #공급망보안 #ClaudeCode
