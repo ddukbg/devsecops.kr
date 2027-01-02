@@ -5,7 +5,7 @@
 > Sources: GitHub `projectdiscovery/nuclei` Release v3.12.0 (2027-01-01 16:01 UTC) · `nuclei-templates` Release v10.5.7 (19:13 UTC) · PR #9418 · PR #19028 · LATENT cross-check article (2027-01-02, based on SafeDep, StepSecurity, CSA and ProjectDiscovery's X posts)
 > Compiled by @devsecops.kr · Post 143 · Sources checked 2027-01-02 KST
 > The card news (Full-Bleed Headline · Breaking Red) is 8 slides (1080×1350) in `slides/` plus three 5-second silent clips (slides 1, 3, 5).
-> **Publishing status: due for the 2027-01-02 10:00 KST slot.** (Live URLs are added to this file and `sources.md` after publishing.)
+> **Published: 2027-01-02 10:48 KST on Instagram (succeeded on the third attempt) · Threads 3-post chain 10:52–10:55 KST.** Instagram <https://www.instagram.com/p/DhrO0ipI5__/> · Threads <https://www.threads.com/@devsecops.kr/post/DhrPY9Gkz7x> → <https://www.threads.com/@devsecops.kr/post/DhrPjVFEzCH> → <https://www.threads.com/@devsecops.kr/post/DhrPqNoE6ti>
 
 ## At a glance
 
@@ -118,7 +118,7 @@ Checks: `nuclei-version` (FAIL below 3.12.0) · `template-version` (10.5.6 FAIL)
 
 ## 9. Publishing
 
-- Instagram: (added after publishing)
-- Threads: (added after publishing)
+- Instagram: https://www.instagram.com/p/DhrO0ipI5__/ (2027-01-02 10:48 KST, post count 224→225, followers 381, 8-slide carousel with MP4 on 1·3·5, all 8 toggles OFF, caption 497 chars, 5 hashtags)
+- Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhrPY9Gkz7x → 2/3 https://www.threads.com/@devsecops.kr/post/DhrPjVFEzCH → 3/3 https://www.threads.com/@devsecops.kr/post/DhrPqNoE6ti (AI Threads topic tag on all three, slide_01·03·08 attached, 233/251/291 chars)
 - Slides: `slides/slide_01.png` … `slide_08.png` (1080×1350), motion `slide_01.mp4` · `slide_03.mp4` · `slide_05.mp4` (5.0s silent, 30fps, H.264 High)
 - Self-QA: `qa/qa.md` (out of 100)

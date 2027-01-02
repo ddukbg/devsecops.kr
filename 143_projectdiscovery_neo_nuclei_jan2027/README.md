@@ -5,7 +5,7 @@
 > 출처: GitHub `projectdiscovery/nuclei` Release v3.12.0(2027-01-01 16:01 UTC) · `nuclei-templates` Release v10.5.7(19:13 UTC) · PR #9418 · PR #19028 · LATENT 교차 기사(2027-01-02, SafeDep·StepSecurity·CSA·ProjectDiscovery X 게시물 기반)
 > 정리: @devsecops.kr · 143편 · 원문 확인 2027-01-02 KST
 > 카드뉴스(풀블리드 헤드라인 · 브레이킹 레드)는 `slides/` 8장(1080×1350)과 5초 무음 모션 3개(1·3·5번)로 구성된다.
-> **발행 상태: 2027-01-02 10:00 KST 슬롯 발행 전.** (발행 후 라이브 URL을 이 문서와 `sources.md`에 반영)
+> **발행 완료: 2027-01-02 10:48 KST 인스타그램 공유(1·2차 실패 후 3차 성공) · Threads 3타래 10:52~10:55 KST.** 인스타그램 <https://www.instagram.com/p/DhrO0ipI5__/> · Threads <https://www.threads.com/@devsecops.kr/post/DhrPY9Gkz7x> → <https://www.threads.com/@devsecops.kr/post/DhrPjVFEzCH> → <https://www.threads.com/@devsecops.kr/post/DhrPqNoE6ti>
 
 ## 한눈에
 
@@ -118,7 +118,7 @@ bash check_nuclei_hygiene.sh --logs ./ci-logs  # 선택: 로그 마커(VKPROBE_2
 
 ## 9. 발행 정보
 
-- 인스타그램: (발행 후 반영)
-- Threads: (발행 후 반영)
+- 인스타그램: https://www.instagram.com/p/DhrO0ipI5__/ (2027-01-02 10:48 KST, 게시물 224→225, 팔로워 381, 8장 캐러셀·1·3·5번 MP4·2·4·6·7·8번 PNG, 토글 8개 OFF, 캡션 497자·해시태그 5개)
+- Threads: 1/3 https://www.threads.com/@devsecops.kr/post/DhrPY9Gkz7x → 2/3 https://www.threads.com/@devsecops.kr/post/DhrPjVFEzCH → 3/3 https://www.threads.com/@devsecops.kr/post/DhrPqNoE6ti (AI Threads 태그 3곳, 첨부 slide_01·03·08, 233/251/291자, 해요체)
 - 슬라이드: `slides/slide_01.png` … `slide_08.png` (1080×1350), 모션 `slide_01.mp4`·`slide_03.mp4`·`slide_05.mp4` (5.0초 무음, 30fps, H.264 High)
 - 자체 검수: `qa/qa.md` (100점 만점)

@@ -84,3 +84,10 @@
 | v3.12.0 16:01 UTC · PR #9418 · 내장 목록 16,924개 · v10.5.5까지 | 일치 |
 | v10.5.7 19:13 UTC 새 키 서명 | 일치 |
 | `nuclei-action@v3` 05:25–06:49 UTC | 일치 |
+
+## 발행·검증 기록 (2027-01-02 KST)
+
+- **인스타그램 @devsecops.kr**: https://www.instagram.com/p/DhrO0ipI5__/ — 10:48 KST 공유 완료. 게시물 224→**225**, 팔로워 381. 8장 캐러셀(1·3·5번 MP4, 2·4·6·7·8번 PNG), 8장 모두 자르기 `원본`(4:5) 명시 선택, AI 레이블·콘텐츠 예약·Threads 자동 공유·Facebook 자동 공유 + 고급 설정 4개 = **토글 8개 OFF**(aria-checked=false 8개), 캡션 497자·`<br>` 12개(빈 줄 6쌍)·해시태그 5개(`#devsecops #devsecopskr #Nuclei #공급망보안 #AI보안`). **공유 1차 실패(약 3.5분) → 프로필 224 유지 확인 → 같은 세션 "다시 시도" 2차 실패(약 5.5분) → 프로필 재확인 → 3차 "다시 시도" → 약 4분 뒤 "게시물이 공유되었습니다"**. 1→8 화살표로 전 슬라이드 확인(1·3·5번 MP4 재생, `img_index=8` 도달). 스크린샷 `live_instagram.png`·`live_instagram_s1.png`·`live_instagram_s3.png`·`live_instagram_s5.png`·`live_instagram_s8.png`, 작성창 `qa/ig_composer_caption_toggles.png`·`qa/ig_slide1_crop_original.png`.
+- **Threads @devsecops.kr**: 1/3 https://www.threads.com/@devsecops.kr/post/DhrPY9Gkz7x → 2/3 https://www.threads.com/@devsecops.kr/post/DhrPjVFEzCH → 3/3 https://www.threads.com/@devsecops.kr/post/DhrPqNoE6ti — 해요체 3타래 233/251/291자, 유령 게시물 OFF, **`AI Threads` 주제 태그 1/3~3/3 모두**, 첨부 `slide_01.png`·`slide_03.png`·`slide_08.png`. 2/3·3/3은 답글 작성 도구 확장으로 미디어 첨부. 1/3 페이지에서 1/3→2/3→3/3 체인·태그 3곳·이미지 3장·답글 수(2·1)·조회 4회 확인. Threads 팔로워 16 · 꼬리 답글 없음. 스크린샷 `live_threads.png`·`live_threads_3of3.png`, 작성창 `qa/threads_composer_1of3.png`.
+- **뉴스픽 파트너스**: `https://partners.newspic.kr/search/searchWord?word=AI` 1회 확인 → `login?ref=NO_LOGIN` 리다이렉트 — 재시도 없이 스킵(제휴 링크·`[안내]` 문구·Threads 꼬리 답글 없음).
+- **GitHub `ddukbg/devsecops.kr/143_projectdiscovery_neo_nuclei_jan2027`**: 커밋 `0f27a4a`(폴더 18파일 — 국문 `README.md`·영문 `README_en.md`·`check_nuclei_hygiene.sh`(`--self-test` 30/30)·`sources.md`·`caption.txt`·`threads.txt`·`bgm.txt`·`slides/` 11점) + 루트 `README.md`·`README_en.md`(「최근 올라온 자료」·「Latest」 최상단, CI/CD·공급망 24→25편, 「바로 쓰는 점검」 최상단) → 라이브 URL 반영 커밋.
